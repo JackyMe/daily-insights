@@ -57,10 +57,15 @@ description: 为每日认知拓展项目的中文科普文章、互动网页和�
 
 ```sh
 npm ci --prefix .agents/skills/insight-review --ignore-scripts --no-audit --no-fund
-node .agents/skills/insight-review/scripts/review.mjs "当期作品.html"
+node .agents/skills/insight-review/scripts/catalog.mjs
+node .agents/skills/insight-review/scripts/catalog.mjs --check
+node .agents/skills/insight-review/scripts/review.mjs "阅读目录.html"
+node .agents/skills/insight-review/scripts/review.mjs "作品/领域/【主题】短标题.html"
 ```
 
-脚本离线打开初始页，在临时目录输出桌面与窄屏的整页图、桌面首屏、可见正文、外部链接及待复核项。先看桌面首屏和正文，再读整页图，别只看压缩后的缩略图。退出码非零时定位具体问题，修复后重跑。正文长度只用于估算，另看折叠区及交互分支。AutoCorrect 仅提示混排，逐条看上下文，保留引文、专名和有意的空格。axe-core 无法确定的情况回到实际画面。外链另行联网打开并核对内容。
+把最后一行的示例换成实际网页路径。目录脚本从 README 的四列表格生成卡片，检查命名、漏登和静态相对路径。短标题、主题与领域要能分别回答“哪一篇、讲什么、去哪里找”。同名或跨领域时，试着从不记得发布日期的读者角度找一次。核对文件名、页眉、选题库和交付链接，别误删正文需要的日期。只检索静态路径无法证明片段定位、动态生成的链接和交互正确。实际从阅读目录按领域筛选，搜索、清空、打开作品并返回，检查选读和专题之间的往返。改过目录后用 --check 确认没有遗漏。检查公开目录里没有私人材料。
+
+试读脚本离线打开初始页，在临时目录输出桌面与窄屏的整页图、桌面首屏、可见正文、外部链接及待复核项。先看桌面首屏和正文，再读整页图，别只看压缩后的缩略图。退出码非零时定位具体问题，修复后重跑。正文长度只用于估算，另看折叠区及交互分支。AutoCorrect 仅提示混排，逐条看上下文，保留引文、专名和有意的空格。axe-core 无法确定的情况回到实际画面。外链另行联网打开并核对内容。
 
 超长网页的整页图尾部可能重复页首。出现带“长页”字样的分段图时，按纵向位置查看末段，再到实际页面核对。继续用浏览器操作重要路径，检查展开、重置、键盘焦点、放大阅读和动态图表。脚本缺依赖或遇到不适合的页面时，先恢复工具或用浏览器逐项检查。视频用 ffprobe 核对媒体流，再从头播放，核对字幕断句、图文同步、停顿和声音。抽帧只用于定位。
 

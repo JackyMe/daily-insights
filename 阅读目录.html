@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅读目录 · 每日认知拓展</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1320px,91%);background:#f9f8f3;color:#1c2f2d;font:16px/1.75 system-ui,"PingFang SC",sans-serif}a,button,input{color:inherit;font:inherit}a{text-decoration:none}button{cursor:pointer}header,.tools,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header{padding:46px 0 26px;border-bottom:3px solid}h1,h2{font-family:"Songti SC","STSong",serif;line-height:1.4;margin:0}h1{font-size:clamp(36px,3.6vw,56px);letter-spacing:.06em}header small{font-size:15px;letter-spacing:.32em;color:#974324;font-weight:600}header label{display:flex;align-items:center;gap:8px;border-bottom:1px solid #6c756e;width:min(100%,315px);padding:9px 0;align-self:end;margin-bottom:9px}input{width:100%;min-width:0;background:none;border:none;padding:3px}input::placeholder{color:#5a6765}button{border:none;background:none;padding:5px 12px;border-radius:3px}button[aria-pressed=true]{background:#204a41;color:white}button:hover{box-shadow:0 0 0 1px #788b81}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ab4824;outline-offset:3px}
+.tools{padding:20px 0}.tools div{display:flex;gap:5px;flex-wrap:wrap}#count,footer{color:#52635c;font-size:15px}#shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}.entry{display:grid;grid-template-columns:120px 1fr 18px;gap:22px;align-items:start;padding:28px 0 32px;border-top:1px solid #b5beb6}.entry svg{width:100%;border-radius:2px;margin-top:4px}.entry:hover h2,.entry:hover span{color:#994120}.entry small{font-size:14px;line-height:1.4;color:#226156;font-weight:650;letter-spacing:.06em}.entry span{font-size:21px;line-height:1.1;color:#385f56}h2{font-size:clamp(21px,1.7vw,26px);margin:7px 0 11px;text-wrap:pretty}p{margin:0;color:#465451}footer{border-top:2px solid #233e37;padding:22px 0 42px}footer a,#empty button{color:#15574d;text-decoration:underline;text-underline-offset:4px}#empty{margin:3em 0;text-align:center}[hidden]{display:none!important}
+@media(max-width:1190px){.entry{grid-template-columns:92px 1fr;gap:17px}.entry span{display:none}#shelf{column-gap:32px}}
+@media(max-width:950px){#shelf{grid-template-columns:1fr}.entry{grid-template-columns:120px 1fr}header{padding:25px 0 15px}}
+@media(max-width:560px){.entry{grid-template-columns:1fr;gap:0;position:relative;padding:20px 0}.entry svg{position:absolute;top:14px;right:0;width:66px}.entry small{font-size:13px;display:block;min-height:42px;padding:10px 69px 0 0}.entry h2{margin-top:12px}header label{margin:0;width:100%}.tools{gap:9px;padding:14px 0}button{padding:5px 8px;font-size:15px}footer{gap:8px}}
+</style></head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="图-通用" viewBox="0 0 120 84"><path fill="#234740" d="M0 0H120V84H0Z"/><path fill="#ecd9ab" d="M20 17L58 25V71L20 63ZM62 25L100 17V63L62 71Z"/></symbol>
+<symbol id="图-心理学" viewBox="0 0 120 84"><path fill="#1c474a" d="M0 0H120V84H0Z"/><path fill="#7ba7a1" d="M0 84L42 43H78L120 84Z"/><g fill="none" stroke="#afd1c1" opacity=".7"><path d="M2 0L42 28H78L118 0M42 28V43M78 28V43M16 12V68M104 12V68M30 21V55M90 21V55M0 77H120M20 62H100M34 51H86"/><path d="M49 84L56 43M71 84L64 43"/></g><path fill="#ffd692" d="M51 29H69V45H51Z"/><path d="M34 45H80V50H34ZM38 50V57M76 50V57" stroke="#183335" stroke-width="3"/><circle fill="#df643d" cx="68" cy="41" r="5"/></symbol>
+<symbol id="图-天文" viewBox="0 0 120 84"><path fill="#46447d" d="M0 0H120V84H0Z"/><circle fill="#ffaf6e" cx="76" cy="46" r="26"/><path fill="#322f5e" d="M0 45L16 36L33 50L49 44L65 51L109 39L120 42V84H0Z"/><path stroke="#ffdbad" stroke-dasharray="2 4" d="M7 50Q62 -42 114 43" fill="none"/><path stroke="#ffaf6e" d="M49 56H101M64 60H96M61 65H84M74 71H88M69 77H79"/><path fill="#eee9db" d="M11 63H38L32 69H17ZM24 45V61H13Z"/></symbol>
+<symbol id="图-动物行为" viewBox="0 0 120 84"><path fill="#d6dec5" d="M0 0H120V84H0Z"/><g fill="none" stroke="#a9b599"><circle cx="90" cy="56" r="42"/><circle cx="90" cy="56" r="34"/><circle cx="90" cy="56" r="26"/><path d="M10 7V79M4 72H114"/></g><path d="M12 69Q27 25 100 17" fill="none" stroke="#9a4c25" stroke-dasharray="3 3"/><circle cx="100" cy="17" r="4" fill="#ad5224"/><path fill="#163c38" d="M17 63L42 44Q32 32 28 8L59 36Q73 23 83 33L96 34L83 38Q73 50 62 50L82 73Q57 65 44 51Z"/><circle cx="77" cy="33" r="1.3" fill="white"/></symbol>
+<symbol id="图-视觉设计" viewBox="0 0 120 84"><path fill="#ebad47" d="M0 0H120V84H0Z"/><path fill="#cc432c" d="M0 84V0H56A56 56 0 0 1 0 56Z"/><path fill="#22375c" d="M120 0V84H36A84 84 0 0 1 120 0Z"/><g stroke="#ffedca" stroke-width="2" id="ray"><path d="M77 12V70M48 41H106M57 21L97 61M57 61L97 21"/></g><use href="#ray" transform="rotate(22.5 77 41)"/><circle fill="#fbce76" cx="77" cy="41" r="8"/></symbol>
+<symbol id="图-货币银行" viewBox="0 0 120 84"><path fill="#e5e2cf" d="M0 0H120V84H0Z"/><path stroke="#afba9d" stroke-width="76" stroke-dasharray="1 7" d="M14 42H112"/><path fill="#165d52" d="M10 23L52 6L94 23V26H10ZM14 30H90V34H14ZM16 37H25V63H16ZM36 37H45V63H36ZM56 37H65V63H56ZM76 37H85V63H76ZM11 66H92V73H11Z"/><circle fill="#e39549" cx="90" cy="55" r="21"/><circle fill="none" stroke="#fff6d0" cx="90" cy="55" r="17"/><path stroke="#fff6d0" stroke-width="2" d="M81 55H99M90 46V64"/></symbol>
+<symbol id="图-建筑力学" viewBox="0 0 120 84"><path fill="#254375" d="M0 0H120V84H0Z"/><g stroke="#a5c2df" fill="none"><path d="M6 70H114M60 4V80M6 22H114" stroke-dasharray="3 3"/><path stroke-width="2" d="M10 70A50 50 0 0 1 110 70M22 70A38 38 0 0 1 98 70M60 20V32M25 35L33 43M95 35L87 43M14 51L25 55M106 51L95 55M41 24L46 35M79 24L74 35"/><path stroke="#ffc476" stroke-width="2" d="M16 70Q60 -19 104 70M16 14Q60 103 104 14"/></g></symbol>
+<symbol id="图-人工智能" viewBox="0 0 120 84"><path fill="#242934" d="M0 0H120V84H0Z"/><g fill="none" stroke="#9db7fc"><path d="M13 44L58 22L107 44L58 66Z M13 54L58 76L107 54M13 34L58 56L107 34"/></g><path fill="#9db7fc" d="M13 29L58 7L107 29L58 51Z"/><path stroke="#242934" d="M36 18L82 40M59 7L107 29M36 40L82 18"/><circle fill="#fa784b" cx="59" cy="29" r="8"/></symbol>
+<symbol id="图-三篇选读" viewBox="0 0 120 84"><path fill="#e8dbc5" d="M0 0H120V84H0Z"/><g transform="rotate(-12 60 42)"><path fill="#a53a25" d="M20 12H44V68H20Z"/><path fill="#275a51" d="M48 12H72V68H48Z"/><path fill="#284877" d="M76 12H100V68H76Z"/><path stroke="#f8eaca" stroke-width="2" d="M23 21H41M51 21H69M79 21H97M23 58H41M51 58H69M79 58H97"/></g></symbol>
+</defs></svg>
+<header><div><small>每日认知拓展</small><h1>阅读目录</h1></div>
+<label><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="搜索主题、标题或关键词" aria-label="搜索主题、标题或关键词"></label></header>
+<main><div class="tools"><div role="group" aria-label="按领域或类型筛选" id="groups"></div><span id="count" role="status"></span></div>
+<div id="shelf">
+<!-- 作品开始 -->
+<a class="entry" data-group="心智与思考" data-kind="单篇" href="作品/心智与思考/【心理学】记忆的来处.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-心理学"/></svg><div><small>心智与思考　/　心理学</small><h2>我明明记得，怎么会错？</h2><p>看一眼候车室，留下一句最初的印象。后来三个人都记得同一件事，你手上究竟有几份证据？</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="自然与科学" data-kind="单篇" href="作品/自然与科学/【天文】冬至的日落.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-天文"/></svg><div><small>自然与科学　/　天文</small><h2>冬至看日落，得比月初早出门吗？</h2><p>先把到码头的时间定在 17:41，再到全年图里找两天。白昼一样长，日落也在同一时刻吗？</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="自然与科学" data-kind="单篇" href="作品/自然与科学/【动物行为】椋鸟的冬天.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-动物行为"/></svg><div><small>自然与科学　/　动物行为</small><h2>把候鸟送错地方，它还认得路吗？</h2><p>从苏黎世出发的两只椋鸟讲起。把三组脚环记录叠到地图上，找找最能改变你想法的那几个点。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="艺术与设计" data-kind="单篇" href="作品/艺术与设计/【视觉设计】审美怎么练.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-视觉设计"/></svg><div><small>艺术与设计　/　视觉设计</small><h2>审美怎么练？从一朵烟花到一张票</h2><p>三张海报，哪一张让你想走进画里的夜晚？再把同样的颜色用在购票页，看看你会留下哪一笔。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="经济与社会" data-kind="单篇" href="作品/经济与社会/【货币银行】贷款的来去.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-货币银行"/></svg><div><small>经济与社会　/　货币银行</small><h2>借来的钱，原先在谁账上？</h2><p>让印刷店买同一台机器，只换卖家的开户行。盯住放贷款的那家银行手里还剩多少准备金。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="技术与工程" data-kind="单篇" href="作品/技术与工程/【建筑力学】倒过来的拱.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-建筑力学"/></svg><div><small>技术与工程　/　建筑力学</small><h2>穹顶裂了，为什么要挂一根绳？</h2><p>把垂下来的绳翻个面，再换一次重物的位置，试着让压力线留在拱身里。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="技术与工程" data-kind="专题" href="专题/AI模型原理/学习地图.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-人工智能"/></svg><div><small>技术与工程　/　人工智能　·　专题</small><h2>从零读懂 AI 模型</h2><p>从一条临时换厅的影讯出发，跟着模型生成第一个字，再追到它怎样学习、使用工具和处理图像。第一版规划 11 卷 48 章，已发布第 1 章。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="选读" data-kind="选读" href="作品/选读/候鸟、银行与穹顶.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-三篇选读"/></svg><div><small>选读　/　三篇选读</small><h2>候鸟、银行与穹顶</h2><p>翻一翻候鸟的旅行记录，坐到银行柜台后面，或者翻转一根悬在半空的绳。</p></div><span aria-hidden="true">↗</span></a>
+<!-- 作品结束 -->
+</div>
+<p id="empty" hidden>当前范围里没找到相符的作品。<button>查看全部</button></p></main>
+<footer><span>每日认知拓展　／　<a href="选题库.md">浏览选题库</a></span><a href="#top" id="back">回到顶部 ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s),q=$('input'),items=[...document.querySelectorAll('.entry')];
+const categories=['全部',...new Set(items.filter(x=>x.dataset.kind!=='选读').map(x=>x.dataset.group)),'专题','选读'];
+const normalize=s=>s.toLowerCase().replace(/[\s，。？！·【】、]/g,'');
+const keys=items.map(a=>normalize(a.textContent+decodeURIComponent(a.getAttribute('href')).split('/').pop()));
+const state=new URLSearchParams(location.hash.slice(1));
+let group=categories.includes(state.get('分类'))?state.get('分类'):'全部';q.value=state.get('查找')||'';
+for(const c of categories){const b=document.createElement('button');b.textContent=c;b.onclick=()=>{group=c;update()};$('#groups').append(b)}
+function update(){
+ let n=0;const parts=q.value.split(/\s+/).map(normalize);
+ for(const b of $('#groups').children)b.setAttribute('aria-pressed',String(b.textContent===group));
+ items.forEach((a,i)=>{a.hidden=!((group==='全部'||group===a.dataset.group||group===a.dataset.kind)&&parts.every(k=>keys[i].includes(k)));if(!a.hidden)n++});
+ $('#count').textContent=n+' 项';$('#empty').hidden=!!n;
+ const h=new URLSearchParams();if(group!=='全部')h.set('分类',group);if(q.value)h.set('查找',q.value);
+ history.replaceState(null,'',location.href.split('#')[0]+(h.size?'#'+h:''));
+}
+q.oninput=update;$('#empty button').onclick=()=>{group='全部';q.value='';update();q.focus()};
+$('#back').onclick=e=>{e.preventDefault();window.scrollTo(0,0);q.focus({preventScroll:true})};update();
+</script></body></html>
