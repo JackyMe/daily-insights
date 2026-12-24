@@ -7,6 +7,7 @@
 @media(max-width:1190px){.entry{grid-template-columns:92px 1fr;gap:17px}.entry span{display:none}#shelf{column-gap:32px}}
 @media(max-width:950px){#shelf{grid-template-columns:1fr}.entry{grid-template-columns:120px 1fr}header{padding:25px 0 15px}}
 @media(max-width:560px){.entry{grid-template-columns:1fr;gap:0;position:relative;padding:20px 0}.entry svg{position:absolute;top:14px;right:0;width:66px}.entry small{font-size:13px;display:block;min-height:42px;padding:10px 69px 0 0}.entry h2{margin-top:12px}header label{margin:0;width:100%}.tools{gap:9px;padding:14px 0}button{padding:5px 8px;font-size:15px}footer{gap:8px}}
+.entry[data-kind="专题"]{border-top:2px solid #305649}.entry small em{font-style:normal;font-weight:600;color:#8f3c28;white-space:nowrap;display:inline-block}.entry small{display:block}.entry[data-kind="专题"] h2{margin:10px 0}.entry small em:before{content:"　·　"}@media(max-width:560px){.entry small em{display:block}.entry small em:before{content:""}.entry[data-kind="专题"] small{padding-top:0}}
 </style></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -20,19 +21,21 @@
 <symbol id="图-建筑力学" viewBox="0 0 120 84"><path fill="#254375" d="M0 0H120V84H0Z"/><g stroke="#a5c2df" fill="none"><path d="M6 70H114M60 4V80M6 22H114" stroke-dasharray="3 3"/><path stroke-width="2" d="M10 70A50 50 0 0 1 110 70M22 70A38 38 0 0 1 98 70M60 20V32M25 35L33 43M95 35L87 43M14 51L25 55M106 51L95 55M41 24L46 35M79 24L74 35"/><path stroke="#ffc476" stroke-width="2" d="M16 70Q60 -19 104 70M16 14Q60 103 104 14"/></g></symbol>
 <symbol id="图-人工智能" viewBox="0 0 120 84"><path fill="#242934" d="M0 0H120V84H0Z"/><g fill="none" stroke="#9db7fc"><path d="M13 44L58 22L107 44L58 66Z M13 54L58 76L107 54M13 34L58 56L107 34"/></g><path fill="#9db7fc" d="M13 29L58 7L107 29L58 51Z"/><path stroke="#242934" d="M36 18L82 40M59 7L107 29M36 40L82 18"/><circle fill="#fa784b" cx="59" cy="29" r="8"/></symbol>
 <symbol id="图-三篇选读" viewBox="0 0 120 84"><path fill="#e8dbc5" d="M0 0H120V84H0Z"/><g transform="rotate(-12 60 42)"><path fill="#a53a25" d="M20 12H44V68H20Z"/><path fill="#275a51" d="M48 12H72V68H48Z"/><path fill="#284877" d="M76 12H100V68H76Z"/><path stroke="#f8eaca" stroke-width="2" d="M23 21H41M51 21H69M79 21H97M23 58H41M51 58H69M79 58H97"/></g></symbol>
+<symbol id="图-逻辑与判断" viewBox="0 0 120 84"><path fill="#552536" d="M0 0H120V84H0Z"/><g stroke="#ffdeba" fill="none" stroke-width="1.4"><circle cx="43" cy="42" r="29"/><circle cx="77" cy="42" r="29"/><path d="M10 42H110M60 7V77" stroke-dasharray="2 4"/></g><path fill="#e69578" d="M60 18.5A29 29 0 0 0 60 65.5A29 29 0 0 0 60 18.5"/><circle cx="60" cy="42" r="7" fill="#552536"/><circle cx="60" cy="42" r="2" fill="#fff4d8"/></symbol>
 </defs></svg>
 <header><div><small>每日认知拓展</small><h1>阅读目录</h1></div>
 <label><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="搜索主题、标题或关键词" aria-label="搜索主题、标题或关键词"></label></header>
 <main><div class="tools"><div role="group" aria-label="按领域或类型筛选" id="groups"></div><span id="count" role="status"></span></div>
 <div id="shelf">
 <!-- 作品开始 -->
+<a class="entry" data-group="心智与思考" data-kind="专题" href="专题/提升认知/专题首页.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-逻辑与判断"/></svg><div><small>心智与思考　/　逻辑与判断　·　专题<em>资料研读中</em></small><h2>提升认知</h2><p>别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？正在对读不同领域的材料，尚未编排章节。</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" data-group="技术与工程" data-kind="专题" href="专题/AI模型原理/学习地图.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-人工智能"/></svg><div><small>技术与工程　/　人工智能　·　专题<em>已发布第 1 章</em></small><h2>从零读懂 AI 模型</h2><p>一条临时换厅的影讯，怎样改变模型写下的第一个字？从这里逐步理解模型怎样学习、生成和使用工具。第一版规划 11 卷 48 章。</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="心智与思考" data-kind="单篇" href="作品/心智与思考/【心理学】记忆的来处.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-心理学"/></svg><div><small>心智与思考　/　心理学</small><h2>我明明记得，怎么会错？</h2><p>看一眼候车室，留下一句最初的印象。后来三个人都记得同一件事，你手上究竟有几份证据？</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="自然与科学" data-kind="单篇" href="作品/自然与科学/【天文】冬至的日落.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-天文"/></svg><div><small>自然与科学　/　天文</small><h2>冬至看日落，得比月初早出门吗？</h2><p>先把到码头的时间定在 17:41，再到全年图里找两天。白昼一样长，日落也在同一时刻吗？</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="自然与科学" data-kind="单篇" href="作品/自然与科学/【动物行为】椋鸟的冬天.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-动物行为"/></svg><div><small>自然与科学　/　动物行为</small><h2>把候鸟送错地方，它还认得路吗？</h2><p>从苏黎世出发的两只椋鸟讲起。把三组脚环记录叠到地图上，找找最能改变你想法的那几个点。</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="艺术与设计" data-kind="单篇" href="作品/艺术与设计/【视觉设计】审美怎么练.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-视觉设计"/></svg><div><small>艺术与设计　/　视觉设计</small><h2>审美怎么练？从一朵烟花到一张票</h2><p>三张海报，哪一张让你想走进画里的夜晚？再把同样的颜色用在购票页，看看你会留下哪一笔。</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="经济与社会" data-kind="单篇" href="作品/经济与社会/【货币银行】贷款的来去.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-货币银行"/></svg><div><small>经济与社会　/　货币银行</small><h2>借来的钱，原先在谁账上？</h2><p>让印刷店买同一台机器，只换卖家的开户行。盯住放贷款的那家银行手里还剩多少准备金。</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="技术与工程" data-kind="单篇" href="作品/技术与工程/【建筑力学】倒过来的拱.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-建筑力学"/></svg><div><small>技术与工程　/　建筑力学</small><h2>穹顶裂了，为什么要挂一根绳？</h2><p>把垂下来的绳翻个面，再换一次重物的位置，试着让压力线留在拱身里。</p></div><span aria-hidden="true">↗</span></a>
-<a class="entry" data-group="技术与工程" data-kind="专题" href="专题/AI模型原理/学习地图.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-人工智能"/></svg><div><small>技术与工程　/　人工智能　·　专题</small><h2>从零读懂 AI 模型</h2><p>从一条临时换厅的影讯出发，跟着模型生成第一个字，再追到它怎样学习、使用工具和处理图像。第一版规划 11 卷 48 章，已发布第 1 章。</p></div><span aria-hidden="true">↗</span></a>
 <a class="entry" data-group="选读" data-kind="选读" href="作品/选读/候鸟、银行与穹顶.html"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-三篇选读"/></svg><div><small>选读　/　三篇选读</small><h2>候鸟、银行与穹顶</h2><p>翻一翻候鸟的旅行记录，坐到银行柜台后面，或者翻转一根悬在半空的绳。</p></div><span aria-hidden="true">↗</span></a>
 <!-- 作品结束 -->
 </div>
@@ -40,7 +43,7 @@
 <footer><span>每日认知拓展　／　<a href="选题库.md">浏览选题库</a></span><a href="#top" id="back">回到顶部 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s),q=$('input'),items=[...document.querySelectorAll('.entry')];
-const categories=['全部',...new Set(items.filter(x=>x.dataset.kind!=='选读').map(x=>x.dataset.group)),'专题','选读'];
+const categories=['全部','专题','单篇','选读',...new Set(items.filter(x=>x.dataset.kind!=='选读').map(x=>x.dataset.group))];
 const normalize=s=>s.toLowerCase().replace(/[\s，。？！·【】、]/g,'');
 const keys=items.map(a=>normalize(a.textContent+decodeURIComponent(a.getAttribute('href')).split('/').pop()));
 const state=new URLSearchParams(location.hash.slice(1));
