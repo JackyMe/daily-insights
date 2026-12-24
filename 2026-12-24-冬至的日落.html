@@ -88,16 +88,115 @@ section{padding-top:2.5em}
 }
 @media(max-width:365px){.dates button,table{font-size:.875rem}h1{font-size:1.6rem}.rail{font-size:.9rem}}
 @media(hover:hover){button:hover,fieldset label:hover{box-shadow:inset 0 0 0 2px currentColor}}
+
+/* 香港日照年历 */
+:root{--paper:#f6f7ff;--navy:#27264a;--blue:#4237aa;--hot:#9a342e;--dim:#565474;--line:#d3d4e6;--gold:#5544cb}
+body{background:#fcfcff;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3{font-family:inherit;letter-spacing:-.035em}
+header{background:linear-gradient(#e4e3ff,#f5f4ff 47%,#fdd9ca);color:var(--navy);padding:22px 0 0;text-align:left}
+.topline,.heroCopy,.cover,.almanac,main,footer{width:min(92%,1280px);margin:auto}
+.topline{font-size:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #9f9cc6;padding-bottom:12px;letter-spacing:.09em;color:#433898}
+.topline b:before{content:"";display:inline-block;background:#df5e45;vertical-align:middle;margin-right:12px;border-radius:50%;width:23px;height:23px}
+.heroCopy{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;padding:24px 0 28px}
+.heroCopy h1{font-size:clamp(36px,4.5vw,68px);line-height:1.25;margin:0;letter-spacing:-.04em}
+.heroCopy p{margin:0;max-width:28em;padding:0}
+.cover{max-width:1280px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;background:white;border-radius:22px 22px 0 0}
+.view{grid-column:1/-1}
+.scene{border-radius:22px 22px 0 0}
+.stamp{top:6%;left:5%;transform:none;background:none;font:400 clamp(3rem,6.3vw,6rem)/1 system-ui;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.stamp small{display:block;font:500 15px/1.6 system-ui;letter-spacing:.15em}
+.dates{padding:20px;justify-content:start;gap:10px}
+.dates button,button{border-radius:40px}
+.dates button{color:var(--blue)}
+#pier{text-align:right;padding:15px 30px 15px 0;font-weight:600}
+button[aria-pressed=true],.lab button.jump{background:var(--blue);border-color:var(--blue);color:white}
+.almanac{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:10px 18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.almanac a{text-decoration:none;font-weight:600;font-size:1rem}
+.almanac a:hover{text-decoration:underline}
+header :focus-visible,.lab :focus-visible,:focus-visible{outline:3px solid #a33626;outline-offset:3px}
+section{padding:68px 0}
+section+section{border-top:1px solid var(--line)}
+.step{color:var(--blue)}
+.source{border-color:#9890ed;font-size:1rem}
+.dayCards,.ledger,.orbitLab figure,.lab{background:#eeeffc;padding:clamp(20px,2.5vw,38px);border-radius:16px;margin:1em 0}
+.dategrid{display:grid;grid-template-columns:.6fr repeat(3,1fr);gap:0;text-align:center;margin-top:16px}
+.dategrid>*{padding:6px 0;border-bottom:1px solid #cdcdea}
+.dategrid strong{background:#dedfff;color:var(--blue)}
+.lab{color:var(--navy);background:#ebeafa}
+.lab .note,.delta{color:var(--blue)}
+.track:after{border-color:#353466}
+input,#shift{accent-color:var(--blue)}
+table{margin:0}
+#result{min-height:6.3em}
+.orbit{margin:0 auto 14px}
+.longIntro{max-width:760px;margin-inline:auto}
+.longIntro:first-child{margin:0}
+#cycle{padding-block:70px}
+.skyGrid{margin:2em 0 1em;background:#efefff;border-radius:18px;padding:clamp(18px,3vw,40px);font-size:1rem}
+.plotHead,.plotLegend,.snap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.plotLegend{color:var(--blue);justify-content:center;gap:12px;font-size:.93rem}
+.plotLegend span:first-child{color:var(--hot)}
+#plot svg{display:block;width:100%;height:auto;margin:10px 0}
+.plotHead span{font-size:.95rem;color:var(--dim)}
+.dials{background:white;border-radius:12px;padding:20px 22px}
+.dials label{font-size:1.18em}
+.dials input{width:100%;height:32px;margin:6px 0}
+.snap{justify-content:start;margin:0 0 15px}
+.snap button{font-size:.96rem;padding:7px 13px;min-height:40px}
+#readDay{display:block;line-height:1.7;font-weight:600;color:var(--blue);margin-top:14px;min-height:3.5em}
+.twoChecks{margin:40px 0}
+.twoChecks h3,.longIntro h3{margin:0;font-size:1.3em}
+fieldset label:has(:checked){background:#eeedff;border-color:var(--blue)}
+@media(min-width:1020px){
+.fold,.skyGrid,.twoChecks,footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5.2%;align-items:start}
+.fold>div,.fold>.source{grid-column:1}
+.fold>.lab,.fold>.dayCards,.fold>.ledger,.fold>figure{grid-area:1/2/5/3;margin:0}
+#strip{grid-template-columns:.87fr 1.13fr}
+.fold>div>p:last-child{margin-bottom:0}
+#strip>div:last-child{margin-top:20px}
+#dock .ledger{margin-top:40px}
+#dock .ledger:before{content:"两次航程　／　香港时间";display:block;margin-bottom:20px;font-weight:600;color:var(--blue)}
+.orbitLab>div>p:first-child{margin-top:1em}
+#cycle .source{max-width:725px}
+.skyGrid{grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);column-gap:4%;align-items:center}
+footer{grid-template-columns:.6fr 1fr}
+footer>div{position:sticky;top:4em}
+fieldset:first-of-type{margin-top:0}
+}
+@media(min-width:1020px) and (min-height:720px){.fold>.ledger,.fold>figure,.fold>.lab{position:sticky;top:6vh}}
+@media(max-width:1019px){
+main,footer{width:min(91%,740px)}
+.cover{display:block}
+.dates{justify-content:center;padding:14px}
+#pier{text-align:center;padding:0 12px 18px}
+.heroCopy{display:block}.heroCopy h1{margin-bottom:.3em}.heroCopy p{max-width:34em}
+section,#cycle{padding:42px 0}
+.plotWindow{margin-bottom:18px}
+}
+@media(max-width:600px){
+.topline{letter-spacing:0;font-size:.76rem}.topline b:before{width:12px;height:12px;margin-right:5px}
+.heroCopy h1{font-size:clamp(1.72rem,7.6vw,2.5rem)}
+.stamp{top:7%;font-size:2.15rem}.stamp small{font-size:.78rem}
+.dates,.dayCards,.ledger,.lab,.orbitLab figure{padding:14px 10px}
+.skyGrid{padding:14px 9px;margin-inline:-5px}
+.dials{padding:14px 10px}.dials button{font-size:.9rem;padding:6px 9px}
+.plotLegend{font-size:.83rem}
+.dategrid{font-size:.95rem}.twoChecks>div+div{margin-top:25px}
+}
+
+.stamp{text-shadow:0 1px 5px #241c47}
+@media(min-width:1020px) and (max-height:805px){header .scene{height:min(37vh,362px)}.heroCopy h1{font-size:clamp(36px,4vw,58px)}.heroCopy{padding:18px 0}.stamp{font-size:clamp(3rem,5vw,4.5rem);top:3%;left:6%}}
+@media(max-width:600px){.stamp{left:6%;font-size:1.68rem}}
 </style>
 </head>
 <body>
 <header>
-<div class="topline">每日认知拓展　·　2026.12.24</div>
+<div class="topline"><b>香港　／　日照年历</b><span>每日认知拓展　2026.12.24</span></div><div class="heroCopy">
 <h1>冬至看日落，<br>得比月初早出门吗？</h1>
 <p>想象你在香港等船。十二月一日，傍晚五点四十一分赶到码头，太阳已经落了。冬至那天，白昼更短。你还是这个点到，来得及看日落吗？</p>
-<div class="cover">
+</div><div class="cover">
 <div class="view">
-<svg class="scene" viewBox="0 0 960 324" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg class="scene" viewBox="0 0 960 324" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#334165"/><stop offset=".45" stop-color="#a06775"/><stop offset=".87" stop-color="#f69a75"/><stop offset="1" stop-color="#ffc886"/></linearGradient>
  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ad7475"/><stop offset=".48" stop-color="#4a5169"/><stop offset="1" stop-color="#132e40"/></linearGradient>
@@ -119,7 +218,7 @@ section{padding-top:2.5em}
 <path d="M321 247h135l-11 3H337zm18 9h82l-24 3zM0 257h193v13H0zm159 13h16v54h-16zm-85 0h14v54H74zm35-86h14v78h-14zm-104 4 67-35h74l31 35z"/>
 <path fill="none" stroke="#182e43" stroke-width="3" d="M303 117q10-5 17 3 2-7 14-9m14 17q7-4 13 1 3-7 12-7m334-25q7-2 12 4 5-7 14-7"/></g>
 </svg>
-<div class="stamp">17:41</div>
+<div class="stamp"><small>抵达码头</small>17:41</div>
 </div>
 <div class="dates" role="group" aria-label="切换到达码头的日期">
 <button aria-pressed="true">12 月 1 日</button><button aria-pressed="false">12 月 22 日 · 冬至</button>
@@ -127,27 +226,30 @@ section{padding-top:2.5em}
 <output id="pier" aria-live="polite">日落 17:38，晚到了 3 分钟。换到冬至看看。</output>
 </div>
 </header>
+<nav class="almanac" aria-label="年历目录"><a href="#dock">等船</a><a href="#strip">移动白昼</a><a href="#sun">太阳的正午</a><a href="#cycle">全年图</a><a href="#back">回程</a><a href="#review">自测</a></nav>
 <main>
-<section>
+<section id="dock" class="fold"><div>
 <span class="step">一　／　码头</span>
 <h2>早起的人会讲另一个故事</h2>
 <p>冬至这天，你还有四分钟。若是每天傍晚都来等这班船，很容易觉得，白天已经开始变长了。</p>
 <p>可要是和开早班船的人聊一聊，你会听到另一半。十二月一日早上六点五十，日出已过了四分钟。到了冬至，同一时刻还得再等九分钟。</p>
+</div><div class="ledger">
 <table aria-label="2026 年香港两天的日出、日落及两者的间隔">
 <thead><tr><th>香港</th><th>日出</th><th>日落</th><th>白昼</th></tr></thead>
 <tbody><tr><th>12 月 1 日</th><td>06:46</td><td>17:38</td><td>10 小时 52 分</td></tr>
 <tr><th>12 月 22 日</th><td>06:59</td><td>17:45</td><td>10 小时 46 分</td></tr></tbody></table>
-<p>早晨少了 13 分钟，傍晚多了 7 分钟。算下来，白昼确实短了 6 分钟。</p>
+</div>
+<div><p>早晨少了 13 分钟，傍晚多了 7 分钟。算下来，白昼确实短了 6 分钟。</p>
 <p>不过，这笔账还没解释最奇怪的地方。白天在缩短，为什么偏偏有一头在往外长？</p>
-<p class="source">等船的情境和海景是虚构的。时刻取自<a href="https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf">香港天文台《2026 年十二月月历》</a>，每天方框内左列前三行依次为日出、日中天、日落。先留意中间那一行。</p>
+</div><p class="source">等船的情境和海景是虚构的。时刻取自<a href="https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf">香港天文台《2026 年十二月月历》</a>，每天方框内左列前三行依次为日出、日中天、日落。先留意中间那一行。</p>
 </section>
-<section>
+<section id="strip" class="fold"><div>
 <span class="step">二　／　月历</span>
 <h2>把手指按在白昼的正中间</h2>
 <p>想象把白昼做成一条纸带，每分钟占一样长的一小格。左端写日出，右端写日落。把两端捏在一起，对折。月初那天的折痕会落在几点？</p>
 <p>白昼的一半是 5 小时 26 分，从 06:46 往后数，正好到 <b>12:12</b>。同样折一次冬至的纸带，折痕却落到了 <b>12:22</b>。</p>
 <p>先把手指按在月初的折痕上，让白昼缩短。看看太阳本该几点落山。再松开手，把折痕往后挪十分钟。</p>
-<div class="lab" role="group" aria-label="调整白昼长度和中点的模型">
+</div><div class="lab" role="group" aria-label="调整白昼长度和中点的模型">
 <h3>试着还原冬至那一天</h3>
 <div class="controls">
 <label><input type="checkbox" id="shrink">白昼缩短 6 分钟</label>
@@ -158,7 +260,7 @@ section{padding-top:2.5em}
 <div class="controls" style="margin-top:0">
 <button id="keep">中点归位</button><button class="jump" id="move">推迟 10 分钟</button>
 </div>
-<div class="note">白圈标出月初时刻，金点是你调出的时刻。三行都从白圈算起，每格 1 分钟，越往右越晚。</div>
+<div class="note">空心圈标出月初时刻，紫点是你调出的时刻。三行都从白圈算起，每格 1 分钟，越往右越晚。</div>
 <div id="rails">
 <div class="rail"><b>日出 <span>06:46</span></b><div class="track"><i class="dot"></i></div><div class="delta">不变</div></div>
 <div class="rail"><b>中点 <span>12:12</span></b><div class="track"><i class="dot"></i></div><div class="delta">不变</div></div>
@@ -166,18 +268,19 @@ section{padding-top:2.5em}
 </div>
 <output id="result" aria-live="polite"></output>
 </div>
-<p>只让纸带变短，两头各往里收 3 分钟，日落会提前到 17:35。可整条纸带又往后挪了 10 分钟，日落便到了 17:45。<strong>傍晚多出的 7 分钟，是这两股变化抵消后剩下的。</strong>早上恰好相反，两股变化都把日出往后推。</p>
-<p>到这里，我们只是在纸上把白昼分成两半。天空里也能找到这十分钟吗？</p>
+<div><p>只让纸带变短，两头各往里收 3 分钟，日落会提前到 17:35。可整条纸带又往后挪了 10 分钟，日落便到了 17:45。<strong>傍晚多出的 7 分钟，是这两股变化抵消后剩下的。</strong>早上恰好相反，两股变化都把日出往后推。</p>
+<p>到这里，我们只是在纸上把白昼分成两半。天空里也能找到这十分钟吗？</p></div>
 </section>
-<section>
+<section id="sun" class="fold"><div>
 <span class="step">三　／　杆影</span>
 <h2>太阳也有自己的正午</h2>
 <p>在十二月的香港，找一根竖直的旗杆。上午，影子偏向西边。下午，影子偏向东边。在这中间，有一刻影子正好指向北方。此时太阳位于正南方，正经过天上那条连接南北、穿过你头顶的线。月历把这个时刻叫作<b>日中天</b>。这就是当地太阳的正午。</p>
 <p>月历中间那一行，十二月一日印着 <b>1212</b>，冬至印着 <b>1222</b>。哪怕把早晚两行盖住，只记下旗杆的影子指向正北的时刻，也能发现那十分钟。</p>
 <p>太阳在中天前后走过的弧线大致对称，所以中天时刻很接近白昼中点。两者在这两天恰好吻合。别就此拿折纸代替天文台的计算。单是月历只记到分钟，就足以让两种读法出现差别。12 月 2 日，表上 06:47 和 17:38 的正中间是 12:12:30，中天那一行写的是 12:13。</p>
 <p>同一时区里，偏东和偏西的两座城共用一套钟。太阳先在东边那座城过中天，再轮到西边那座，两地的太阳正午自然没法都落在十二点。可码头没搬家，钟也没调整，为什么正午还会一天天往后走？</p>
-<p>先把地轴摆正，从北极上空看。今天正午，赤道上的小红点正对着太阳。等地球相对于远方的星星自转整整一圈，红点又朝向原来的方向。偏偏这时，地球已经沿着公转轨道往前走了一段。</p>
-<figure>
+</div><div class="dayCards"><b>香港天文台　／　十二月</b><div class="dategrid"><span>日</span><span>日出</span><span>中天</span><span>日落</span><b>1</b><span>06:46</span><strong>12:12</strong><span>17:38</span><b>2</b><span>06:47</span><strong>12:13</strong><span>17:38</span><b>8</b><span>06:50</span><strong>12:15</strong><span>17:40</span><b>15</b><span>06:55</span><strong>12:18</strong><span>17:42</span><b>22</b><span>06:59</span><strong>12:22</strong><span>17:45</span><b>24</b><span>07:00</span><strong>12:23</strong><span>17:46</span><b>31</b><span>07:02</span><strong>12:26</strong><span>17:50</span></div><p class="note">先遮住早、晚两列。只看中间加深的时刻，太阳的正午也在慢慢移动。</p></div></section>
+<section class="fold orbitLab"><div><h2>自转一圈，还差一点</h2><p>先把地轴摆正，从北极上空看。今天正午，赤道上的小红点正对着太阳。等地球相对于远方的星星自转整整一圈，红点又朝向原来的方向。偏偏这时，地球已经沿着公转轨道往前走了一段。</p>
+</div><figure>
 <svg class="orbit" viewBox="0 0 390 247" role="img" aria-label="从北极上空看，地球从右下移到右上。自转一圈后红点仍向左，太阳已在左下方，需要再逆时针转一点。">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#155865" d="M0 0 10 5 0 10Z"/></marker></defs>
 <path d="M331 191A276 276 0 0 0 292 49" fill="none" stroke="#afaea1" stroke-dasharray="4 4"/>
@@ -193,7 +296,7 @@ section{padding-top:2.5em}
 </svg>
 <figcaption>俯视示意。虚线指向原来的方向，金线指向太阳。为看清夹角，图中把一天走过的路大大夸张了，暂且把地轴画正。</figcaption>
 </figure>
-<p>红点还得跟着地球再转一点，才能重新朝向太阳。我们平常说的 24 小时里，已经算进了这段平均要多转的时间。关键在于，<strong>每天要补的那一点，大小会变。</strong></p>
+<div><p>红点还得跟着地球再转一点，才能重新朝向太阳。我们平常说的 24 小时里，已经算进了这段平均要多转的时间。关键在于，<strong>每天要补的那一点，大小会变。</strong></p>
 <p>图中，地球绕太阳转过的角度越大，红点需要补转的角度也越大。地球的轨道略呈椭圆，每年一月初最靠近太阳，公转也最快。十二月底，地球已经走得很快了。</p>
 <p>再把地轴放回真实的倾斜角度。站在地上，拿远处的星星做背景，你会发现太阳每年都在星空里走一圈。它相对群星每天向东挪一点，有时还偏北，有时偏南。想象你斜穿一条东西走向的街，走同样多的步数，越顺着街道走，向东走得越远。地球自转要追上的，正是太阳向东挪的那一段。</p>
 <p>冬至附近，太阳走到最南边，相对群星几乎正往东移。两种效应赶在了一起。从一个太阳正午等到下一个，大约要等 24 小时又 30 秒。一天不过半分钟，三个星期过去，码头的钟上已经看得出差别。</p>
@@ -201,14 +304,54 @@ section{padding-top:2.5em}
 <p>还会有差别。把地球的赤道一直向外延伸，投到想象中的天球上，就是天球赤道。太阳一年走过的路线与它斜交，夹角约 23.4°。春秋分附近，太阳斜穿赤道，南北方向的变化很明显。到了冬至附近，太阳走到最南边，几乎沿着东西方向走。即使地球沿圆轨道匀速公转，折算成绕地轴的角度，每天也有快慢。</p>
 <p>天文学家把真实太阳给出的时间减去当地一颗假想的、匀速报时的太阳给出的时间，叫作“均时差”。判断明天的正午会不会更晚，要看这个差值<b>怎样变</b>。看它今天离零有多远，只能知道今天两种时间差多少。</p>
 </details>
-<p class="source">沿图再想一步，可读<a href="https://aa.usno.navy.mil/faq/eqtime">美国海军天文台的均时差图解</a>，变化率图中每天相差半分钟，就对应着 30 秒。<a href="https://www.nao.ac.jp/faq/a0104.html">日本国立天文台</a>解释了中天与白昼中点为何接近。想看真实天空，可翻<a href="https://www.hko.gov.hk/tc/education/astronomy-and-time/astronomy/00736-Understanding-the-Sun-Path-The-Figure-8-in-the-Sky.html">清水湾六个早晨七点十分的合成照片</a>。</p>
+</div><p class="source">沿图再想一步，可读<a href="https://aa.usno.navy.mil/faq/eqtime">美国海军天文台的均时差图解</a>，留意十二月底的曲线，纵轴上每天负半分钟，意味着从一个太阳正午到下一个要多等约 30 秒。<a href="https://www.nao.ac.jp/faq/a0104.html">日本国立天文台</a>解释了中天与白昼中点为何接近。想看真实天空，可翻<a href="https://www.hko.gov.hk/tc/education/astronomy-and-time/astronomy/00736-Understanding-the-Sun-Path-The-Figure-8-in-the-Sky.html">清水湾六个早晨七点十分的合成照片</a>。</p>
 </section>
-<section>
-<span class="step">四　／　回程</span>
+<section id="cycle">
+<div class="longIntro">
+<span class="step">四　／　全年观测</span>
+<h2>把一年的白昼，按折痕排开</h2>
+<p>如果只给你一条纸带，告诉你它有多长，你能靠它定好去看日落的闹钟吗？我们用整本年历试一下。</p>
+</div>
+<div class="skyGrid">
+<div class="plotWindow">
+<div class="plotHead"><b>香港　2026</b><span>每个点代表一天，越高白昼越长</span></div>
+<div id="plot" role="img" aria-label="全年白昼中点与时长的关系图。越往右，中点越晚。越往上，白昼越长。下方可按日期读取原始数据。"></div>
+<div class="plotLegend"><span>●　12 月 1 日作参照</span><span>◎　当前日期</span></div>
+</div>
+<div class="dials">
+<label for="season">选一天　<b id="chosen"></b></label>
+<input type="range" min="0" max="364" value="9" id="season">
+<div class="snap"><button data-date="9">1 月 10 日</button><button data-date="171">6 月 21 日</button><button data-date="276">10 月 4 日</button><button data-date="355">12 月 22 日</button></div>
+<table aria-label="对比两天的日期与时间"><thead><tr><th>香港时间</th><th>12 月 1 日</th><th id="compDate">1 月 10 日</th></tr></thead><tbody>
+<tr><th>日出</th><td>06:46</td><td id="riseN"></td></tr><tr><th>日落</th><td>17:38</td><td id="setN"></td></tr>
+<tr><th>白昼时长</th><td>10 时 52 分</td><td id="spanN"></td></tr>
+<tr><th>白昼中点</th><td>12:12</td><td id="midN"></td></tr>
+<tr><th>日中天</th><td>12:12</td><td id="noonN"></td></tr>
+</tbody></table>
+<output id="readDay" aria-live="polite"></output>
+</div></div>
+<p class="source">横轴用日出与日落的算术中点，纵轴用两者的间隔。数据为香港天文台<a href="https://data.gov.hk/en-data/dataset/hk-hko-rss-times-of-sunrise-suntransit-sunset/resource/65e96ebd-956c-492e-9152-080422764487">全年时刻表</a>。同一位置可以叠着好几天。若中点带 30 秒，那是两个整分钟取平均的结果，天文台原表只列到分。</p>
+<div class="twoChecks">
+<div><h3>横着找，两天一样长</h3>
+<p>先看 1 月 10 日和 12 月 1 日。两个点落在同一条水平线上，都有 10 小时 52 分的白昼。可是一个点在右，一个点在左。</p>
+<p>从十二月这一天换回一月那一天，早上从 06:46 换到 07:05，傍晚从 17:38 换到 17:57。整张纸带原封不动往后挪了 19 分钟。你上次在纸带上做的“只移中点”，在真实的一年里就能找到。</p></div>
+<div><h3>竖着找，两道折痕重合</h3>
+<p>再点 10 月 4 日。两道折痕都在 12:12，可十月的日落迟了半小时。那天早晨多出的半小时，和傍晚多出的半小时，刚好拼成了一整小时。</p>
+<p>反过来也行。只要告诉我中点和时长，我就能把纸带折起来，从中点往左右各量半条，找回日出与日落。这张图把一整年的时刻表换了个摆法，两端的信息还都在。</p></div>
+</div>
+<div class="longIntro">
+<h3>这条曲线，和天空里的“8”是什么关系？</h3>
+<p>在同一地点、同一钟点，隔些日子记录太阳的位置，合在一起，常能看到一道歪歪的“8”。那叫日行迹。上图也有两个圈，长得像，却不能把它直接当成天空照片。</p>
+<p>想象把一张照片上的太阳向上挪一厘米。要把这一厘米换成白昼多出来的分钟，你还得知道拍摄地点、镜头朝向和拍摄时间。照片记录太阳在天空中的位置。这里把一整天压成一个点，直接记录白昼这段时间的长短和早晚。</p>
+<p>两张图又确实是近亲。太阳一年里向南向北走，改变了它走过天空的高度，也改变了香港白昼的长短。太阳正午的早晚在变，同一钟点去看，太阳离正午的位置也就时近时远。两个变化各有自己的节奏，才画出了这样一条会折回来的线。</p>
+<p class="source">对照<a href="https://www.hko.gov.hk/tc/education/astronomy-and-time/astronomy/00736-Understanding-the-Sun-Path-The-Figure-8-in-the-Sky.html">香港天文台图五、图六的日行迹</a>。上图为本文按日出日落另绘的统计图。</p>
+</div></section>
+<section id="back" class="fold"><div>
+<span class="step">五　／　回程</span>
 <h2>最早的日落，去了哪一天？</h2>
 <p>秋分过后，太阳直射的地方向南移。在香港，正午的太阳越来越低，每天从升起到落下，在地平线上方走过的弧线也越来越短。可到了冬至跟前，太阳向南挪得越来越慢，白昼长度几乎停在原地。这时候，正午还在往后走。纸带几乎没再缩短，却仍在向右滑。</p>
 <p>于是，冬至还没来，日落已经开始变晚。过了冬至，白昼慢慢变长，可只要早晨分到的那点增量还赶不上正午推迟的脚步，日出照样能一天比一天晚。</p>
-<table aria-label="香港天文台跨年时刻表中按分钟比较的三个极值">
+</div><div class="ledger"><table aria-label="香港天文台跨年时刻表中按分钟比较的三个极值">
 <thead><tr><th>在香港查到的日期</th><th>比较什么</th><th>表上读数</th></tr></thead>
 <tbody>
 <tr><td>2026.11.24 至 12.02</td><td>最早日落</td><td>17:38</td></tr>
@@ -217,17 +360,17 @@ section{padding-top:2.5em}
 </tbody></table>
 <p class="note">按香港时间，比较 2026 年 11 月至 2027 年 1 月。白昼按表列的日落时刻减去日出时刻计算。时刻只列到分，所以会有多天并列。要分出哪天早几秒，得找更精细的资料。</p>
 <p class="source">可查香港天文台的<a href="https://www.hko.gov.hk/en/gts/astron2026/files/2026cal11.pdf">十一月</a>、<a href="https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf">十二月</a>与<a href="https://www.hko.gov.hk/en/gts/astron2027/files/2027cal01.pdf">次年一月</a>月历。换个纬度，错开的天数也会变，见<a href="https://aa.usno.navy.mil/faq/rs_solstices">北纬 40° 的例子</a>。</p>
-<p>最后翻到今天，12 月 24 日。日落是 17:46。再往回翻，11 月 1 日也是 17:46。假如你只坐晚班船，两趟都赶在日落前五分钟到，很难从这两次等船察觉季节走了多远。</p>
+</div><div><p>最后翻到今天，12 月 24 日。日落是 17:46。再往回翻，11 月 1 日也是 17:46。假如你只坐晚班船，两趟都赶在日落前五分钟到，很难从这两次等船察觉季节走了多远。</p>
 <p>可早班船的人知道。那时日出是 06:27，今天是 07:00。两张纸带的右端对得严丝合缝，左端却整整差了 33 分钟。</p>
 <p class="end">下次有人说“白天好像变长了”，我想多问一句。你是早上出门时发现的，还是傍晚回家时发现的？</p>
-<p class="source">月历里的日落，通常按太阳上边缘落到理想地平线来算。楼宇和山会挡住视线，太阳落下后天空还有暮光。<a href="https://aa.usno.navy.mil/faq/RST_defs">日落、暮光和实际亮度的区别</a>。</p>
+</div><p class="source">月历里的日落，通常按太阳上边缘落到理想地平线来算。楼宇和山会挡住视线，太阳落下后天空还有暮光。<a href="https://aa.usno.navy.mil/faq/RST_defs">日落、暮光和实际亮度的区别</a>。</p>
 </section>
 </main>
-<footer>
+<footer id="review"><div>
 <span class="step">自测　／　三题</span>
 <h2>换你来读这份月历</h2>
 <p class="note">每题选一项，最后一起核对。也可以直接回复一行题号和选项。作答只留在当前页面。</p>
-<form>
+</div><form>
 <div id="score" role="status" tabindex="-1"></div>
 <fieldset><legend>1．假如白昼缩短 8 分钟，同时中点推迟 5 分钟，日落会怎样变？</legend>
 <label><input type="radio" name="q1" value="A">A　提前 3 分钟</label>
@@ -306,6 +449,46 @@ form.onsubmit=e=>{
  score.textContent='答对 '+count+' / 3 题。每题下方都有解释。';
  score.focus();score.scrollIntoView({block:'center'});
 };
+
+// 香港天文台 2026 SRS 数据，三列为自零点起的日出、中天、日落分钟数。
+const yearTimes=[[423,747,1071],[423,747,1071],[423,748,1072],[424,748,1073],[424,749,1073],[424,749,1074],[424,749,1075],[424,750,1075],[425,750,1076],[425,751,1077],[425,751,1077],[425,751,1078],[425,752,1079],[425,752,1079],[425,753,1080],[425,753,1081],[425,753,1082],[425,754,1082],[425,754,1083],[425,754,1084],[425,755,1084],[425,755,1085],[425,755,1086],[424,755,1086],[424,756,1087],[424,756,1088],[424,756,1088],[423,756,1089],[423,756,1090],[423,757,1090],[422,757,1091],[422,757,1092],[422,757,1092],[421,757,1093],[421,757,1094],[420,757,1094],[420,757,1095],[420,757,1095],[419,757,1096],[419,757,1097],[418,757,1097],[417,757,1098],[417,757,1098],[416,757,1099],[416,757,1099],[415,757,1100],[414,757,1101],[414,757,1101],[413,757,1102],[412,757,1102],[412,757,1103],[411,757,1103],[410,757,1104],[409,757,1104],[409,757,1105],[408,756,1105],[407,756,1106],[406,756,1106],[406,756,1106],[405,756,1107],[404,755,1107],[403,755,1108],[402,755,1108],[401,755,1109],[401,755,1109],[400,754,1109],[399,754,1110],[398,754,1110],[397,754,1111],[396,753,1111],[395,753,1111],[394,753,1112],[393,753,1112],[392,752,1112],[392,752,1113],[391,752,1113],[390,751,1114],[389,751,1114],[388,751,1114],[387,751,1115],[386,750,1115],[385,750,1115],[384,750,1116],[383,749,1116],[382,749,1116],[381,749,1117],[380,748,1117],[379,748,1117],[378,748,1118],[377,748,1118],[376,747,1118],[375,747,1119],[375,747,1119],[374,746,1119],[373,746,1120],[372,746,1120],[371,745,1120],[370,745,1121],[369,745,1121],[368,745,1122],[367,744,1122],[366,744,1122],[366,744,1123],[365,744,1123],[364,743,1123],[363,743,1124],[362,743,1124],[361,743,1124],[360,742,1125],[360,742,1125],[359,742,1126],[358,742,1126],[357,742,1126],[357,741,1127],[356,741,1127],[355,741,1128],[354,741,1128],[354,741,1128],[353,741,1129],[352,741,1129],[352,740,1130],[351,740,1130],[350,740,1130],[350,740,1131],[349,740,1131],[348,740,1132],[348,740,1132],[347,740,1133],[347,740,1133],[346,740,1134],[346,740,1134],[345,740,1134],[345,740,1135],[344,740,1135],[344,740,1136],[343,740,1136],[343,740,1137],[343,740,1137],[342,740,1138],[342,740,1138],[341,740,1139],[341,740,1139],[341,740,1139],[341,740,1140],[340,740,1140],[340,740,1141],[340,740,1141],[340,741,1142],[339,741,1142],[339,741,1143],[339,741,1143],[339,741,1143],[339,741,1144],[339,741,1144],[339,742,1145],[339,742,1145],[339,742,1145],[339,742,1146],[339,742,1146],[339,743,1147],[339,743,1147],[339,743,1147],[339,743,1148],[339,743,1148],[339,744,1148],[339,744,1148],[339,744,1149],[339,744,1149],[339,744,1149],[340,745,1150],[340,745,1150],[340,745,1150],[340,745,1150],[341,745,1150],[341,746,1151],[341,746,1151],[341,746,1151],[342,746,1151],[342,747,1151],[342,747,1151],[342,747,1151],[343,747,1151],[343,747,1151],[343,748,1151],[344,748,1151],[344,748,1151],[345,748,1151],[345,748,1151],[345,748,1151],[346,749,1151],[346,749,1151],[346,749,1151],[347,749,1151],[347,749,1151],[348,749,1151],[348,749,1150],[348,749,1150],[349,749,1150],[349,750,1150],[350,750,1149],[350,750,1149],[351,750,1149],[351,750,1148],[351,750,1148],[352,750,1148],[352,750,1147],[353,750,1147],[353,750,1146],[353,750,1146],[354,750,1146],[354,750,1145],[355,750,1145],[355,750,1144],[356,750,1143],[356,750,1143],[356,749,1142],[357,749,1142],[357,749,1141],[358,749,1140],[358,749,1140],[358,749,1139],[359,749,1139],[359,749,1138],[359,748,1137],[360,748,1136],[360,748,1136],[361,748,1135],[361,748,1134],[361,747,1133],[362,747,1133],[362,747,1132],[362,747,1131],[363,747,1130],[363,746,1129],[363,746,1129],[364,746,1128],[364,746,1127],[364,745,1126],[365,745,1125],[365,745,1124],[365,744,1123],[365,744,1122],[366,744,1121],[366,743,1120],[366,743,1120],[367,743,1119],[367,742,1118],[367,742,1117],[367,742,1116],[368,741,1115],[368,741,1114],[368,741,1113],[369,740,1112],[369,740,1111],[369,740,1110],[369,739,1109],[370,739,1108],[370,739,1107],[370,738,1106],[371,738,1105],[371,738,1104],[371,737,1103],[371,737,1102],[372,737,1101],[372,736,1100],[372,736,1099],[373,735,1098],[373,735,1097],[373,735,1096],[373,734,1095],[374,734,1094],[374,734,1093],[374,733,1092],[375,733,1091],[375,733,1090],[375,732,1089],[376,732,1088],[376,732,1087],[376,732,1086],[377,731,1086],[377,731,1085],[377,731,1084],[378,730,1083],[378,730,1082],[378,730,1081],[379,730,1080],[379,729,1079],[379,729,1079],[380,729,1078],[380,729,1077],[381,729,1076],[381,728,1075],[382,728,1074],[382,728,1074],[382,728,1073],[383,728,1072],[383,728,1072],[384,727,1071],[384,727,1070],[385,727,1069],[385,727,1069],[386,727,1068],[386,727,1067],[387,727,1067],[387,727,1066],[388,727,1066],[388,727,1065],[389,727,1065],[389,727,1064],[390,727,1064],[391,727,1063],[391,727,1063],[392,727,1062],[392,727,1062],[393,727,1061],[394,727,1061],[394,728,1061],[395,728,1060],[395,728,1060],[396,728,1060],[397,728,1060],[397,728,1059],[398,729,1059],[399,729,1059],[399,729,1059],[400,729,1059],[401,730,1059],[401,730,1058],[402,730,1058],[403,730,1058],[403,731,1058],[404,731,1058],[405,731,1058],[405,732,1058],[406,732,1058],[407,733,1058],[407,733,1059],[408,733,1059],[409,734,1059],[409,734,1059],[410,735,1059],[410,735,1060],[411,735,1060],[412,736,1060],[412,736,1060],[413,737,1061],[414,737,1061],[414,738,1061],[415,738,1062],[415,739,1062],[416,739,1063],[416,740,1063],[417,740,1063],[418,741,1064],[418,741,1064],[419,742,1065],[419,742,1065],[420,743,1066],[420,743,1066],[420,744,1067],[421,744,1068],[421,745,1068],[422,745,1069],[422,746,1069],[422,746,1070]];
+const midAt=r=>(r[0]+r[2])/2, lengthOfDay=r=>r[2]-r[0];
+const dayName=i=>{const d=new Date(Date.UTC(2026,0,i+1));return (d.getUTCMonth()+1)+' 月 '+d.getUTCDate()+' 日'};
+function drawYear(){
+ const compact=el('plot').clientWidth<460,w=compact?360:610,h=compact?356:426;
+ const left=compact?69:79,right=w-28,top=23,bottom=h-60;
+ const x=m=>left+(m-725)*(right-left)/35,y=t=>bottom-(t-630)*(bottom-top)/195;
+ let lines='',dots='';
+ for(let m of (compact?[730,740,750,760]:[725,730,735,740,745,750,755,760])){
+  lines+='<path d="M'+x(m)+' '+top+'V'+bottom+'" stroke="#cbcae5"/><text x="'+x(m)+'" y="'+(bottom+23)+'" text-anchor="middle">'+clock(m)+'</text>';
+ }
+ for(let v=630;v<=810;v+=30){
+  lines+='<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#cbcae5"/><text x="'+(left-7)+'" y="'+(y(v)+5)+'" text-anchor="end">'+(v/60)+' 小时</text>';
+ }
+ for(const r of yearTimes)dots+='<circle cx="'+x(midAt(r))+'" cy="'+y(lengthOfDay(r))+'" r="'+(compact?2.3:3.5)+'"/>';
+ const base=yearTimes[334];
+ el('plot').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" fill="#353254" font-size="'+(compact?12:15)+'">'+lines+'<text x="'+((left+right)/2)+'" y="'+(h-5)+'" text-anchor="middle">白昼中点　→　越往右越晚</text><g fill="#4a3bb3" fill-opacity=".64">'+dots+'</g><circle fill="#ab341f" cx="'+x(midAt(base))+'" cy="'+y(lengthOfDay(base))+'" r="6"/><circle id="pointer" fill="none" stroke="#1e124f" stroke-width="3" r="10"/></svg>';
+ function setDay(){
+  const i=+el('season').value,r=yearTimes[i],mid=midAt(r),len=lengthOfDay(r);
+  el('pointer').setAttribute('cx',x(mid));el('pointer').setAttribute('cy',y(len));
+  el('chosen').textContent=el('compDate').textContent=dayName(i);
+  el('season').setAttribute('aria-valuetext',dayName(i));
+  el('riseN').textContent=clock(r[0]);el('setN').textContent=clock(r[2]);el('noonN').textContent=clock(r[1]);
+  el('spanN').textContent=Math.floor(len/60)+' 时 '+len%60+' 分';
+  el('midN').textContent=clock(Math.floor(mid))+(mid%1?':30':'');
+  const duration=t=>Math.floor(t)+(t%1?' 分半':' 分钟');
+  const midDiff=mid-midAt(base),diffLen=len-lengthOfDay(base);
+  const deltaText=(v,plus,minus)=>v?(v>0?plus:minus)+(Math.abs(v)===.5?'半分钟':duration(Math.abs(v))):'相同';
+  el('readDay').textContent=i===334?'这就是参照日。两个点完全重合。':'比起 12 月 1 日，白昼长度'+deltaText(diffLen,'多了 ','少了 ')+'，中点'+deltaText(midDiff,'晚 ','早 ')+'。';
+  for(const b of document.querySelectorAll('.snap button'))b.setAttribute('aria-pressed',+b.dataset.date===i);
+ }
+ el('season').oninput=setDay;
+ for(const b of document.querySelectorAll('.snap button'))b.onclick=()=>{el('season').value=b.dataset.date;setDay()};
+ setDay();
+}
+drawYear();
+window.addEventListener('resize',drawYear);
+
 </script>
 </body>
 </html>

@@ -44,6 +44,20 @@ function readPage() {
     if (img.getClientRects().length && !img.naturalWidth) missing.push('图片加载失败 #' + (index + 1));
   }
   const paragraphs = [];
+  // CSS Grid can move an introduction below its exercise without changing DOM order.
+  for (const form of document.forms) {
+    // A heading beside the answers may naturally start below the first line of a legend.
+    const question = form.querySelector('fieldset:has(legend)');
+    const container = form.closest('section,article,footer,main');
+    if (!container || !question?.getClientRects().length) continue;
+    const title = [...container.querySelectorAll('h1,h2,h3')].filter(heading =>
+      heading.getClientRects().length &&
+      (heading.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).at(-1);
+    if (title && title.getBoundingClientRect().top > question.getBoundingClientRect().bottom) {
+      notes.push('复看表单标题是否被排在首题下面 ' + title.innerText.trim().slice(0, 32));
+    }
+  }
   for (const node of document.querySelectorAll('h1,h2,h3,p,blockquote,li,legend,figcaption,summary')) {
     if (!node.getClientRects().length) continue;
     const text = node.innerText.trim();
@@ -94,7 +108,28 @@ async function inspect(width, height) {
   const data = await page.evaluate(readPage);
   data.missing.forEach(report);
   for (const note of data.notes) review.add(width + 'px ' + note);
+  if (width >= 1024) {
+    await page.screenshot({ path: join(output, width + '-首屏.png'), animations: 'disabled' });
+  }
+  // Chrome can repeat the start of a very tall page after the 16384 px texture limit.
+  // Capture the tail through real viewports, overlapping the preceding intact portion.
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (pageHeight > 16000) {
+    for (let y = 16000 - height; ; y += Math.floor(height * .9)) {
+      const offset = Math.min(y, pageHeight - height);
+      await page.evaluate(async top => {
+        window.scrollTo({ top, behavior: 'instant' });
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }, offset);
+      await page.screenshot({
+        path: join(output, width + '-长页-' + offset + '.png'), animations: 'disabled',
+      });
+      if (offset + height >= pageHeight) break;
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
   await page.screenshot({ path: join(output, width + '.png'), fullPage: true, animations: 'disabled' });
+  if (width === 1360) await writeFile(join(output, '桌面正文.txt'), data.text);
   if (width === 390) {
     await writeFile(join(output, '正文.txt'), data.text);
     await writeFile(join(output, '链接.txt'), data.links.join('\n'));
@@ -126,7 +161,7 @@ async function inspect(width, height) {
 }
 
 try {
-  for (const [width, height] of [[1360, 900], [390, 844], [320, 700]]) {
+  for (const [width, height] of [[1280, 720], [1360, 900], [1920, 1080], [390, 844], [320, 700]]) {
     await inspect(width, height);
   }
 } finally {
