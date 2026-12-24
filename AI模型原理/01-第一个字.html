@@ -113,11 +113,6 @@ blockquote{font-size:clamp(1.34rem,2.2vw,1.85rem);line-height:1.74;margin:1.3em 
 .darklab .tag{color:#f8bb9d}
 .darklab header p{max-width:32em;margin:0}
 .darklab button[aria-pressed=true]:before{content:"✓ "}
-.experiment{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);border-block:1px solid var(--border);margin-bottom:26px}
-.inputs,.screen{padding:28px 0;min-width:0}
-.inputs{border-right:1px solid var(--border);padding-right:7%}
-.screen{padding-left:7%}
-.inputs .actions{margin-block:14px 20px}
 #fullText{white-space:pre-line;color:#fff2e1;background:#140e15;padding:18px;min-height:161px;font-size:1.14rem;line-height:1.9;border-radius:4px}
 #addition{color:#ffb689;font-weight:700}
 #out{font-family:var(--serif);font-size:2rem;line-height:1.3;padding:15px 0;color:#ffdcb9;min-height:76px;display:block}
@@ -183,12 +178,11 @@ details{margin:20px 0}
 #quiz .over{color:#ffcfac}
 @media(min-width:1024px) and (min-height:740px){.hold{position:sticky;top:5vh}}
 @media(max-width:980px){
- .cover,.columns,.experiment,#quiz .columns{grid-template-columns:1fr;gap:18px}
+ .cover,.columns,#quiz .columns{grid-template-columns:1fr;gap:18px}
  .theatre{max-height:335px}
  .cover{padding:30px 0}.cover p{max-width:38em}.blk{max-width:730px}
  .sub{gap:6px 15px;justify-content:start}
- .inputs{border:none;padding:18px 0 0}.screen{padding:0 0 22px}
- .how,.exit{grid-template-columns:1fr 1fr;gap:22px}.inputs .actions{margin:8px 0}
+ .how,.exit{grid-template-columns:1fr 1fr;gap:22px}
  .print{margin-top:0}
 }
 @media(max-width:620px){
@@ -218,6 +212,167 @@ details{margin:20px 0}
 #allScores:focus-visible{outline-color:#ffad84}
 @media(min-width:981px){.cover h1{white-space:nowrap}}
 @media(max-width:620px){.traceBar{gap:1px}.stripLine{font-size:14px}.cover h1{font-size:clamp(1.78rem,7.7vw,2.8rem)}}
+/* The decoding loop. Only the trip back to the prefix copies a token. */
+#projector{padding-block:50px}
+#projector header{margin-bottom:18px}
+#projector header h2{font-size:clamp(1.5rem,2.9vw,2.25rem)}
+#loop{display:block;border-bottom:0}
+#loop .setup{padding-top:18px;margin-bottom:18px}
+#loop .hist{margin:0}
+#circuit{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.07fr) 6% minmax(0,.52fr) 6% minmax(0,1fr);padding:0 0 83px;align-items:stretch}
+.loopNode{background:#321e2e;border:1px solid #81596b;border-radius:12px;padding:18px;min-width:0}
+.nodeTop{font-weight:650;font-size:1.06rem;display:flex;align-items:baseline;gap:10px;line-height:1.6;margin-bottom:14px}
+.nodeTop span{font:500 .89rem var(--mono);color:#ffbea2}
+.incoming{display:flex;flex-direction:column}
+#loop #fullText{min-height:0;flex:1;font-size:clamp(1rem,1.28vw,1.14rem);padding:16px 13px;letter-spacing:0;line-height:1.85;background:#20121d}
+#loop #count{margin-top:9px}
+#loop #addition{padding-left:2px}
+.cursor{width:2px;height:1.02em;vertical-align:-.13em;background:#ffb079;display:inline-block}
+.machine{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.machine .nodeTop{margin-bottom:4px}
+.miniLabel{color:#edd2c4;font-size:1rem;line-height:1.45}
+.mach{width:min(93%,147px);margin:6px auto}
+.forward{width:100%;position:relative;min-height:24px}
+.forward:before,.forward:after{position:absolute;content:"";top:50%;background:#deb3a0}
+.forward:before{left:12%;right:12%;height:2px}
+.forward:after{right:12%;width:10px;height:10px;transform:translateY(-40%) rotate(45deg);background:none;border-top:2px solid #deb3a0;border-right:2px solid #deb3a0}
+#loop .br{margin:6px 0;grid-template-columns:2.35em minmax(36px,1fr) 6em;gap:8px;font-size:1rem;line-height:1.75}
+#loop .br:first-child b,#loop .br:first-child code{color:#ffc89c}
+#loop .br code{font-size:.96rem;white-space:nowrap}
+#loop .bars{margin:0}
+#ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#returnLabel{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#251622;padding:3px 12px;color:#ffc29d;font-size:1.02rem;line-height:1.65;white-space:nowrap}
+#circuit[data-lit="feed"] #returnLabel{bottom:0;font-size:.94rem;line-height:1.3;padding:0 5px}
+#circuit[data-lit="read"] .incoming,#circuit[data-lit="model"] .machine,#circuit[data-lit="rank"] .distribution,#circuit[data-lit="feed"] .distribution,#circuit[data-lit="feed"] .incoming{border-color:#ffbf90;box-shadow:inset 0 0 0 1px #ffc390;background:#45283a}
+#circuit[data-lit="model"] .mach use{fill:#e8ac8e;filter:brightness(1.4)}
+#loop .deck{border-block:1px solid #785563;padding-block:12px;gap:12px}
+.outputLine{display:flex;align-items:center;gap:20px;color:#e9d4d4;font-size:.98rem}
+#loop #out{min-height:0;font-size:1.52rem;padding:0}
+#loop #message{min-height:3.7em;font-size:1.05rem;margin-block:12px 8px;color:#ffdcc6;max-width:42em}
+#loop>.note{max-width:43em}
+#loop .screen{padding:0}
+#loop .screen details{margin-bottom:0}
+#loop #allScores{max-width:700px}
+#loop #playLoop{min-width:7.8em}
+#loop #playLoop::before{content:"▶";font-size:.8em;margin-right:8px}
+#loop #playLoop.playing::before{content:"Ⅱ";font:700 .8rem system-ui}
+@media(min-width:951px) and (max-width:1100px){#circuit{grid-template-columns:minmax(0,1.08fr) 5% minmax(0,.52fr) 5% minmax(0,1fr)}.loopNode{padding:14px}}
+@media(min-width:951px) and (max-height:800px){#projector{padding-block:30px}.loopNode{padding:13px}.mach{max-height:105px}.nodeTop{margin-bottom:9px}#loop .br{line-height:1.65}}
+@media(max-width:980px){#projector .blk{max-width:850px}}
+@media(max-width:950px){
+ #circuit{grid-template-columns:minmax(0,1fr) 6% minmax(0,1fr);grid-template-rows:auto 32px auto;padding:0 0 0 43px}
+ .incoming{grid-column:1;grid-row:1}.machine{grid-column:3;grid-row:1}
+ .f1{grid-column:2;grid-row:1}.f2{grid-column:3;grid-row:2;justify-self:center;transform:rotate(90deg);max-width:26px}
+ .distribution{grid-column:1/-1;grid-row:3}
+ .loopNode{padding:13px}
+ #returnLabel,#circuit[data-lit="feed"] #returnLabel{position:static;transform:none;grid-column:1/-1;grid-row:4;text-align:center;font-size:.96rem;white-space:normal;padding:10px 0}
+ .mach{max-height:120px}
+}
+@media(max-width:670px){
+ #projector{padding-block:36px}
+ #loop .setup{margin-bottom:14px}
+ #loop .hist{display:none}
+ #circuit{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 22px auto 22px auto auto;padding-left:38px}
+ .incoming,.machine,.f1,.f2,.distribution{grid-column:1}
+ .incoming{grid-row:1}.machine{grid-row:3;flex-direction:row;gap:7px;justify-content:center}
+ .distribution{grid-row:5}.f1,.f2{width:20px;min-height:20px;justify-self:center;transform:rotate(90deg)}.f1{grid-row:2}.f2{grid-row:4}
+ #returnLabel,#circuit[data-lit="feed"] #returnLabel{grid-row:6}
+ .loopNode{padding:9px 11px}.machine .nodeTop,.nodeTop{font-size:.94rem;margin-bottom:4px;gap:6px}
+ .machine .nodeTop{margin:0;white-space:nowrap}.miniLabel{font-size:.85rem}.mach{width:43px;margin:0}
+ #loop #fullText{line-height:1.62;padding:5px 8px;font-size:.97rem}
+ #loop #count{font-size:.88rem;line-height:1.4;margin-top:4px}
+ #loop .br{line-height:1.45;margin:2px 0;grid-template-columns:2.1em minmax(24px,1fr) 5.55em;gap:4px}
+ #loop .br b,#loop .br code{font-size:.88rem}
+ #loop .br .track{height:9px}
+ #loop .deck{padding-top:8px;gap:8px}#loop .deck .actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
+ #loop .actions button{font-size:.93rem;padding:8px;min-height:43px}
+ #loop #out{font-size:1.33rem}
+ #loop #venues{gap:6px}#loop #venues button{padding-inline:7px}
+ #loop #message{min-height:3.5em}
+}
+#lens{margin:42px auto 28px;scroll-margin-top:12px}
+.lensHead{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.lensHead h2{font-size:clamp(1.52rem,2.65vw,2.12rem);margin-bottom:.4em}
+.loupe{background:#fffdf9;border:1px solid #d8bfae;border-radius:10px;padding:clamp(16px,2vw,32px);margin-top:17px}
+.lensTools,.axisTitle,.numbers,.resultRow{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.lensTools{align-items:end}
+.lensTools b{display:block;font-size:.98rem;margin-bottom:7px}
+.lensTools button{font-size:.98rem;min-height:44px}
+.lensTools button[aria-pressed=true]:before{content:"✓ "}
+.axisTitle{margin:20px 0 12px;font-size:1rem;border-top:1px solid #ddcec1;padding-top:14px}
+.axisTitle span,.legendA{font-size:.96rem;color:#584e4c}
+.legendA{margin-top:12px}
+.axisBand{display:grid;grid-template-columns:4.3em repeat(var(--n),minmax(0,1fr));gap:2px;align-items:stretch;user-select:none}
+.axisBand+.axisBand{margin-top:14px}
+.loupe{--h1:#94304a;--h2:#116660;--h3:#4f4a92}
+#axisPlot .axisBar{position:relative;min-width:0;padding:0;border:0;border-radius:0;color:inherit;background:transparent;font:inherit;line-height:1.3;display:flex;flex-direction:column;gap:4px}
+#axisPlot .axisBar:hover{box-shadow:none}
+#axisPlot .axisBar[aria-pressed=true]{box-shadow:0 0 0 2px #382530;z-index:1;background:#f6ddc7}
+#axisPlot .axisBar:focus-visible{z-index:2}
+#axisPlot .symb{font-size:1.13rem;font-weight:630;height:35px;display:grid;place-items:center;width:100%}
+#axisPlot .pos{color:#695d5d;font: .78rem/1.5 var(--mono);width:100%;text-align:center}
+#axisPlot .axisBar:first-of-type .symb{border-left:1px solid #d1c7bb}
+#axisPlot .axisBar:hover .symb{background:#fae7c3}
+.axisBar .cell{height:51px;width:100%;position:relative;display:block;background:linear-gradient(transparent 49%,#d7d1ce 49%,#d7d1ce 51%,transparent 51%),#f3f0eb;border-bottom:1px solid #ac9e91}
+.axisBar[aria-pressed=true] .cell{background-color:#f4e1cb}
+.cell i{position:absolute;bottom:0;left:13%;right:13%;background:var(--tone)}
+.aNames{display:flex;flex-direction:column;gap:4px;align-items:start;justify-content:end;margin-bottom:calc(.78rem * 1.5 + 4px);line-height:1.4}
+.aNames b{height:51px;display:flex;align-items:center;color:var(--tone);font-size:1rem}
+.numbers{padding:15px 0;margin-top:9px;border-top:1px solid #e1d7cd;font-size:1rem}
+.numbers .headVal{color:var(--tone);font-weight:650;white-space:nowrap}
+.numbers .headVal b{font:600 1.13rem var(--mono)}
+.resultRow{padding:16px 20px;background:#f1ebe2;gap:16px 5%}
+.resultRow>div{flex:0 1 auto}.resultRow b{font-size:1rem}
+#aAnswer{display:block;color:var(--accent);font-size:1.13rem;font-weight:680}
+#aHint{max-width:41em;flex:1;min-width:min(100%,24em);margin:0;font-size:1.04rem;line-height:1.76}
+#lens figcaption{max-width:44em;margin-top:14px}
+@media(max-width:940px){
+ .lensHead{grid-template-columns:1fr;gap:0}
+ .lensTools{gap:12px}
+ .lensTools button{padding:8px 12px}
+ .axisBar .cell,.aNames b{height:42px}
+}
+@media(max-width:720px){
+ .axisBand{grid-template-columns:2.7em repeat(var(--n),minmax(0,1fr));gap:1px}
+ .aNames b{font-size:.87rem}#axisPlot .pos{font-size:.72rem}
+ .aNames{margin-bottom:calc(.72rem * 1.5 + 4px)}
+ .axisBar .cell,.aNames b{height:32px}
+ #axisPlot .symb{font-size:1rem;height:27px}
+ .numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+ .numbers .headVal{font-size:.91rem}.numbers .headVal b{font-size:.94rem;display:block}
+ .numbers>strong{font-size:.96rem}
+ .loupe{padding:13px 10px}
+ .axisTitle{gap:2px}.axisTitle span,.legendA{font-size:.89rem}
+ .resultRow{padding:12px}
+}
+@media(max-width:370px){.lensTools button{font-size:.885rem;padding:6px 9px}.lensTools .actions{gap:4px}.numbers .headVal b{font-size:.87rem}#axisPlot .symb{font-size:.88rem}}
+.quickPos{display:none}
+@media(max-width:520px){
+ .quickPos{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;font-size:.95rem;flex-wrap:wrap}
+ .quickPos select{max-width:100%;min-height:44px;font-size:.95rem}
+}
+.targetFig{padding:16px 0;margin:0;border-top:1px solid #b4a8bb}
+#curvePlot{max-width:530px;margin:12px auto 4px}
+#curvePlot svg{width:100%;display:block}
+@media(min-width:981px){
+ #training{grid-template-rows:auto auto;row-gap:22px}
+ #training>div:first-child{grid-area:1/1/2/3;display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:start}
+ #training>div:first-child .tag{grid-area:1/1}
+ #training>div:first-child h2{grid-area:2/1/4/2}
+ #training>div:first-child p{grid-column:2;margin:0 0 .65em}
+ #training>div:first-child p:first-of-type{grid-row:1/3}
+ #training>.targetFig{grid-area:2/1;margin-top:0}
+ #training>.viewfinder{grid-area:2/2}
+ #training .targetFig svg{max-height:320px}
+}
+@media(max-width:980px){
+ #training .viewfinder{display:contents}
+ #training #effects{margin-top:0}
+ #training{gap:12px}
+ #training .targetFig{padding:14px 0 0}
+ #training #teachResult{min-height:auto}
+ #training .targetFig figcaption{font-size:.94rem}
+}
 </style></head><body>
 <div class="dark">
 <header class="top frame"><a class="brand" href="学习地图.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 7 17 1 32 7 17 13ZM2 14 17 20 32 14M2 21 17 27 32 21M2 27 17 33 32 27" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>从零读懂 AI 模型</span></a><nav aria-label="系列导航"><a href="学习地图.html">学习地图</a><a href="01-第一个字.html" aria-current="page">第一章</a><a href="资料室.html">资料室</a></nav></header>
@@ -246,7 +401,7 @@ details{margin:20px 0}
 <path d="M366 206h32m11 0h32m11 0h17" stroke="#662031" stroke-width="3"/>
 </g><path d="M0 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M820 0h-23l7 309h21Z" fill="url(#drape)"/><path d="M17 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M803 0h-23l7 309h21Z" fill="url(#drape)"/><path d="M34 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M786 0h-23l7 309h21Z" fill="url(#drape)"/><path d="M51 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M769 0h-23l7 309h21Z" fill="url(#drape)"/><path d="M68 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M752 0h-23l7 309h21Z" fill="url(#drape)"/><path d="M85 0h23l-7 309h-21Z" fill="url(#drape)"/><path d="M735 0h-23l7 309h21Z" fill="url(#drape)"/><path fill="#49142b" d="M0 289H820v22H0Z"/><path d="M0 291H820" stroke="#e38473" stroke-width="2"/><g transform="translate(-6 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(46 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(98 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(150 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(202 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(306 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(358 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(410 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(462 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(514 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(618 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(670 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(722 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(774 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(826 310)"><rect x="-24.5" width="49" height="36.26" rx="11.27" fill="#723045" stroke="#bc5561" stroke-width="1.4"/><path d="M-17.64 9q17.64 -6 35.28 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-54 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(6 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(66 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(126 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(186 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(306 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(366 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(426 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(486 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(546 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(666 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(726 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(786 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(846 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(906 336)"><rect x="-28.5" width="57" height="42.18" rx="13.11" fill="#852b40" stroke="#bc5561" stroke-width="1.4"/><path d="M-20.52 9q20.52 -6 41.04 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-134 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-66 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(2 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(70 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(138 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(274 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(342 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(410 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(478 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(546 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(682 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(750 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(818 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(886 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(954 362)"><rect x="-32.5" width="65" height="48.1" rx="14.95" fill="#651c32" stroke="#bc5561" stroke-width="1.4"/><path d="M-23.4 9q23.4 -6 46.8 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-182 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-106 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(-30 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(46 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(122 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(274 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(350 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(426 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(502 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(578 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(730 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(806 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(882 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(958 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g><g transform="translate(1034 388)"><rect x="-36.5" width="73" height="54.02" rx="16.79" fill="#401428" stroke="#bc5561" stroke-width="1.4"/><path d="M-26.28 9q26.28 -6 52.56 0" stroke="#eb8a85" fill="none"/></g></svg></div>
 </div>
-<nav class="frame sub" aria-label="本章目录"><span>本章路线</span><a href="#overview">先看全景</a><a href="#input">输入</a><a href="#movie">模型内部</a><a href="#projector">逐步生成</a><a href="#rewind">训练对照</a><a href="#study">查证</a><a href="#quiz">三题自测</a></nav>
+<nav class="frame sub" aria-label="本章目录"><span>本章路线</span><a href="#overview">先看全景</a><a href="#input">输入</a><a href="#movie">模型内部</a><a href="#projector">生成回路</a><a href="#lens">注意力图</a><a href="#rewind">训练对照</a><a href="#study">查证</a><a href="#quiz">三题自测</a></nav>
 </div>
 <main>
 <section class="chapter" id="overview">
@@ -318,7 +473,7 @@ details{margin:20px 0}
 <div class="tag">第二幕　／　模型里面发生了什么</div>
 <h2>几千个数，怎样走到第一个字？</h2>
 <div class="text" style="margin-left:0">
-<p>先约定一个观察位置。屏幕上一个字都还没写，输入的最后一个符号是“答”后面的冒号。我们跟着这个位置走一遍。开始时，它代表一个冒号。经过几层计算，它还会带上前面的信息。</p></div>
+<p>先约定一个观察位置。回答还没写出第一个字，输入的最后一个符号是“答”后面的冒号。我们跟着这个位置走一遍。开始时，它代表一个冒号。经过几层计算，它还会带上前面的信息。</p></div>
 <div class="how">
 <div><span>01　查表</span><h3>先给每一片一个起点</h3><p>在本章小模型里，“：”对应 24 个数。同一个符号三次出现，查到的起始数字相同。再给每个位置加上各自的位置信息，三处冒号就有了区别。</p></div>
 <div><span>02　读前文</span><h3>哪些位置值得多取一点？</h3><p>这一层会按当前位置与各个可见位置的匹配程度，分别从它们那里取信息，再按不同比重合起来。这个做法叫<b>注意力</b>。模型有机会把问句里的片名和前文中的厅名放到一起。</p></div>
@@ -334,30 +489,58 @@ details{margin:20px 0}
 </section>
 <section class="darklab chapter" id="projector">
 <div class="blk">
-<header><div><div class="tag">放映台　／　浏览器本地计算</div><h2>把回答停在一个字以前</h2></div>
-<p>从金厅开始。先看模型给了哪些候选，再按“写入第一名”。每按一次，只采用这轮排第一的片段。留意“答”后面的文字和下一轮的候选表。</p></header>
-<div class="experiment">
-<div class="inputs">
-<div class="readout">换一份影讯　·　问题不变</div>
-<div class="actions" id="venues" role="group" aria-label="回声放映厅"><button>金厅</button><button>银厅</button><button>蓝厅</button><button>无影讯</button></div>
-<div id="fullText"><span id="pref"></span><span id="addition"></span></div>
-<div class="readout" style="margin-top:15px">观众目前看见的回答</div>
-<output id="out" aria-live="polite"></output>
-<div class="note">一次只生成一个词元。这里一个汉字恰好对应一个词元。结束标记不会印到观众的屏幕上。</div>
+<header><div><div class="tag">放映台　／　浏览器本地计算</div><h2>一个字怎样变成下一轮的输入？</h2></div>
+<p>选金厅，点“播放一遍”。跟着第一轮选出的“金”走，看看下一轮模型读到了什么。想慢一点，就暂停后用“写入第一名”逐字看。</p></header>
+<div class="experiment" id="loop">
+<div class="row setup">
+<div class="actions" id="venues" role="group" aria-label="选择回声的影讯"><button>金厅</button><button>银厅</button><button>蓝厅</button><button>无影讯</button></div>
+<div class="hist" id="history" role="group" aria-label="已走过的生成步骤"></div>
 </div>
-<div class="screen">
-<div class="hist" id="history"></div>
-<div class="row"><b id="which"></b><span class="note" id="count"></span></div>
+<div id="circuit" data-lit="idle">
+<div class="loopNode incoming">
+<div class="nodeTop"><span>01</span> 模型收到的前文</div>
+<div id="fullText"><span id="pref"></span><span id="addition"></span><i class="cursor" aria-hidden="true"></i></div>
+<div class="note" id="count"></div>
+</div>
+<div class="forward f1" aria-hidden="true"></div>
+<div class="loopNode machine">
+<div class="nodeTop"><span>02</span> 计算</div>
+<svg viewBox="0 0 176 156" aria-hidden="true" class="mach">
+<defs>
+<g id="plate">
+<path d="M10 36 88 5 166 36v7L88 74 10 43Z" fill="#492b47" stroke="#eab29c" stroke-width="1.25"/>
+<path d="M10 36 88 5 166 36 88 67Z" fill="#693749" stroke="#eab29c" stroke-width="1.25"/>
+<path d="m27 36 61-24 61 24-61 24zM42 30l61 24m-46-30 61 24m-46-30 61 24m-91 0 61-24m-46 30 61-24m-46 30 61-24" stroke="#ffd6af" opacity=".45" stroke-width="1" fill="none"/>
+</g>
+</defs>
+<use href="#plate" y="75"/><use href="#plate" y="38"/><use href="#plate"/>
+<g fill="#fee6ac"><circle cx="88" cy="36" r="5"/><circle cx="57" cy="36" r="3.5"/><circle cx="103" cy="30" r="3.5"/><circle cx="119" cy="36" r="3.5"/></g>
+</svg>
+<div class="miniLabel">三层网络<br>再给 26 项打分</div>
+</div>
+<div class="forward f2" aria-hidden="true"></div>
+<div class="loopNode distribution">
+<div class="nodeTop"><span>03</span> <b id="which"></b></div>
 <div id="ranking" class="bars"></div>
-<div class="actions"><button id="accept" class="major">写入第一名</button><button id="back">退一步</button><button id="again">重放</button></div>
+</div>
+<svg id="ribbon" aria-hidden="true"><defs><marker id="returnArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 1L7 4 0 7" fill="none" stroke="#ffbd94" stroke-width="1.45"/></marker></defs>
+<path id="loopD" marker-end="url(#returnArrow)" stroke-dasharray="6 5" stroke-width="1.8" fill="none" stroke="#dd987b"/>
+<path id="loopFill" fill="none" stroke="#ffcca2" stroke-width="3"/>
+<g id="cargo"><rect x="-24" y="-17" width="48" height="34" rx="7" fill="#ffc59d"/><text id="flying" text-anchor="middle" y="6" font-weight="700" font-size="18" fill="#321422"></text></g></svg>
+<div id="returnLabel"></div>
+</div>
+<div class="row deck">
+<div class="outputLine"><span>观众看到</span><output id="out" aria-live="polite"></output></div>
+<div class="actions"><button id="playLoop" class="major">播放一遍</button><button id="accept">写入第一名</button><button id="back">退一步</button><button id="again">重放</button></div></div>
 <output id="message" aria-live="polite"></output>
-<details><summary>查看这一步的全部 26 项原始分数与概率</summary>
+<div class="note">三层网络画的是结构，播放速度为教学慢放。候选和概率由模型实算。每条满格为 100%，“其余”是后 22 项之和。这里每个汉字恰占一个词元。</div>
+<div class="screen"><details><summary>查看这一步的全部 26 项原始分数与概率</summary>
 <p class="note">原始分数可以是负数，越大排名越靠前。转换后得到的百分比有舍入误差，极小的值以科学计数法显示。</p>
 <div id="allScores" tabindex="0" aria-label="完整候选表，可滚动"><table><thead><tr><th>片段</th><th>原始分数</th><th>概率</th></tr></thead><tbody id="scores"></tbody></table></div>
 </details>
 </div></div>
 <details id="inside"><summary>想看得再深一点？追踪最后一个位置的 24 个数</summary>
-<p>换一份通知，先留在第一步。输入长度相同，最后都是“答：”。看看两种场次下，最后那个冒号的表示是从哪一层开始不同的。每行 24 格，格子上下对齐。这里一直比较金厅和银厅，互不影响放映台的选择。</p>
+<p>这里固定在第一步，对比两份同样长的影讯。前文都停在“答：”。看看两种场次下，最后那个冒号的表示是从哪一层开始不同的。每行 24 格，格子上下对齐。此图只比较金厅和银厅，和放映台分开操作。</p>
 <div class="actions" id="cutLayers" role="group" aria-label="对照层数"><button>输入时</button><button>第一层后</button><button>第二层后</button><button>第三层后</button></div>
 <div id="strips"></div>
 <div class="note">橙色为正，蓝色为负，长度表示绝对值。两行、四个时刻共用比例尺。按左右方向键，读同一列的精确数值。</div>
@@ -365,8 +548,8 @@ details{margin:20px 0}
 <output id="compareNote" aria-live="polite"></output>
 <p>第一层之前，同一位置的冒号查到同一排数。读过前文后，最后位置可以带上来自别处的信息。这里展示的是加完位置后的起点和每层写回之后的值，最终还要归一化再打分。格子发生变化告诉我们前文产生了影响，哪一格单独代表“金厅”却不能照图认定。</p></details>
 <div class="columns">
-<div><h3>再按两下试试</h3><p>把影讯改为银厅，先看最前面的候选换了没有。再改成蓝厅。这一次，先用肉眼把通知里出现的两个厅名读一遍，记住哪一个根本没出现。</p></div>
-<div><h3>关掉网络也能复现</h3><p>小模型的 15,816 个可训练数字随网页一起保存。每次改动输入，浏览器都重新计算分数。页面只负责准备输入、显示候选和按规则选取，模型没有连接影院、搜索引擎或聊天服务。</p></div>
+<div><h3>只换通知里的一个字</h3><p>把影讯改为银厅，先看最前面的候选换了没有。再改成蓝厅。这一次，先用肉眼把通知里出现的两个厅名读一遍，记住哪一个根本没出现。</p></div>
+<div><h3>关掉网络也能复现</h3><p>小模型的 15,816 个可训练数字随网页一起保存。每次在放映台改动输入，浏览器都重新计算分数。页面只负责准备输入、显示候选和按规则选取，模型没有连接影院、搜索引擎或聊天服务。</p></div>
 </div>
 </div></section>
 <section class="chapter text">
@@ -394,6 +577,33 @@ details{margin:20px 0}
 <blockquote>“金”在这组候选里拿到了多大份额，和今晚《回声》实际在金厅放映的可能性，是两个问题。</blockquote>
 <p>不要急着把这个错误归结为“所有模型都在猜”。这个例子只证明了一件有限的事。一个按前文给候选打分的系统，可以对错误的延续给出很集中的分数。要知道现实中的某种模型多常犯这种错、为什么犯，还要另外做实验。</p>
 </div>
+</div>
+<figure id="lens" class="blk">
+<div class="lensHead">
+<div><div class="tag">把第一轮放大　／　最后那个冒号</div>
+<h2>为什么逗号也有一根高柱？</h2></div>
+<p>我们只看写第一个字之前。这个模型的每层都分三路从前文取信息，每一路叫一个<b>注意力头</b>。先看第二层。三个头读的是同一段话。先找最高的几根柱子，再换一层，看看它们有没有挪地方。</p>
+</div>
+<div class="loupe">
+<div class="lensTools">
+<div><b>只换影讯里的一个字</b><div class="actions" id="aFilm" role="group" aria-label="注意力图的影讯"><button>金厅</button><button>银厅</button><button>蓝厅</button></div></div>
+<div><b>观察哪一层</b><div class="actions" id="aLayer" role="group" aria-label="注意力图的网络层"><button>第一层</button><button>第二层</button><button>第三层</button></div></div>
+<button id="aReset">回到原图</button>
+</div>
+<div class="axisTitle"><b>输入端　／　28 个位置</b><span>每个头的 28 项合计 100%　·　满高为 100%</span></div>
+<div id="axisPlot" role="group" aria-label="位置与注意力权重。选中一个字符，或用左右方向键逐列查看。"></div>
+<div class="legendA">↵ 表示换行。细横线表示 50%。点一列，或用左右键比较三个头分给同一位置的权重。</div>
+<div class="quickPos"><label for="jumpPos">按位置查看</label><select id="jumpPos"></select></div>
+<div class="numbers" id="aWeights" aria-live="polite"></div>
+<div class="resultRow">
+<div><b>输出端　／　26 种候选</b><span id="aAnswer"></span></div>
+<p id="aHint"></p>
+</div>
+</div>
+<figcaption>数据来自第 1,000 步模型。图中只看末位“：”分给各位置的权重。输出端始终使用完整三层、全部九个头计算。极小的权重可能看不出柱高，选中该列可读数。计算依据见<a href="https://arxiv.org/pdf/1706.03762#page=4">原论文第 3.2 节</a>，分头观察的画法参考<a href="https://arxiv.org/abs/1904.02679">BertViz</a>。</figcaption>
+</figure>
+<div class="text">
+<p>第二层的头 2 给逗号分了很高的权重，不等于模型接下来会写一个逗号。它在这里取走的是<b>这个位置已经加工过的一排数</b>，还要和别的头、别的层的结果一起算。要判断哪部分真正改变了答案，光凭图上哪根柱子高还不够。</p>
 </div>
 </section>
 <section class="chapter text">
@@ -430,12 +640,17 @@ details{margin:20px 0}
 <div><div class="tag">自选实验　／　这次真的改参数</div>
 <h2>教会它蓝厅，会牵动金厅吗？</h2>
 <p>刚才你只换了输入或切换了保存点。现在，复制一份放映台使用的第 1,000 步模型，把蓝厅那次错误单独拿来纠正。每按一次按钮，只用“下一步应该写蓝”这个信号，微调最后打分的那张表。</p>
-<p>动手前，别只盯着蓝厅。金厅和蓝厅共用那张打分表。一个地方的修正，也可能让另一个原本正确的答案偏掉。</p>
-<p>先改一次，比较表里的数字。再改一次，看看先前能答对的两个厅，哪一个跟着受了牵连。</p><p>只看蓝厅，你也许会说它学会了。把金厅的旧题也留下来，“学会了”这三个字就值得多想一会儿。</p>
+
+<p>先纠正一次，对照图和表。第一名没换，蓝厅的正确首字就一点没变吗？再改一次，看看原来答对的两个厅，哪一个跟着受了牵连。</p>
 </div>
 <div class="viewfinder">
 <div class="row"><b>独立副本</b><span id="nudgeCount"></span></div>
 <div id="effects" aria-live="polite"></div>
+<figure class="targetFig">
+<div class="tag">盯住正确的首字，哪怕它暂时落后</div>
+<div id="curvePlot" role="img"></div>
+<figcaption>横轴是已纠正的次数，纵轴统一从 0 到 100%。图里追踪的是通知要求的首字，表里列的是模型排在第一的字。首字答对时，两者才是同一个字。</figcaption>
+</figure>
 <div class="actions"><button class="major" id="teach">用蓝厅纠正一次</button><button id="restart">恢复副本</button></div>
 <output id="teachResult"></output>
 <p class="note">只做最多六次更新，参数仅留在此页面内存。前面的放映台不会被改动，刷新后也不会保留。这里演示一种训练操作，不代表聊天产品会用你的每次纠正即时训练。</p>
@@ -681,7 +896,7 @@ function softmax(x){
  const mx=Math.max(...x),e=x.map(v=>Math.exp(v-mx)),s=e.reduce((a,v)=>a+v,0);
  return e.map(v=>v/s);
 }
-function nextSymbol(s,P,trace=null){
+function nextSymbol(s,P,trace=null,inspect=null){
  const ids=Array.from(s,w=>table.get(w));
  if(ids.some(i=>i===undefined)||!ids.length||ids.length>P.pos.length)throw Error('不在实验词表或长度范围内');
  const D=model.d,H=model.h,A=D/H;
@@ -699,6 +914,10 @@ function nextSymbol(s,P,trace=null){
      scores.push(t/Math.sqrt(A));
     }
     const a=softmax(scores);
+    if(inspect&&i===ids.length-1){
+     if(!inspect[n])inspect[n]=[];
+     inspect[n][h]=a.slice();
+    }
     for(let j=0;j<=i;j++)for(let k=start;k<stop;k++)joined[k]+=a[j]*V[j][k];
    }
    const mid=plus(r,linear(joined,P['o'+n]));
@@ -757,33 +976,115 @@ function bars(node,ranks,n=4){
  node.innerHTML=[...top,{c:'其余',p:tail}].map(({c,p})=>'<div class="br"><b>'+sym(c)+'</b><div class="track"><i style="width:'+(100*p)+'%"></i></div><code>'+pc(p)+'</code></div>').join('');
 }
 let preset=0,trail='';
-function prepare(i){preset=i;trail='';mark('venues',i);refresh()}
+let active=false,fraction=0,frameId=0,lastTime=0,pathLength=0;
+let candidate='',phase='',traceTime=4600;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const playButton=$('playLoop'),circuit=$('circuit');
+function updateRoute(){
+ const rect=circuit.getBoundingClientRect(),a=circuit.querySelector('.incoming').getBoundingClientRect(),b=circuit.querySelector('.distribution').getBoundingClientRect();
+ if(!rect.width)return;
+ const under=window.matchMedia('(max-width:950px)').matches;
+ let d;
+ if(under){
+  const x=a.left-rect.left,y=a.top-rect.top+a.height/2,v=b.top-rect.top+b.height/2;
+  d='M '+(x-1)+' '+v+' H 30 Q 16 '+v+' 16 '+(v-14)+' V '+(y+14)+' Q 16 '+y+' 30 '+y+' H '+(x-3);
+ }else{
+  const x=b.left-rect.left+b.width/2,y=b.bottom-rect.top,to=a.width/2,v=y+41;
+  d='M '+x+' '+y+' V '+(v-17)+' Q '+x+' '+v+' '+(x-17)+' '+v+' H '+(to+17)+' Q '+to+' '+v+' '+to+' '+(v-17)+' V '+(a.bottom-rect.top+4);
+ }
+ $('loopD').setAttribute('d',d);$('loopFill').setAttribute('d',d);
+ pathLength=$('loopD').getTotalLength();
+ paintTrip();
+}
+function paintTrip(){
+ const moving=phase==='feed'&&!reduced.matches&&pathLength>0;
+ $('cargo').style.display=$('loopFill').style.display=moving?'':'none';
+ if(!moving)return;
+ const progress=Math.min(1,Math.max(0,(fraction-.59)/.41));
+ const at=$('loopD').getPointAtLength(pathLength*progress);
+ $('loopFill').style.strokeDasharray=pathLength;
+ $('loopFill').style.strokeDashoffset=pathLength*(1-progress);
+ $('cargo').setAttribute('transform','translate('+at.x+' '+at.y+')'+(circuit.clientWidth<880?' scale(.83)':''));
+}
+function done(){return trail.endsWith('§')||trail.length===4}
+function stage(){
+ const stopToken=candidate==='§';
+ const next=done()?'end':(!active&&fraction===0)?'idle':fraction<.16?'read':fraction<.37?'model':fraction<.59?'rank':stopToken?'finish':'feed';
+ if(phase!==next){
+  circuit.dataset.lit=phase=next;
+  $('loopD').style.display=stopToken||done()?'none':'';
+  $('returnLabel').textContent=done()?'结束标记已采用，停止生成':stopToken?'结束标记 → 停下，不回填':phase==='feed'?'将“'+sym(candidate)+'”接到前文末尾':'04　选取第一名，接回前文';
+  const what={
+   idle:trail?'上一步选出的“'+sym(trail.at(-1))+'”已进入前文。现在的第一名是“'+sym(candidate)+'”。':'这一轮还没有写字。猜一猜，采用“'+sym(candidate)+'”之后，下一轮第一名会是谁？',
+   read:'读入第 '+(trail.length+1)+' 轮前文。'+(trail?'上次写出的“'+sym(trail.at(-1))+'”也在里面。':'末尾停在“答：”。'),
+   model:'三层网络处理前文，再把最后位置的表示换成 26 个分数。',
+   rank:'程序比较这一轮的概率，第一名是“'+sym(candidate)+'”。',
+   feed:'采用“'+sym(candidate)+'”。把它写到观众看到的回答里，也接到下一轮前文里。',
+   finish:'这次选中的是结束标记。它只告诉程序停下，不会显示给观众。',
+   end:'回答已完成。可以退一步重看最后一轮，也可以切换影讯再播放。'
+  };
+  $('message').textContent=what[phase];
+ }
+ playButton.textContent=active?'暂停':done()?'再播一遍':fraction||trail?'继续播放':'播放一遍';
+ playButton.classList.toggle('playing',active);
+ paintTrip();
+}
+function pauseLoop(){
+ active=false;cancelAnimationFrame(frameId);lastTime=0;stage();
+}
+function clearClock(){pauseLoop();fraction=0;phase=''}
+function prepare(i){clearClock();preset=i;trail='';mark('venues',i);refresh()}
 function refresh(){
- const done=trail.endsWith('§')||trail.length===4;
- const before=done?trail.slice(0,-1):trail;
+ const ended=done(),before=ended?trail.slice(0,-1):trail;
  const r=nextSymbol(prompts[preset]+before,base);
- const c=r.ranked[0].c;
+ candidate=r.ranked[0].c;
  $('pref').textContent=prompts[preset];$('addition').textContent=trail.replace('§','');
  $('out').textContent=trail.replace('§','')||'还没有字';
- $('count').textContent='当前前文 '+(prompts[preset].length+before.length)+' 个词元';
- $('which').textContent=done?'停下前的最后一张表':'第 '+(trail.length+1)+' 次预测';
- $('history').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(!done&&i===trail.length?'now':'')+'">'+(trail[i]?sym(trail[i]):i===trail.length?'待选':'·')+'</span>').join('');
+ $('count').textContent='前文共 '+(prompts[preset].length+before.length)+' 个词元';
+ $('which').textContent=ended?'最后一轮的候选':'第 '+(trail.length+1)+' 轮候选';
+ $('history').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(!ended&&i===trail.length?'now':'')+'">'+(trail[i]?sym(trail[i]):i===trail.length?'待选':'·')+'</span>').join('');
  bars($('ranking'),r.ranked);
  $('scores').innerHTML=r.ranked.map(t=>'<tr><td>'+sym(t.c)+'</td><td>'+t.z.toFixed(4)+'</td><td>'+pc(t.p)+'</td></tr>').join('');
  $('allScores').scrollTop=0;
- $('accept').disabled=done;$('back').disabled=!trail;
- $('accept').textContent=done?'已停止':c==='§'?'采用结束标记':'写入第一名';
- $('message').textContent=done?(trail.endsWith('§')?'模型选出了结束标记。程序停下，没有把这个标记显示成文字。':'已到本次四步上限，程序主动停下。'):
- !trail.length?'这一轮还没写字。第一名是“'+sym(c)+'”。条长以 100% 为满格，其余是另外 22 项之和。':
- '刚写的“'+sym(trail.at(-1))+'”已经成为前文。再算一遍，现在第一名是“'+sym(c)+'”。';
+ $('accept').disabled=ended;$('back').disabled=!trail;
+ $('accept').textContent=ended?'已停止':candidate==='§'?'采用结束标记':'写入第一名';
+ $('flying').textContent=sym(candidate);
+ phase='';stage();updateRoute();
 }
+function runFrame(now){
+ if(!active)return;
+ if(lastTime)fraction+=Math.min(now-lastTime,100)/traceTime;
+ lastTime=now;
+ if(fraction>=1){
+  trail+=candidate;fraction=0;
+  if(done()){active=false;lastTime=0}
+  refresh();
+ }else if(lastStageChanged())stage();
+ else paintTrip();
+ if(active)frameId=requestAnimationFrame(runFrame);
+}
+function lastStageChanged(){
+ if(phase==='read')return fraction>=.16;
+ if(phase==='model')return fraction>=.37;
+ return phase==='rank'&&fraction>=.59;
+}
+playButton.onclick=()=>{
+ if(active){pauseLoop();return}
+ if(done())prepare(preset);
+ active=true;lastTime=0;stage();frameId=requestAnimationFrame(runFrame);
+};
 group('venues',prepare);
 $('again').onclick=()=>prepare(preset);
-$('accept').onclick=()=>{if(!trail.endsWith('§')&&trail.length<4){trail+=nextSymbol(prompts[preset]+trail,base).ranked[0].c;refresh()}};
-$('back').onclick=()=>{trail=trail.slice(0,-1);refresh()};
+$('accept').onclick=()=>{clearClock();if(!done()){trail+=candidate;refresh()}};
+$('back').onclick=()=>{clearClock();trail=trail.slice(0,-1);refresh()};
 $('showMistake').onclick=()=>prepare(2);
 $('wrongP').textContent=pc(nextSymbol(prompts[2],base).ranked[0].p);
 prepare(0);
+new ResizeObserver(updateRoute).observe(circuit);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pauseLoop()});
+window.addEventListener('pagehide',pauseLoop);
+new IntersectionObserver(rows=>{if(!rows[0].isIntersecting&&active)pauseLoop()}).observe($('loop'));
+reduced.addEventListener('change',paintTrip);
 const checkpoints=[0,10,100,500,1000,1800];
 function switchVersion(i){
  const step=checkpoints[i],r=generate(prompts[0],model.snapshots[step]);
@@ -793,9 +1094,42 @@ function switchVersion(i){
  $('epochNote').textContent='上图只读第一步。'+['还没有训练。偶然排在前面的字拼不出像样的回答。','已经常能写出一个厅名和句号，但这个厅名与通知不符。','这一回第一个字和影讯相符。试试下一个保存点。','这一问又答错了。它还在根据其他样本调整。','这是放映台使用的版本。别忘了，换成蓝厅时它的表现不同。','候选份额进一步集中，不能把它直接读成现实中的正确率。'][i];
 }
 group('epochs',switchVersion);switchVersion(0);
+const chartSide=matchMedia('(min-width:981px)');
+function positionChart(){
+ const fig=document.querySelector('.targetFig');
+ if(chartSide.matches)$('training').firstElementChild.after(fig);
+ else $('teach').parentElement.before(fig);
+}
+positionChart();chartSide.addEventListener('change',positionChart);
+const correctCurves=[[],[],[]];
+function trackAnswers(results){
+ const names=['蓝','金','银'],inks=['#194fa7','#aa4812','#336452'];
+ const compact=window.matchMedia('(max-width:520px)').matches;
+ const width=compact?316:516, left=compact?41:54, dx=(width-left-12)/6, step=compact?95:97;
+ const grid=[0,1,2,3,4,5,6].map(i=>left+i*dx);
+ const label=(x,y,str,color='#534b5b',size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'">'+str+'</text>';
+ const values=results.map((r,i)=>r.p[table.get(names[i])]);
+ const drawOne=(row,i)=>{
+  row.length=times;row.push(values[i]);
+  const top=34+i*step;
+  const axis=[0,.5,1].map(n=>{
+   const y=top+(1-n)*55;
+   return '<path d="M'+left+' '+y+'H'+(width-12)+'" stroke="#cbc6d6" stroke-dasharray="'+(n===.5?'3 3':'none')+'"/>'+(n===.5?'':label(left-6,y+4,n===0?'0':'100%','#615771',compact?12:13,'end'))
+  }).join('');
+  const coords=row.map((v,j)=>[grid[j],top+(1-v)*55]);
+  return label(left,top-14,'通知写“'+names[i]+'厅”',inks[i],15,'start')+
+   label(width-12,top-14,'“'+names[i]+'”　'+pc(values[i]),inks[i],15,'end')+axis+
+   '<polyline points="'+coords.join(' ')+'" stroke-width="2.5" stroke="'+inks[i]+'" fill="none"/>'+
+   coords.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j===times?5:3.3)+'" fill="'+inks[i]+'" stroke="white" stroke-width="1.1"/>').join('');
+ };
+ const bottom=34+step*2+55;
+ $('curvePlot').innerHTML='<svg viewBox="0 0 '+width+' '+(bottom+37)+'" aria-hidden="true"><path stroke="#e5dfef" stroke-width="1" d="'+grid.map(x=>'M'+x+' 34V'+bottom).join('')+'"/><rect x="'+(grid[times]-7)+'" y="32" width="14" height="'+(bottom-30)+'" fill="#694f8b" opacity=".07"/>'+correctCurves.map(drawOne).join('')+label(left-13,bottom+23,'次数','#514760',13,'end')+grid.map((x,i)=>label(x,bottom+23,i,i===times?'#902944':'#665e72',14)).join('')+'</svg>';
+ $('curvePlot').setAttribute('aria-label','已纠正 '+times+' 次。'+names.map((s,i)=>s+'厅的正确首字份额从 '+pc(correctCurves[i][0])+' 到 '+pc(values[i])).join('。'));
+}
 let temp=base,times=0;
 function feedback(){
- const ps=[2,0,1].map(i=>nextSymbol(prompts[i],temp).ranked[0]);
+ const probs=[2,0,1].map(i=>nextSymbol(prompts[i],temp));trackAnswers(probs);
+ const ps=probs.map(r=>r.ranked[0]);
  $('effects').innerHTML='<table><thead><tr><th style="text-align:left">通知写着</th><th>首字第一名</th><th>它的份额</th></tr></thead><tbody>'+ps.map((r,i)=>'<tr><th scope="row">'+['蓝','金','银'][i]+'厅</th><td>'+sym(r.c)+'</td><td>'+pc(r.p)+'</td></tr>').join('')+'</tbody></table>';
  $('nudgeCount').textContent='已改 '+times+' 次';
  $('teach').disabled=times>=6;
@@ -803,6 +1137,7 @@ function feedback(){
 }
 $('teach').onclick=()=>{if(times<6){temp=teach(prompts[2],temp,'蓝');times++;feedback()}};
 $('restart').onclick=()=>{temp=base;times=0;feedback()};feedback();
+window.matchMedia('(max-width:520px)').addEventListener('change',feedback);
 const dataset=[];
 for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(i!==j)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b)for(let k of [i,j])dataset.push([format(i,j,a,b,k),colors[k===i?a:b]+'厅。§',Number(Math.floor(a/2)===Math.floor(b/2))]);
 let job=0;
@@ -855,6 +1190,67 @@ function showTrace(n){
  $('compareNote').textContent='第 '+(k+1)+' 列。金厅 '+a.toFixed(5)+'，银厅 '+b.toFixed(5)+'。'+(n===0?'冒号和位置相同，24 个数全部一样。':'其余文字完全一样，只有前面通知中的一个字变了。');
 }
 group('cutLayers',showTrace);$('feature').oninput=()=>showTrace(selected);showTrace(0);
+// Read weights from the model's actual last query, not from output probabilities.
+const lensData=prompts.slice(0,3).map(text=>{
+ const heads=[];
+ const predicted=nextSymbol(text,base,null,heads);
+ return {text,heads,winner:predicted.ranked[0]};
+});
+let film=0,layer=1,column=12;
+const headNames=['头 1','头 2','头 3'];
+const tone=i=>'--tone:var(--h'+(i+1)+')';
+const aChart=$('axisPlot');
+const twoBands=window.matchMedia('(max-width:940px)');
+const tokenName=c=>c==='\n'?'换行':'“'+c+'”';
+const showWeight=v=>v>0&&v<.0001?'＜0.01%':pc(v);
+function selectColumn(j,focus=false){
+ column=j;
+ $('jumpPos').value=String(j);
+ const item=lensData[film],vals=item.heads[layer],title=tokenName(item.text[j]);
+ [...aChart.querySelectorAll('button')].forEach((b,i)=>{
+  b.setAttribute('aria-pressed',i===j);
+  b.tabIndex=i===j?0:-1;
+  if(focus&&i===j)b.focus();
+ });
+ $('aWeights').innerHTML='<strong>第 '+(j+1)+' 位<br>'+title+'</strong>'+headNames.map((s,i)=>'<span class="headVal" style="'+tone(i)+'">'+s+'　<b>'+showWeight(vals[i][j])+'</b></span>').join('');
+}
+function drawLens(){
+ mark('aFilm',film);mark('aLayer',layer);
+ const d=lensData[film],w=d.heads[layer],n=twoBands.matches?14:28;
+ const labels=headNames.map((s,i)=>'<b style="'+tone(i)+'">'+s+'</b>').join('');
+ const maxima=w.map(row=>row.indexOf(Math.max(...row)));
+ let code='';
+ for(let start=0;start<d.text.length;start+=n){
+  code+='<div class="axisBand" style="--n:'+n+'"><div class="aNames" aria-hidden="true">'+labels+'</div>';
+  for(let j=start;j<start+n;j++){
+   const c=d.text[j],title=(c==='\n'?'↵':c)+' '+(j+1)+'，第 '+(j+1)+' 位'+(c==='\n'?'换行':'');
+   code+='<button class="axisBar" aria-label="'+title+'" data-col="'+j+'"><span class="symb">'+(c==='\n'?'↵':c)+'</span>';
+   for(let h=0;h<3;h++)code+='<span class="cell" style="'+tone(h)+'"><i style="height:'+(w[h][j]*100)+'%"></i></span>';
+   code+='<span class="pos">'+(j+1)+'</span></button>';
+  }
+  code+='</div>';
+ }
+ aChart.innerHTML=code;
+ $('jumpPos').replaceChildren(...Array.from(d.text,(ch,j)=>new Option('第 '+(j+1)+' 位　'+tokenName(ch),j)));
+ $('aAnswer').textContent='首字第一名　'+tokenName(d.winner.c)+'　'+pc(d.winner.p);
+ const describe=i=>'第 '+(i+1)+' 位'+(d.text[i]==='，'?'的逗号':d.text[i]==='：'?'的冒号':tokenName(d.text[i]));
+ const lead='头 1 的最高柱在'+describe(maxima[0])+'，头 2 的最高柱在'+describe(maxima[1])+'。';
+ $('aHint').textContent=lead+(layer===1&&film===0?'头 2 给逗号的权重是 '+showWeight(w[1][8])+'，最终排在第一的却是“金”。':film===2?'通知里写的是“蓝”。观察不同头的读数，别把它们当成最终答案。':'换层只改变你查看的计算位置，完整模型的输出不变。');
+ selectColumn(column);
+}
+$('jumpPos').onchange=()=>selectColumn(+$('jumpPos').value);
+aChart.onclick=e=>{const b=e.target.closest('[data-col]');if(b)selectColumn(+b.dataset.col)};
+aChart.onkeydown=e=>{
+ if(!e.target.hasAttribute('data-col'))return;
+ const to={ArrowLeft:column-1,ArrowRight:column+1,Home:0,End:27};
+ if(twoBands.matches){to.ArrowDown=column+14;to.ArrowUp=column-14}
+ if(Object.hasOwn(to,e.key)){e.preventDefault();selectColumn(Math.max(0,Math.min(27,to[e.key])),true)}
+};
+group('aFilm',i=>{film=i;drawLens()});
+group('aLayer',i=>{layer=i;drawLens()});
+$('aReset').onclick=()=>{film=0;layer=1;column=12;drawLens()};
+twoBands.addEventListener('change',drawLens);drawLens();
+
 
 </script>
 </body></html>
