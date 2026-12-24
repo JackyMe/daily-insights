@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冬至看日落，得比月初早出门吗？</title>
+<style>
+:root{--navy:#132e40;--paper:#fffaf0;--dim:#50606a;--hot:#994122;--blue:#155865;--line:#d8d2c5;--gold:#ffcf8e;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font:1.125rem/1.92 "PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,figure,fieldset{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(1.75rem,5.5vw,3.65rem);letter-spacing:.025em;margin:.32em 0}
+h2{font-size:clamp(1.52rem,4vw,2.08rem);margin-bottom:.7em}
+p{margin:1em 0;text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1px}
+button,summary,label,input{cursor:pointer}
+button{background:transparent;font:inherit;color:inherit;font-weight:600;min-height:46px;border:1px solid;border-radius:6px;padding:6px 17px;line-height:1.5}
+:focus-visible{outline:3px solid #b6510b;outline-offset:4px}
+header{background:var(--navy);color:var(--paper);text-align:center;padding:36px 0 0}
+.topline,.step{font-size:.92rem;letter-spacing:.15em;font-weight:600;color:var(--gold)}
+header p{text-wrap:balance;max-width:32em;margin:.75em auto 1.35em;padding:0 1em}
+header :focus-visible,.lab :focus-visible{outline-color:#fff}
+.cover{max-width:960px;margin:auto}
+.view{position:relative;isolation:isolate}
+svg{display:block;width:100%}
+.scene{border-radius:90% 90% 0 0 / 30% 30% 0 0;background:#a75961}
+#sunlit{visibility:hidden}
+.later #sunlit{visibility:visible}
+.stamp{position:absolute;top:9%;left:50%;transform:translateX(-50%);color:white;background:#263957;border-radius:5px;padding:.04em .32em .12em;font:500 clamp(1.8rem,5vw,3.2rem)/1.1 Georgia,serif;letter-spacing:.07em}
+.dates{display:flex;gap:12px;justify-content:center;padding:16px 0 0}
+.dates button{font-size:1rem;color:var(--gold)}
+button[aria-pressed=true],.lab button.jump{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+#pier{display:block;padding:14px 12px 26px;line-height:1.65}
+main,footer{width:min(100% - 40px,704px);margin:auto}
+section,footer{padding-top:3.3em}
+.step{display:block;color:var(--hot);margin:0 0 .42em}
+.source,figcaption,.note,summary{font-size:1rem;line-height:1.78;color:var(--dim)}
+.source{border-left:2px solid #c98151;padding-left:14px;margin-top:1.35em}
+table{border-collapse:collapse;width:100%;margin:1.3em auto .5em;font-size:1.04rem;text-align:center}
+th,td{padding:.55em .15em;border-bottom:1px solid var(--line)}
+th{color:var(--blue)}
+td:last-child{color:var(--hot);font-weight:bold}
+strong{color:var(--hot)}
+.lab{background:var(--navy);color:#fff8e7;margin:1.6em max(-24px, -2vw);padding:24px 28px;border-radius:16px;font-size:1rem;line-height:1.65}
+.lab .note{color:#d0dee1}
+.lab h3{margin:0;font-size:1.17rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:16px 0;align-items:center}
+.controls label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:1.05rem}
+input{accent-color:var(--hot);width:20px;height:20px;flex-shrink:0;margin:0}
+.lab input{accent-color:var(--gold)}
+.lab button{padding:6px 12px;font-size:.96rem}
+input[type=range]{width:100%;height:34px;display:block;margin:8px 0 12px}
+.rail{display:grid;grid-template-columns:5.4em 1fr 5em;align-items:center;column-gap:12px;margin:15px 0}
+.rail b{font-weight:500;white-space:nowrap}.rail span{font-variant-numeric:tabular-nums}
+.track{background:repeating-linear-gradient(90deg,#7392a2 0 1px,transparent 1px 5.55556%);height:10px;position:relative;border-right:1px solid #7392a2}
+.track:before{content:"";position:absolute;left:0;right:0;height:2px;background:#7392a2;top:4px}
+.track:after,.dot{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:100%}
+.track:after{content:"";left:22.22222%;height:18px;width:18px;border:2px solid white}
+.dot{width:14px;height:14px;background:var(--gold);z-index:1;left:22.22222%}
+.delta{text-align:right;color:var(--gold)}
+#result{display:block;margin:1.3em 0 .4em;border-top:1px solid #7392a2;padding-top:16px;min-height:4.4em}
+details{margin:1.4em 0;padding:14px 16px;background:#f4eddd;border-radius:6px}
+summary{font-weight:600;color:var(--blue);min-height:32px}
+details p{font-size:1.04rem}
+.orbit{max-width:520px;margin:1.5em auto .6em}
+.end{font:600 1.28rem/1.85 var(--serif);color:var(--blue)}
+footer{border-top:1px solid var(--line);margin-top:3.4em;padding:2.6em 0 5em}
+fieldset{border:0;padding:0;min-width:0;margin:2em 0}
+legend{font-weight:600;padding:0;margin-bottom:12px;line-height:1.7}
+fieldset label{display:flex;gap:.65em;align-items:center;padding:10px 14px;background:#fffefa;border:1px solid var(--line);border-radius:7px;line-height:1.6;margin:7px 0}
+fieldset label:has(:checked){background:#f9e2c5;border-color:var(--hot)}
+fieldset label:focus-within{outline:2px solid var(--hot)}
+fieldset input:focus-visible{outline:none}
+.reason{border-left:3px solid var(--hot);padding-left:12px;margin:1em 0;font-size:1rem}
+.reason.pass{border-color:var(--blue);color:var(--blue)}
+#grade{background:var(--blue);color:white}
+#score{font-weight:bold;color:var(--hot)}
+@media(max-width:600px){
+body{font-size:1.06rem}header{padding-top:22px}header p{max-width:23em;text-align:left}
+.scene{height:180px;object-fit:cover}
+main,footer{width:calc(100% - 32px)}
+.lab{margin:1.5em -8px;padding:18px 12px}
+.rail{column-gap:7px;grid-template-columns:5.5em 1fr 5.1em;font-size:.96rem}
+table{font-size:.94rem}
+.dates{gap:8px}.dates button{padding:6px 10px}
+section{padding-top:2.5em}
+}
+@media(max-width:365px){.dates button,table{font-size:.875rem}h1{font-size:1.6rem}.rail{font-size:.9rem}}
+@media(hover:hover){button:hover,fieldset label:hover{box-shadow:inset 0 0 0 2px currentColor}}
+</style>
+</head>
+<body>
+<header>
+<div class="topline">每日认知拓展　·　2026.12.24</div>
+<h1>冬至看日落，<br>得比月初早出门吗？</h1>
+<p>想象你在香港等船。十二月一日，傍晚五点四十一分赶到码头，太阳已经落了。冬至那天，白昼更短。你还是这个点到，来得及看日落吗？</p>
+<div class="cover">
+<div class="view">
+<svg class="scene" viewBox="0 0 960 324" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#334165"/><stop offset=".45" stop-color="#a06775"/><stop offset=".87" stop-color="#f69a75"/><stop offset="1" stop-color="#ffc886"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#ad7475"/><stop offset=".48" stop-color="#4a5169"/><stop offset="1" stop-color="#132e40"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffe495" stop-opacity=".95"/><stop offset="1" stop-color="#ff9959" stop-opacity="0"/></radialGradient>
+ <pattern id="glass" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="7" fill="#fdd594"/></pattern>
+</defs>
+<path fill="url(#dusk)" d="M0 0H960V211H0Z"/>
+<g fill="#fac098" opacity=".55"><path d="M40 129l230-10 84 4-132 2-45 5zm378 15 96-9 75 1 109-5-92 9zm299-42 89-8 119 3zM268 83l61-3 64 5z"/><path d="M500 171h115l-74 4h-83zM210 158l184-6-109 8z"/></g>
+<path fill="#775970" d="M0 107L63 147 97 132 171 172 210 160 236 176 262 171 347 194 399 200 448 210H0ZM960 111L890 155 854 153 794 181 767 177 693 207 660 211H960Z"/>
+<path fill="#464965" d="M0 157L190 187 244 181 293 198 350 201 383 211H0ZM960 139L825 198 773 188 724 208 689 211H960Z"/>
+<path fill="url(#water)" d="M0 210H960V324H0Z"/>
+<g id="sunlit"><circle cx="618" cy="168" r="145" fill="url(#halo)"/><circle cx="618" cy="168" r="25" fill="#fff4bb"/>
+<path fill="#ffe8a5" d="M588 211h63l-24 3h-29zm-7 8h60l-12 3h-44zm11 9 68 1-49 3zm-17 11 64-1-14 4zm39 11h47l-21 3zm-24 12h35l-13 3z"/></g>
+<g fill="none" stroke="#ffd59f" opacity=".63"><path d="M160 222h92m205-5h49m17 16h53m125 1h171m-238 40h79m-268 0h81m-304 18h144m-120-28h81m-163-18h85m381 47h110M106 231h28m579 23h39"/></g>
+<g fill="#182e43"><path d="M303 222l18 23h145l26-23zM326 220v-19h137v19zm17-21v-15h100v15zM318 196h149v4H318zm19-16h112v4H337zm43 0v-16h18v16z"/>
+<path d="M330 204h128v7H330zm18-17h87v6h-87z" fill="url(#glass)"/>
+<path stroke="#182e43" stroke-width="2" d="M422 153v29m-7-20h16"/>
+<path fill="#dc7450" d="M423 153l17 4-17 4z"/>
+<path d="M321 247h135l-11 3H337zm18 9h82l-24 3zM0 257h193v13H0zm159 13h16v54h-16zm-85 0h14v54H74zm35-86h14v78h-14zm-104 4 67-35h74l31 35z"/>
+<path fill="none" stroke="#182e43" stroke-width="3" d="M303 117q10-5 17 3 2-7 14-9m14 17q7-4 13 1 3-7 12-7m334-25q7-2 12 4 5-7 14-7"/></g>
+</svg>
+<div class="stamp">17:41</div>
+</div>
+<div class="dates" role="group" aria-label="切换到达码头的日期">
+<button aria-pressed="true">12 月 1 日</button><button aria-pressed="false">12 月 22 日 · 冬至</button>
+</div>
+<output id="pier" aria-live="polite">日落 17:38，晚到了 3 分钟。换到冬至看看。</output>
+</div>
+</header>
+<main>
+<section>
+<span class="step">一　／　码头</span>
+<h2>早起的人会讲另一个故事</h2>
+<p>冬至这天，你还有四分钟。若是每天傍晚都来等这班船，很容易觉得，白天已经开始变长了。</p>
+<p>可要是和开早班船的人聊一聊，你会听到另一半。十二月一日早上六点五十，日出已过了四分钟。到了冬至，同一时刻还得再等九分钟。</p>
+<table aria-label="2026 年香港两天的日出、日落及两者的间隔">
+<thead><tr><th>香港</th><th>日出</th><th>日落</th><th>白昼</th></tr></thead>
+<tbody><tr><th>12 月 1 日</th><td>06:46</td><td>17:38</td><td>10 小时 52 分</td></tr>
+<tr><th>12 月 22 日</th><td>06:59</td><td>17:45</td><td>10 小时 46 分</td></tr></tbody></table>
+<p>早晨少了 13 分钟，傍晚多了 7 分钟。算下来，白昼确实短了 6 分钟。</p>
+<p>不过，这笔账还没解释最奇怪的地方。白天在缩短，为什么偏偏有一头在往外长？</p>
+<p class="source">等船的情境和海景是虚构的。时刻取自<a href="https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf">香港天文台《2026 年十二月月历》</a>，每天方框内左列前三行依次为日出、日中天、日落。先留意中间那一行。</p>
+</section>
+<section>
+<span class="step">二　／　月历</span>
+<h2>把手指按在白昼的正中间</h2>
+<p>想象把白昼做成一条纸带，每分钟占一样长的一小格。左端写日出，右端写日落。把两端捏在一起，对折。月初那天的折痕会落在几点？</p>
+<p>白昼的一半是 5 小时 26 分，从 06:46 往后数，正好到 <b>12:12</b>。同样折一次冬至的纸带，折痕却落到了 <b>12:22</b>。</p>
+<p>先把手指按在月初的折痕上，让白昼缩短。看看太阳本该几点落山。再松开手，把折痕往后挪十分钟。</p>
+<div class="lab" role="group" aria-label="调整白昼长度和中点的模型">
+<h3>试着还原冬至那一天</h3>
+<div class="controls">
+<label><input type="checkbox" id="shrink">白昼缩短 6 分钟</label>
+<button id="reset">还原月初</button>
+</div>
+<label for="shift">中点推迟 <b id="minutes">0</b> 分钟</label>
+<input id="shift" type="range" min="0" max="10" value="0" aria-valuetext="0 分钟">
+<div class="controls" style="margin-top:0">
+<button id="keep">中点归位</button><button class="jump" id="move">推迟 10 分钟</button>
+</div>
+<div class="note">白圈标出月初时刻，金点是你调出的时刻。三行都从白圈算起，每格 1 分钟，越往右越晚。</div>
+<div id="rails">
+<div class="rail"><b>日出 <span>06:46</span></b><div class="track"><i class="dot"></i></div><div class="delta">不变</div></div>
+<div class="rail"><b>中点 <span>12:12</span></b><div class="track"><i class="dot"></i></div><div class="delta">不变</div></div>
+<div class="rail"><b>日落 <span>17:38</span></b><div class="track"><i class="dot"></i></div><div class="delta">不变</div></div>
+</div>
+<output id="result" aria-live="polite"></output>
+</div>
+<p>只让纸带变短，两头各往里收 3 分钟，日落会提前到 17:35。可整条纸带又往后挪了 10 分钟，日落便到了 17:45。<strong>傍晚多出的 7 分钟，是这两股变化抵消后剩下的。</strong>早上恰好相反，两股变化都把日出往后推。</p>
+<p>到这里，我们只是在纸上把白昼分成两半。天空里也能找到这十分钟吗？</p>
+</section>
+<section>
+<span class="step">三　／　杆影</span>
+<h2>太阳也有自己的正午</h2>
+<p>在十二月的香港，找一根竖直的旗杆。上午，影子偏向西边。下午，影子偏向东边。在这中间，有一刻影子正好指向北方。此时太阳位于正南方，正经过天上那条连接南北、穿过你头顶的线。月历把这个时刻叫作<b>日中天</b>。这就是当地太阳的正午。</p>
+<p>月历中间那一行，十二月一日印着 <b>1212</b>，冬至印着 <b>1222</b>。哪怕把早晚两行盖住，只记下旗杆的影子指向正北的时刻，也能发现那十分钟。</p>
+<p>太阳在中天前后走过的弧线大致对称，所以中天时刻很接近白昼中点。两者在这两天恰好吻合。别就此拿折纸代替天文台的计算。单是月历只记到分钟，就足以让两种读法出现差别。12 月 2 日，表上 06:47 和 17:38 的正中间是 12:12:30，中天那一行写的是 12:13。</p>
+<p>同一时区里，偏东和偏西的两座城共用一套钟。太阳先在东边那座城过中天，再轮到西边那座，两地的太阳正午自然没法都落在十二点。可码头没搬家，钟也没调整，为什么正午还会一天天往后走？</p>
+<p>先把地轴摆正，从北极上空看。今天正午，赤道上的小红点正对着太阳。等地球相对于远方的星星自转整整一圈，红点又朝向原来的方向。偏偏这时，地球已经沿着公转轨道往前走了一段。</p>
+<figure>
+<svg class="orbit" viewBox="0 0 390 247" role="img" aria-label="从北极上空看，地球从右下移到右上。自转一圈后红点仍向左，太阳已在左下方，需要再逆时针转一点。">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#155865" d="M0 0 10 5 0 10Z"/></marker></defs>
+<path d="M331 191A276 276 0 0 0 292 49" fill="none" stroke="#afaea1" stroke-dasharray="4 4"/>
+<path d="M327 148Q324 120 313 96" fill="none" stroke="#155865" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M55 191H331M55 191L292 49" stroke="#b06a2e" stroke-width="2"/>
+<path d="M68 49H292" stroke="#536770" stroke-dasharray="5 4" stroke-width="1.6"/>
+<circle cx="55" cy="191" r="26" fill="#ee9d41"/><circle cx="55" cy="191" r="32" stroke="#e9bd74" fill="none"/>
+<g fill="#155865"><circle cx="331" cy="191" r="24"/><circle cx="292" cy="49" r="24"/></g>
+<path d="M307 191h24m-63-142h24l-20.6 12.3" stroke="#fff" stroke-width="1.6" fill="none"/>
+<g stroke="#fffaf0" stroke-width="1.5" fill="#ac341d"><circle cx="307" cy="191" r="5.5"/><circle cx="268" cy="49" r="5.5"/></g>
+<path d="M251 49A41 41 0 0 0 257 70" fill="none" stroke="#155865" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g fill="#132e40" font-size="17"><text x="69" y="38">转满一圈，仍朝左</text><text x="226" y="111">还差一点</text><text x="340" y="127">公转</text><text x="221" y="181">今天正午</text><text x="39" y="241">太阳</text><text x="315" y="235">地球</text></g>
+</svg>
+<figcaption>俯视示意。虚线指向原来的方向，金线指向太阳。为看清夹角，图中把一天走过的路大大夸张了，暂且把地轴画正。</figcaption>
+</figure>
+<p>红点还得跟着地球再转一点，才能重新朝向太阳。我们平常说的 24 小时里，已经算进了这段平均要多转的时间。关键在于，<strong>每天要补的那一点，大小会变。</strong></p>
+<p>图中，地球绕太阳转过的角度越大，红点需要补转的角度也越大。地球的轨道略呈椭圆，每年一月初最靠近太阳，公转也最快。十二月底，地球已经走得很快了。</p>
+<p>再把地轴放回真实的倾斜角度。站在地上，拿远处的星星做背景，你会发现太阳每年都在星空里走一圈。它相对群星每天向东挪一点，有时还偏北，有时偏南。想象你斜穿一条东西走向的街，走同样多的步数，越顺着街道走，向东走得越远。地球自转要追上的，正是太阳向东挪的那一段。</p>
+<p>冬至附近，太阳走到最南边，相对群星几乎正往东移。两种效应赶在了一起。从一个太阳正午等到下一个，大约要等 24 小时又 30 秒。一天不过半分钟，三个星期过去，码头的钟上已经看得出差别。</p>
+<details><summary>如果把公转轨道画成正圆呢？</summary>
+<p>还会有差别。把地球的赤道一直向外延伸，投到想象中的天球上，就是天球赤道。太阳一年走过的路线与它斜交，夹角约 23.4°。春秋分附近，太阳斜穿赤道，南北方向的变化很明显。到了冬至附近，太阳走到最南边，几乎沿着东西方向走。即使地球沿圆轨道匀速公转，折算成绕地轴的角度，每天也有快慢。</p>
+<p>天文学家把真实太阳给出的时间减去当地一颗假想的、匀速报时的太阳给出的时间，叫作“均时差”。判断明天的正午会不会更晚，要看这个差值<b>怎样变</b>。看它今天离零有多远，只能知道今天两种时间差多少。</p>
+</details>
+<p class="source">沿图再想一步，可读<a href="https://aa.usno.navy.mil/faq/eqtime">美国海军天文台的均时差图解</a>，变化率图中每天相差半分钟，就对应着 30 秒。<a href="https://www.nao.ac.jp/faq/a0104.html">日本国立天文台</a>解释了中天与白昼中点为何接近。想看真实天空，可翻<a href="https://www.hko.gov.hk/tc/education/astronomy-and-time/astronomy/00736-Understanding-the-Sun-Path-The-Figure-8-in-the-Sky.html">清水湾六个早晨七点十分的合成照片</a>。</p>
+</section>
+<section>
+<span class="step">四　／　回程</span>
+<h2>最早的日落，去了哪一天？</h2>
+<p>秋分过后，太阳直射的地方向南移。在香港，正午的太阳越来越低，每天从升起到落下，在地平线上方走过的弧线也越来越短。可到了冬至跟前，太阳向南挪得越来越慢，白昼长度几乎停在原地。这时候，正午还在往后走。纸带几乎没再缩短，却仍在向右滑。</p>
+<p>于是，冬至还没来，日落已经开始变晚。过了冬至，白昼慢慢变长，可只要早晨分到的那点增量还赶不上正午推迟的脚步，日出照样能一天比一天晚。</p>
+<table aria-label="香港天文台跨年时刻表中按分钟比较的三个极值">
+<thead><tr><th>在香港查到的日期</th><th>比较什么</th><th>表上读数</th></tr></thead>
+<tbody>
+<tr><td>2026.11.24 至 12.02</td><td>最早日落</td><td>17:38</td></tr>
+<tr><td>2026.12.19 至 12.25</td><td>最短白昼</td><td>10 小时 46 分</td></tr>
+<tr><td>2027.01.09 至 01.23</td><td>最晚日出</td><td>07:05</td></tr>
+</tbody></table>
+<p class="note">按香港时间，比较 2026 年 11 月至 2027 年 1 月。白昼按表列的日落时刻减去日出时刻计算。时刻只列到分，所以会有多天并列。要分出哪天早几秒，得找更精细的资料。</p>
+<p class="source">可查香港天文台的<a href="https://www.hko.gov.hk/en/gts/astron2026/files/2026cal11.pdf">十一月</a>、<a href="https://www.hko.gov.hk/tc/gts/astron2026/files/2026cal12.pdf">十二月</a>与<a href="https://www.hko.gov.hk/en/gts/astron2027/files/2027cal01.pdf">次年一月</a>月历。换个纬度，错开的天数也会变，见<a href="https://aa.usno.navy.mil/faq/rs_solstices">北纬 40° 的例子</a>。</p>
+<p>最后翻到今天，12 月 24 日。日落是 17:46。再往回翻，11 月 1 日也是 17:46。假如你只坐晚班船，两趟都赶在日落前五分钟到，很难从这两次等船察觉季节走了多远。</p>
+<p>可早班船的人知道。那时日出是 06:27，今天是 07:00。两张纸带的右端对得严丝合缝，左端却整整差了 33 分钟。</p>
+<p class="end">下次有人说“白天好像变长了”，我想多问一句。你是早上出门时发现的，还是傍晚回家时发现的？</p>
+<p class="source">月历里的日落，通常按太阳上边缘落到理想地平线来算。楼宇和山会挡住视线，太阳落下后天空还有暮光。<a href="https://aa.usno.navy.mil/faq/RST_defs">日落、暮光和实际亮度的区别</a>。</p>
+</section>
+</main>
+<footer>
+<span class="step">自测　／　三题</span>
+<h2>换你来读这份月历</h2>
+<p class="note">每题选一项，最后一起核对。也可以直接回复一行题号和选项。作答只留在当前页面。</p>
+<form>
+<div id="score" role="status" tabindex="-1"></div>
+<fieldset><legend>1．假如白昼缩短 8 分钟，同时中点推迟 5 分钟，日落会怎样变？</legend>
+<label><input type="radio" name="q1" value="A">A　提前 3 分钟</label>
+<label><input type="radio" name="q1" value="B">B　推迟 1 分钟</label>
+<label><input type="radio" name="q1" value="C">C　推迟 5 分钟</label>
+</fieldset>
+<fieldset><legend>2．月历上，两天日落都写着 17:38。只凭这两格，能确定什么？</legend>
+<label><input type="radio" name="q2" value="A">A　两天的日落列到分钟相同</label>
+<label><input type="radio" name="q2" value="B">B　两天的日落精确到秒也相同</label>
+<label><input type="radio" name="q2" value="C">C　两天码头上最后一线阳光同时消失</label>
+</fieldset>
+<fieldset><legend>3．换到香港的夏天。6 月 21 日，日出 05:40，日落 19:10。6 月 30 日，日出 05:42，日落 19:11。按这四个时刻，后一天有什么变化？</legend>
+<label><input type="radio" name="q3" value="A">A　白昼长了，中点更晚</label>
+<label><input type="radio" name="q3" value="B">B　白昼短了，中点更早</label>
+<label><input type="radio" name="q3" value="C">C　白昼短了，中点更晚</label>
+<div class="note">数据来自<a href="https://www.hko.gov.hk/en/gts/astron2026/files/2026cal06.pdf">香港天文台 2026 年六月月历</a>。</div>
+</fieldset>
+<div class="controls"><button type="submit" id="grade">核对三题</button><button type="reset">重新作答</button></div>
+
+</form>
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+const dates=document.querySelectorAll('.dates button');
+dates.forEach((button,i)=>button.onclick=()=>{
+ dates.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
+ document.querySelector('.view').classList.toggle('later',i===1);
+ el('pier').textContent=i?'日落 17:45，离日落还有 4 分钟。':'日落 17:38，晚到了 3 分钟。换到冬至看看。';
+});
+const shrink=el('shrink'),shift=el('shift');
+function clock(t){return [Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function render(){
+ const m=+shift.value,d=shrink.checked?3:0;
+ el('minutes').textContent=m;
+ shift.setAttribute('aria-valuetext',m+' 分钟');
+ const changes=[m+d,m,m-d], times=[406,732,1058].map((t,i)=>clock(t+changes[i]));
+ document.querySelectorAll('.rail').forEach((rail,i)=>{
+  const v=changes[i];
+  rail.querySelector('span').textContent=times[i];
+  rail.querySelector('.dot').style.left=((4+v)/18*100)+'%';
+  rail.querySelector('.delta').textContent=v?(v>0?'晚 ':'早 ')+Math.abs(v)+' 分钟':'不变';
+ });
+ const hint=!d?(!m?'先勾选缩短白昼，看看两端各走了几格。':'只挪中点，两端跟着它一起走，白昼长度没变。'):
+ m===0?'中点没动，日出晚了 3 分钟，日落早了 3 分钟。试着把中点往后推。':
+ m===3?'日落回到了月初的时刻。少掉的 6 分钟，全落在早晨。':
+ m===10?'正好对上冬至。和月初比，日出晚了 13 分钟，日落也晚了 7 分钟。':
+ m<3?'日落还比月初早。再把中点往后推一点。':'日落已经比月初晚了，白昼依然比月初短。';
+ el('result').textContent='日出 '+times[0]+'，日落 '+times[2]+'。'+hint;
+}
+shrink.onchange=shift.oninput=render;
+el('reset').onclick=()=>{shrink.checked=false;shift.value=0;render()};
+el('keep').onclick=()=>{shift.value=0;render()};
+el('move').onclick=()=>{shift.value=10;render()};
+render();
+const form=document.forms[0],groups=[...form.querySelectorAll('fieldset')],score=el('score');
+const answers=[
+ ['B','两端各收回 4 分钟，随后整体推迟 5 分钟。日落先早 4 分钟，再晚 5 分钟，合起来晚 1 分钟。','这里容易把少掉的时间全算到傍晚。','','只算中点会漏掉白昼变短的影响。'],
+ ['A','分钟相同，表里更细的时间差仍然未知。','','表里没有列出秒数。','山、楼和云都可能改变现场能看到阳光的时间。'],
+ ['C','日出晚 2 分钟，日落只晚 1 分钟。白昼由 13 小时 30 分变成 13 小时 29 分。两端都往后移，中点也跟着推迟了 1 分半。','日落虽晚，早上失去的时间更多。','可以把两个时刻相加再除以二。','']
+];
+function clearGrade(){score.textContent='';form.querySelectorAll('.reason').forEach(n=>n.remove())}
+form.onchange=clearGrade;
+form.onreset=()=>{clearGrade();groups[0].querySelector('input').focus()};
+form.onsubmit=e=>{
+ e.preventDefault();clearGrade();
+ const picks=groups.map(g=>g.querySelector(':checked')?.value),missing=picks.indexOf(undefined);
+ if(missing!==-1){score.textContent='还有题目没选，先看看第 '+(missing+1)+' 题。';groups[missing].querySelector('input').focus();return}
+ let count=0;
+ groups.forEach((g,i)=>{
+  const [key,why,...tips]=answers[i],right=picks[i]===key;
+  count+=Number(right);
+  const box=document.createElement('div');box.className='reason'+(right?' pass':'');
+  box.textContent=(right?'答对了。':'你选了 '+picks[i]+'，答案是 '+key+'。'+tips['ABC'.indexOf(picks[i])])+why;
+  g.append(box);
+ });
+ score.textContent='答对 '+count+' / 3 题。每题下方都有解释。';
+ score.focus();score.scrollIntoView({block:'center'});
+};
+</script>
+</body>
+</html>
