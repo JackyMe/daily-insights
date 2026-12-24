@@ -1,0 +1,337 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借来的钱，原先在谁账上？</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:1.5rem}
+body{margin:0;font:1.125rem/1.93 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,p,blockquote,figure,fieldset,legend{margin:0;padding:0}
+p{margin:1em 0;text-wrap:pretty}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3vw,2.38rem);margin:.28em 0 .6em}
+h3{font-size:1.35rem;margin:1.4em 0 .6em}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--link);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,select,label,summary,input{cursor:pointer}
+button,select{font-family:inherit;font-size:1rem;line-height:1.4;border:1px solid var(--edge);background:var(--panel);color:var(--ink);padding:10px 15px;min-height:45px;border-radius:var(--rad,4px);font-weight:600}
+button[aria-pressed=true],.grade{color:var(--lit);background:var(--mark);border-color:var(--mark)}
+button[aria-pressed=true]:before{content:"✓ ";font-size:.85em}
+button:disabled{cursor:default;opacity:.56}
+@media(hover:hover){button:not(:disabled):hover,#quiz label:hover{box-shadow:inset 0 0 0 2px currentColor}}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+input{accent-color:var(--mark)}
+input[type=range]{width:100%;margin:0;height:32px;display:block}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+summary{font-weight:600;padding:9px 0;color:var(--link)}
+details{margin:22px 0;border-block:1px solid var(--line);font-size:1rem}
+.note,.ref,figcaption{font-size:1rem;line-height:1.75;color:var(--muted)}
+.ref{margin-top:24px;border-left:2px solid var(--edge);padding-left:14px}
+figcaption{margin-top:14px}
+#quiz{min-width:0}
+#quiz fieldset{border:0;min-width:0;margin-bottom:32px}
+#quiz legend{font-size:1.08rem;font-weight:650;line-height:1.7;margin-bottom:12px}
+#quiz label{display:flex;gap:12px;align-items:center;font-size:1.02rem;line-height:1.6;border:1px solid var(--line);min-height:48px;margin:7px 0;padding:10px 13px;background:var(--panel);border-radius:var(--rad,4px)}
+#quiz label:has(:checked){border-color:var(--mark);box-shadow:inset 4px 0 0 var(--mark)}
+#quiz input{flex-shrink:0;margin:0;width:18px;height:18px}
+#score:not(:empty),.reason:not(:empty){margin:15px 0;color:var(--link);border-left:3px solid currentColor;padding-left:14px;font-size:1rem;line-height:1.75}
+#score{font-weight:bold}
+#score:empty{display:none}
+:root{--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+@media(max-width:650px){body{font-size:1.06rem;line-height:1.86}button,select{padding:9px 11px}.buttons{gap:7px}}
+
+:root{--bg:#f5f5f2;--panel:white;--ink:#191923;--muted:#50515d;--mark:#ad281c;--link:#a6251b;--lit:white;--line:#cccbc9;--edge:#767679;--focus:#2f54c2;--rad:0px}
+.num,.books td,.balance b,.slip b,.bookTitle span,.post,.calc{font-family:"SFMono-Regular",Consolas,monospace}
+.wrap{width:min(92%,1330px);margin:auto}
+nav{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9rem;padding:18px 0;letter-spacing:.08em}
+nav a{color:inherit}
+header{background:#f4533e;color:#160f0e}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:end;padding:32px 0 44px;border-top:2px solid}
+h1{font-size:clamp(2.7rem,5.4vw,5.35rem);letter-spacing:-.06em;line-height:1.17;font-weight:800}
+.intro p{margin:0 0 .4em;max-width:29em}
+.receipt{background:#fffcf2;position:relative;display:grid;grid-template-columns:.8fr 1.4fr 1.1fr;align-items:center;padding:25px 3.5%;gap:22px;box-shadow:0 10px 30px #5a1a1426}
+.receipt:after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:10px;background:linear-gradient(135deg,#fffcf2 7px,transparent 7px) 0 0/18px 10px,linear-gradient(225deg,#fffcf2 7px,transparent 7px) 0 0/18px 10px}
+.logo{font-weight:800;font-size:1.55rem;letter-spacing:-.06em}
+.slip{border-inline:1px dashed #706762;padding:0 8%}
+.slip b{display:block;font-size:clamp(2rem,3.6vw,3.6rem);font-weight:500;letter-spacing:-.065em;line-height:1.3}
+.slip span,.receipt .meta{font-size:.95rem}
+.receipt .question{font-weight:bold;font-size:1.23rem}
+.stamp{font-size:.91rem;color:#aa2416;font-weight:650}
+.startlinks{display:flex;flex-wrap:wrap;align-items:center;gap:20px;font-size:.98rem;padding:28px 0}
+.startlinks a{color:#21130d}
+h2{letter-spacing:-.045em;font-weight:740}
+h3{margin-top:0}
+strong{color:var(--link)}
+.index{font-weight:750;color:var(--mark);letter-spacing:.14em;font-size:.92rem}
+.scene,.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:6%;align-items:start;padding:75px 0}
+.caption{font-size:1rem;color:var(--muted);max-width:740px}
+.demo{background:white;border:1px solid var(--line);padding:24px;margin-top:28px}
+.demo .split{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding:16px 0}
+.demo b{white-space:nowrap}
+.demo .split:last-of-type{border-bottom:3px double}
+.lab{background:white;padding:54px 0 62px;border-block:1px solid #aaa}
+.lhead{display:flex;align-items:baseline;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.lhead h2{margin:0}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:1rem;justify-content:space-between;margin:16px 0}
+select{max-width:100%;border-width:0 0 1px;padding-inline:6px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:22px 0}
+.steps button{border:0;background:#eae9e5;text-align:left;line-height:1.65;padding:12px}
+.steps button[aria-pressed=true]{background:#211f27;color:white}
+.steps button[aria-pressed=true]:before{content:""}
+.steps button span{display:block;font:500 .9rem/1.4 monospace}
+.steps button[aria-pressed=true] span{color:#ff9f8c}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.bank{border:1px solid var(--line);min-width:0}
+.bookTitle{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #23232c;font-weight:700;background:#f2f2ee}
+.bookTitle span{font-size:.95rem}
+.books table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.6}
+.books th,.books td{padding:9px 13px;border-bottom:1px solid #e6e5e1;text-align:right;white-space:nowrap}
+.books th{text-align:left;font-weight:500}
+.books .line th,.books .line td{border-top:1px solid #444;color:var(--ink);font-weight:bold;background:#f6f6f4}
+.books .changed{font-weight:700;color:#8f1f13;background:#fff1ed}
+.mod{font-size:.92em}
+.subrow{display:flex;justify-content:space-between;font-size:1rem;gap:8px;margin:8px 14px}
+.balance{background:#222028;color:white;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:20px 26px;margin-top:12px}
+.balance b{display:block;font-weight:500;font-size:clamp(1.3rem,2vw,2rem);line-height:1.3}
+.balance div{font-size:1rem}
+.balance div:first-child b{color:#ff9c88}
+.balance small{font-size:.94rem;color:#dedade}
+#posting{display:block;max-width:42em;margin:1.2em 0;min-height:5.8em}
+#posting b{color:var(--link)}
+.call{display:flex;gap:4%;align-items:start;justify-content:space-between}
+.call .buttons{margin:1.3em 0}
+.paired{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.lineup{padding:42px 0}
+.flow{margin-top:24px;background:#fdfdfb;border-top:4px solid #191923;padding:22px}
+.flow div{display:grid;grid-template-columns:1fr .9fr 1fr;gap:10px;align-items:center;text-align:center;margin:14px auto;padding:12px 0;font-size:1.02rem}
+.flow span{font-size:1.03rem;font-weight:bold;border-block:1px solid var(--line);padding:8px 0}
+.flow i{font-style:normal;color:#992512}
+.flow h3{font-size:1.08rem}
+.prose{max-width:730px;margin:auto;width:92%}
+.chair{font-size:clamp(1.45rem,2.2vw,2.15rem);font-weight:700;line-height:1.55;padding:25px 0;border-block:2px solid var(--ink);margin:35px 0}
+.fork{padding:60px 0;margin:65px 0;background:#f5e3d9}
+.fork .demo{margin-top:8px}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:24px 0;text-align:center;font-size:1rem}
+.outcomes b{display:block;font-size:1.4rem}
+#outNote{display:block;min-height:5em}
+footer{border-top:3px solid;margin-top:65px}
+.close{grid-template-columns:.65fr 1.35fr}
+#quiz label{border-width:0 0 1px}
+@media(min-width:980px) and (min-height:705px){.hold{position:sticky;top:4vh}}
+@media(max-width:1000px){
+.intro,.scene,.paired,.close{grid-template-columns:1fr;gap:16px}.intro p{max-width:38em}
+.wrap{max-width:740px}.lab .wrap{max-width:900px}
+.scene,.close,.fork{padding-block:42px}.receipt{grid-template-columns:1fr 1.35fr}
+.slip{border-right:0}.question{grid-column:1/-1}.call{display:block}
+#posting{min-height:0}.flow{margin-top:0}
+}
+@media(max-width:820px){.books{grid-template-columns:1fr;gap:12px}.books th,.books td{padding:6px 12px}.balance{padding:14px;gap:14px}.steps button{padding:8px 4px;font-size:.91rem;text-align:center}.steps button span{font-size:.81rem}}
+@media(max-width:560px){
+.intro{padding:24px 0}h1{font-size:clamp(2.1rem,8.6vw,3rem)}
+.receipt{display:block;padding:20px}.slip{border:0;padding:14px 0}.receipt .question{font-size:1.04rem}
+.logo{font-size:1.2rem}.startlinks{gap:15px}
+.demo,.flow{padding:14px}.flow span,.flow i,.balance div{font-size:.9rem}
+.balance{gap:9px;grid-template-columns:1fr 1fr}.balance div:first-child{grid-column:1/-1}
+.balance b{font-size:1.3rem}.demo .split{gap:7px;font-size:1rem}
+.controls{gap:6px}.controls select{font-size:.92rem}.steps{margin:12px 0;gap:2px}.steps button{font-size:.87rem}
+.books th,.books td{padding:6px;font-size:.92rem}.fork{margin:42px 0}
+.lab{padding:36px 0}.lhead{gap:8px}.bookTitle{font-size:1rem}
+}
+@media(min-width:821px){
+ .books th,.books td{padding-block:6px}.steps{margin:13px 0}.steps button{display:flex;align-items:center;gap:9px;justify-content:center;padding:7px 4px}
+ .bookTitle{padding-block:7px}.balance{padding-block:13px}.balance b{line-height:1.12}
+ .call .buttons{flex-shrink:0}#posting{min-height:3.6em}
+}
+@media(min-width:821px) and (max-height:800px){.books th,.books td{padding-block:4px}.controls{margin-block:10px}.balance b{font-size:1.45rem}.call .buttons,#posting{margin-block:11px}}
+@media(max-width:820px){.steps{position:sticky;top:0;z-index:2;background:white;padding-block:5px}.call{display:block}.controls label{max-width:100%}.subrow{margin:6px 10px}.steps button{min-height:46px}}
+</style></head>
+<body>
+<header>
+<div class="wrap">
+<nav><a href="2026-12-24-三篇选读.html">← 三篇选读</a><span>经济生活　／　2026.12.24</span></nav>
+<div class="intro"><h1>借来的钱，<br>原先在谁账上？</h1><div><p>林姐开了一家小印刷店，想买台二手切纸机。上午九点，银行把贷款打进她的账户。</p><p>假如我们有本事把同一秒钟所有储户的账单都摊开，能不能找到另一个人，余额恰好少了同样一笔钱？</p></div></div>
+<div class="receipt">
+<div><div class="logo">河街印务</div><div class="meta">活期账户　／　模拟回单</div></div>
+<div class="slip"><span>09:00　贷款入账</span><b>＋£1,000.00</b></div>
+<div class="question"><div class="stamp">银行已入账</div>付款人那一栏，该填谁？</div>
+</div>
+<div class="startlinks"><a href="#book">从头查账</a><a href="#desk">操作两家银行</a><a href="#loss">如果借款人没还</a><a href="#test">独立自测</a></div>
+</div>
+</header>
+<main>
+<section id="book" class="scene wrap">
+<div>
+<div class="index">第一笔　／　借钱</div>
+<h2>先找一个肯借钱的人</h2>
+<p>假如林姐向隔壁书店借这笔钱，答案很好找。书店少了 1,000 英镑存款，印刷店多了 1,000 英镑。两家的存款加起来一分没变。书店手上多了一张欠条，林姐以后要还。</p>
+<p>换成银行。林姐签好合同，银行把 1,000 英镑记进她的活期账户。她同样欠了一笔债。但这一次，<strong>没有哪一位储户需要在放款的同一刻少掉这 1,000 英镑。</strong></p>
+<p>这里最让人不放心的，大概就是“记进”这两个字。电脑上敲一行数字，怎么就能去买切纸机了？</p>
+<p>先别往后翻。盯住林姐手机上的余额，想想如果现在要求付款，谁必须履行承诺。</p>
+</div>
+<div class="hold">
+<div class="demo">
+<div class="index">同一笔存款，翻到另一面</div>
+<div class="split"><span>林姐的手机<br>我有权要求银行付款</span><b>资产<br>＋1,000</b></div>
+<div class="split"><span>甲银行的账本<br>我有义务替客户付款</span><b>负债<br>＋1,000</b></div>
+<p class="note">这两行指的是同一笔存款。数林姐能花多少钱时，只数一次。</p>
+</div>
+<p class="caption">全文用英国央行的例子讲普通商业银行，£ 表示英镑。人物和金额自编。这里讨论的是银行向非银行客户放贷并贷记其账户的情形。</p>
+</div>
+</section>
+<section class="prose">
+<h2>两张方向相反的欠条</h2>
+<p>甲银行欠林姐一笔可以按要求支付的钱，这就是她的存款。与此同时，林姐也欠甲银行一笔按合同偿还的钱，这就是她的贷款。银行把将来有权收回的本金记作自己的资产。刚刚多出来的那项负债，有了对应的一项资产。</p>
+<p>这两张欠条看起来对称，用起来却相差很远。卖机器的人大概不会同意收一张“林姐以后会还”的纸条。他愿意收银行转账，因为收到的是他也能接着用的存款。<strong>林姐用一份将来才兑现的承诺，换到了一份今天就能用来付款的承诺。</strong></p>
+<p>这就是理解存款货币的一个入口。林姐多了购买力，也背上了债。放款的那一秒，街上没多出一台切纸机，她也没有白得 1,000 英镑的净财富。</p>
+<p class="ref">英格兰银行<a href="https://www.bankofengland.co.uk/explainers/how-is-money-created">《货币怎样产生》</a>把创造货币和增加财富分开讲。德国联邦银行的<a href="https://www.bundesbank.de/de/aufgaben/themen/wie-geld-entsteht-665288">《货币如何产生》</a>也说明了放贷和预先吸收同额存款的区别。</p>
+</section>
+<section class="lab" id="desk">
+<div class="wrap">
+<div class="lhead"><h2>把这笔生意做两遍</h2><span class="index">双银行账本　／　单位为英镑</span></div>
+<p style="max-width:41em">第一遍，让卖家在乙银行收款。点到“买机器”就停一下。第二遍，把卖家改到甲银行，比较两家银行的准备金。准备金就是银行存在央行、可以用来彼此结账的钱。</p>
+<div class="controls">
+<label>贷款与机价　<select id="amount"><option value="600">600 英镑</option><option value="1000" selected>1,000 英镑</option><option value="1200">1,200 英镑</option></select></label>
+<label>卖家的账户　<select id="route"><option value="1">乙银行 · 跨行</option><option value="0">甲银行 · 同行</option></select></label>
+<button id="restart">回到起点</button></div>
+<div class="steps" id="steps" role="group" aria-label="选择记账阶段"><button><span>00</span>起点</button><button><span>01</span>放贷款</button><button><span>02</span>买机器</button><button><span>03</span>收货款</button><button><span>04</span>还本金</button></div>
+<div class="books" id="books"></div>
+<div class="balance">
+<div>两行客户存款合计<b id="deposits"></b><small id="difference"></small></div>
+<div>林姐的存款<b id="wallet"></b></div>
+<div>林姐欠的本金<b id="owes"></b></div>
+</div>
+<div class="call"><output id="posting" aria-live="polite"></output><div class="buttons"><button id="prev">上一步</button><button id="next" class="grade">下一步</button></div></div>
+<p class="note" style="max-width:44em">浅红底色标出与前一阶段不同的行。两边都要满足“资产合计＝存款负债＋股东权益”。股东权益是银行的资产扣掉欠款后剩下的部分。只看本例，两行对客户的负债都只有存款。</p>
+<details><summary>起始数字和第三步的货款从哪里来？</summary>
+<p>这个小经济里，甲银行原有 1,500 准备金和 3,500 其他贷款，欠其他客户 3,800 存款，权益 1,200。乙银行原有 2,000 准备金和 4,000 其他贷款，欠其他客户 5,000 存款，权益 1,000。林姐和机器卖家的起始余额都设为零。切纸机经销商也印产品目录，第三步向林姐买印刷服务，恰好花掉卖机器收到的等额款项。两笔买卖之间可以隔几个月。</p>
+<p>为了看清本金，只算这几笔交易。不计利息、成本、税、手续费及其他业务。准备金足够，按每笔跨行支付全额结算来画，省去清算排队、轧差与日内融资。现实中每笔客户支付和央行账户变动未必同时且一一对应。黑底合计只数这里两家银行的客户存款，不能拿来代替真实经济的完整货币统计。</p>
+</details>
+</div></section>
+<section class="wrap scene">
+<div>
+<div class="index">第二笔　／　付款</div>
+<h2>卖家说到账了。谁付了钱？</h2>
+<p>先沿着默认的 1,000 英镑走。经销商在乙银行开户。林姐按下确认，甲银行把欠林姐的存款划掉，乙银行把同额存款记到经销商名下。</p>
+<p>如果故事到这里就停了，乙银行会有个好问题。现在是我欠卖家 1,000 英镑了，作为交换，我拿到了什么？</p>
+<p>林姐和经销商分别在商业银行开户，两家商业银行又都在英国的中央银行，也就是英格兰银行，开有账户。可以把它想成银行也有一家共同的开户行。</p>
+<p>在这份简化账本里，甲银行得把自己存在英格兰银行的 1,000 英镑准备金转给乙银行。乙银行多了一项能用来结账的资产，才接下了对经销商的付款义务。</p>
+<p>注意一个细节。<strong>林姐的欠条还在甲银行，存款却跟着卖家去了乙银行。</strong>甲银行要等林姐以后还钱，今天交出去的却是马上能用的准备金。</p>
+</div>
+<div class="hold">
+<div class="flow">
+<h3>同一次付款，两个层次</h3>
+<div><span>林姐存款<br>−1,000</span><i>客户账<br>→</i><span>卖家存款<br>＋1,000</span></div>
+<div><span>甲的准备金<br>−1,000</span><i>央行账<br>→</i><span>乙的准备金<br>＋1,000</span></div>
+<p class="note">读横行。上面换了有权花钱的人，下面换了持有准备金的银行。别把两行相加，林姐只付了一次机款。</p>
+</div>
+<p class="ref">英格兰银行 2014 年季报<a href="https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy.pdf#page=6">图 2 的前两行</a>用购房者和卖房者演示这一步。另见<a href="https://www.bankofengland.co.uk/bank-overground/2023/what-do-we-know-about-the-demand-for-bank-of-england-reserves">银行为什么需要准备金</a>。</p>
+</div></section>
+<section class="prose">
+<h2>明明能创造存款，为什么还要揽储？</h2>
+<p>把卖家的账户改到甲银行。现在付款后，甲银行欠林姐的钱变成了欠经销商的钱。甲银行的准备金原来有 1,500，付完仍有 1,500。</p>
+<p>再把卖家切回乙银行。只改了这个条件，甲银行的准备金就从 1,500 降到 500。两种情况下，印刷店拿走同一台机器，卖家都多出相同的余额，甲银行接下来应付别的付款请求的余地却大不一样。</p>
+<p>你大概已经能接上银行门口那张揽储广告了。假如有位客户从乙银行往甲银行转来一笔存款，这次准备金会往回走。要是客户还愿意把钱多放一阵，甲银行安排今后的付款就更从容。当然，它也可能向别的银行借钱，或拿合适的资产去融资。这些办法都有成本和条件。</p>
+<p class="chair">“能不能在客户账上增加一笔存款”和“明天有多少人会把钱转走”，银行两头都得管。</p>
+<p>还有第三个问题，林姐真能靠印刷生意把钱赚回来吗？即便所有买家和卖家都在同一家银行，哪怕今天一分准备金也没流走，银行依然得承担她还不了钱的风险。</p>
+</section>
+<section id="loss" class="fork">
+<div class="wrap paired">
+<div>
+<div class="index">最后一笔　／　两种结局</div>
+<h2>贷款都从账上消失了。<br>存款呢？</h2>
+<p>暂时把前面的选择放下，固定借款 1,000 英镑，卖家在乙银行。机器刚送到，假设之后的故事有两个版本。</p>
+<p>第一版，经销商请林姐印目录，付她 1,000 英镑。林姐用到账的存款还清本金。甲银行不再欠她这笔存款，也不再有权收这笔本金，两项一起减少。</p>
+<p>第二版，店铺关门，没接到订单。经销商的钱还留在乙银行。假设甲银行最终一分也收不回，确认全部损失。它能指着乙银行的存款说，“那是我当初创造的，请你抹掉”吗？</p>
+</div>
+<div class="demo hold">
+<h3>把结局翻到背面</h3>
+<div class="buttons" id="endings" role="group" aria-label="比较两种贷款结局"><button>刚买完</button><button>还清本金</button><button>全部损失</button></div>
+<div class="outcomes">
+<div>两行客户存款<b id="totalEnd"></b></div><div>甲银行权益<b id="capital"></b></div>
+<div>甲的这笔贷款账面净值<b id="loan"></b></div><div>卖家存款<b id="seller"></b></div>
+</div>
+<output id="outNote" aria-live="polite"></output>
+<p class="note">把减值、损失确认和核销合并看累计结果，假设此前没有计提、没有担保和回收。这里只谈银行的账面净值，核销本身不说明借款人的法律义务是否解除。</p>
+</div>
+</div>
+</section>
+<section class="prose">
+<p>第二版里，银行少了 1,000 英镑有价值的资产，它对储户的承诺却没有随之减少。两边一减，股东权益从 1,200 变成了 200。这正是为什么银行哪怕有办法应付今天的转账，也得留出承担损失的本钱。</p>
+<details><summary>如果银行只放出本金，全社会从哪里找钱付利息？</summary>
+<p>先想想日常买卖。同一张十英镑的钞票，上午付给面包店，中午面包店付给送货人，晚上送货人又拿它买了菜。一天走过 30 英镑的交易，未必要同时摆着 30 英镑。</p>
+<p>再假设林姐在还本前另赚了 50 英镑，钱来自其他客户已有的存款。她从甲银行账户给甲银行付了 50 英镑利息。假设这时才确认利息收入，先不计成本，银行当期收入增加，欠客户的存款减少，本金依然是 1,000。以后银行付员工薪水、向企业采购，收入中的一部分又会回到客户账户。</p>
+<p>所以不能拿今天这一刻的存款总额，直接和未来几年所有还款额相加比较。这并不保证林姐能按时赚到钱，也不保证所有人都能还清。前面的模拟只跟本金走，正是为了不把这几步揉到一起。参看德国联邦银行的<a href="https://www.bundesbank.de/dynamic/action/de/service/schule-und-bildung/unterrichtsmaterialien/faq-zum-thema-geldschoepfung/614428/haeufig-gestellte-fragen-zum-thema-geldschoepfung">货币创造问答</a>，对照收取利息和支付工资的两段。</p>
+</details>
+<p>我们刚才其实做了两种检验。第一种问，到期要付款时，手头有没有能马上拿去付的东西？这是<b>流动性</b>。第二种问，收不回来的钱从资产里扣掉之后，还剩多少能承受下一次损失的余地？在这个简化账本里，看<b>股东权益</b>。现实的监管资本计算更复杂。</p>
+<p class="ref">对照英格兰银行<a href="https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2013/bank-capital-and-liquidity.pdf#page=5">《银行资本与流动性》</a>里关于贷款损失和股东权益的说明。这里把时间压缩了，实际损失可能分期确认。</p>
+<h3>最后，替林姐填完回单</h3>
+<p>“付款人”这一栏其实藏了个假设，仿佛每次入账都得有另一个客户先把钱汇出来。要是把这一栏换成“入账原因”，写上“发放贷款”，事情就好解释多了。</p>
+<p>以后看到“银行贷款少了”这句话，你也可以多停一秒。借款人把钱还了？银行确认了损失？还是把贷款卖给了别人？光看一个余额，分不清这些故事。现在你知道该翻下一页，看看还有谁的哪一笔账跟着变了。</p>
+</section>
+</main>
+<footer id="test">
+<div class="wrap close"><div><span class="index">合上账本　／　三题</span><h2>这回换一家店</h2><p>仍按本文模型，不计利息和其他交易。每题选一项，再一起核对。也可以直接回复题号和选项。</p><a href="2026-12-24-三篇选读.html">回三篇选读</a></div><form id="quiz"><div id="score" tabindex="-1" role="status"></div><div class="questions"><fieldset><legend>1．花店账户收到 800 英镑。哪一笔会让两家银行的客户存款合计增加 800 英镑？</legend><label><input type="radio" name="q0" value="A"><span>A　邻店从自己的存款里借给花店</span></label><label><input type="radio" name="q0" value="B"><span>B　客人从另一家银行转账买花</span></label><label><input type="radio" name="q0" value="C"><span>C　银行新放贷款，直接记入花店账户</span></label><div class="reason"></div></fieldset><fieldset><legend>2．花店从甲银行汇 300 英镑给乙银行的花农，按本文方式全额结算。哪项会发生？</legend><label><input type="radio" name="q1" value="A"><span>A　乙的准备金增加 300 英镑</span></label><label><input type="radio" name="q1" value="B"><span>B　甲给花店的贷款减少 300 英镑</span></label><label><input type="radio" name="q1" value="C"><span>C　两行客户存款合计减少 300 英镑</span></label><div class="reason"></div></fieldset><fieldset><legend>3．甲行一笔 500 英镑贷款一分也收不回，此前未计损失。存款没有变化，也无其他交易。累计损失会让哪一项减少 500 英镑？</legend><label><input type="radio" name="q2" value="A"><span>A　乙的客户存款</span></label><label><input type="radio" name="q2" value="B"><span>B　甲的股东权益</span></label><label><input type="radio" name="q2" value="C"><span>C　甲在央行的准备金</span></label><div class="reason"></div></fieldset></div><div class="buttons"><button class="grade" type="submit">核对三题</button><button type="reset">重新作答</button></div></form></div>
+</footer>
+<script>
+const $=k=>document.getElementById(k),fmt=x=>x.toLocaleString('en-GB'),cash=x=>'£'+fmt(x);
+let phase=0;
+function snapshot(t,amount,cross){
+ const open=t>=1&&t<4?amount:0, paid=t===2?amount:0;
+ const debit=paid*cross;
+ const p=t===1||t===3?amount:0;
+ return {a:[1500-debit,3500,open,5000+open-debit,3800+open-debit,1200,5000+open-debit],b:[2000+debit,4000,0,6000+debit,5000+debit,1000,6000+debit],p,paid,open};
+}
+function makeBank(k,a,old,customers){
+ const labels=['准备金','原有其他贷款','给林姐的贷款','资产合计','客户存款','股东权益','负债＋权益'];
+ const rows=a.map((v,i)=>{
+  let diff=v-old[i];
+  return '<tr class="'+([3,6].includes(i)?'line':'')+'"><th scope="row">'+labels[i]+'</th><td>'+fmt(v)+'</td><td class="mod '+(diff?'changed':'')+'">'+(diff?(diff>0?'＋':'−')+fmt(Math.abs(diff)):'—')+'</td></tr>'
+ }).join('');
+ return '<div class="bank"><div class="bookTitle">'+k+'银行<span>英镑</span></div><table aria-label="'+k+'银行简表"><thead><tr><th>项目</th><th>余额</th><th>本步变化</th></tr></thead><tbody>'+rows+'</tbody></table><div class="subrow">'+customers+'</div></div>'
+}
+function display(t){
+ phase=t;const z=+$('amount').value,r=+$('route').value,x=snapshot(t,z,r),old=snapshot(Math.max(0,t-1),z,r);
+ const seller='<span>卖家 '+cash(x.paid)+'</span>';
+ $('books').innerHTML=makeBank('甲',x.a,old.a,'<span>林姐 '+cash(x.p)+'</span>'+(!r?seller:''))+makeBank('乙',x.b,old.b,r?seller:'<span>卖家也在甲银行</span>');
+ $('deposits').textContent=cash(x.a[4]+x.b[4]);$('wallet').textContent=cash(x.p);$('owes').textContent=cash(x.open);
+ $('difference').textContent=x.open?'比起点多 '+cash(z):'与起点相同';
+ const messages=[
+ ['起点','两位主角都还没有存款。先看两家银行的资产合计与负债加权益，再看黑底第一栏。'],
+ ['放贷款','甲银行同时记下林姐的欠条和林姐的存款。两行客户存款合计多了 '+cash(z)+'，准备金没有变化。'],
+ ['买机器',r?'甲把 '+cash(z)+' 准备金转给乙。林姐的存款转到卖家名下，本金还欠着。现在把卖家切到甲银行，看看哪行数字不再变。':'两个人都在甲银行。甲只换了存款的主人，银行之间不用结账。数字没变的那一行也发生了交易。'],
+ ['收货款','经销商订了一批目录，付给林姐 '+cash(z)+'。'+(r?'准备金从乙回到甲。':'两人仍在甲银行内部付款。')+'林姐又有了钱，贷款还没还。'],
+ ['还本金','林姐用存款还清本金。甲银行的贷款资产和存款负债同时减少 '+cash(z)+'。这一步没有给另一位储户增加存款。']
+ ];
+ $('posting').innerHTML='<b>'+messages[t][0]+'　</b>'+messages[t][1];
+ [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',t===i));
+ $('prev').disabled=t===0;$('next').disabled=t===4;
+}
+[...$('steps').children].forEach((b,i)=>b.onclick=()=>display(i));
+$('amount').onchange=$('route').onchange=()=>display(phase);
+$('prev').onclick=()=>display(phase-1);$('next').onclick=()=>display(phase+1);
+$('restart').onclick=()=>{$('amount').value=1000;$('route').value=1;display(0)};display(0);
+function end(i){
+ [...$('endings').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ ['totalEnd','capital','loan','seller'].forEach((key,k)=>$(key).textContent=cash([[9800,1200,1000,1000],[8800,1200,0,0],[9800,200,0,1000]][i][k]));
+ $('outNote').textContent=['贷款仍在甲银行账上，存款已经到了乙银行。接下来谁会少一笔钱？','经销商的钱先付给林姐，林姐再偿还本金。贷款和存款都少了 1,000，甲银行权益不变。','经销商没有付印刷费，存款还在。甲银行确认损失，股东权益减少了 1,000。'][i]
+}
+[...$('endings').children].forEach((b,i)=>b.onclick=()=>end(i));end(0);
+(()=>{
+const keys=[["C", ["邻店存款同时减少，合计没变。", "客人少了同样的金额，跨行还会移动准备金。", "银行同时增加了贷款资产和存款负债，没有扣别人的存款。"]], ["A", ["乙增加对花农的存款负债，同时收到甲转来的准备金。", "付花款没有偿还本金。银行对花店的债权还在。", "花店少了存款，花农同时多了同额存款。"]], ["B", ["贷款损失不会自动扣掉收款人的存款。", "资产少了，负债没变，差额由权益承担。", "这里没有结算或转账。受损的是贷款资产。"]]],form=document.querySelector('#quiz'),score=document.querySelector('#score'),sheets=[...form.querySelectorAll('fieldset')];
+function clear(){score.textContent='';sheets.forEach(f=>f.querySelector('.reason').textContent='')}
+form.onchange=clear;
+form.onreset=()=>{clear();sheets[0].querySelector('input').focus()};
+form.onsubmit=e=>{
+ e.preventDefault();clear();
+ const picks=sheets.map(f=>f.querySelector(':checked')?.value),blank=picks.indexOf(undefined);
+ if(blank>=0){score.textContent='第 '+(blank+1)+' 题还没选。三题选完后一起核对。';sheets[blank].querySelector('input').focus();return}
+ let n=0;
+ sheets.forEach((f,i)=>{
+ const [key,notes]=keys[i],pick=picks[i];n+=Number(key===pick);
+ f.querySelector('.reason').textContent=(pick===key?'答对了。':'你选了 '+pick+'，答案是 '+key+'。')+notes['ABC'.indexOf(pick)];
+ });
+ score.textContent='答对 '+n+' / 3 题。每题下方都附有解释。';score.focus();score.scrollIntoView({block:'center'});
+};
+})();
+
+</script></body></html>
