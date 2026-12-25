@@ -374,9 +374,10 @@ details{margin:20px 0}
  #training .targetFig figcaption{font-size:.94rem}
 }
 @media(max-width:380px){.top nav{gap:6px;flex-wrap:wrap}.top nav a{font-size:.83rem}}
+@media(max-width:810px){.top{flex-wrap:wrap}.top nav{display:flex;width:100%;flex-wrap:wrap;gap:6px;justify-content:space-between}}@media(max-width:420px){.top nav a{font-size:.84rem}}
 </style></head><body>
 <div class="dark">
-<header class="top frame"><a class="brand" href="学习地图.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 7 17 1 32 7 17 13ZM2 14 17 20 32 14M2 21 17 27 32 21M2 27 17 33 32 27" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>从零读懂 AI 模型</span></a><nav aria-label="系列导航"><a href="../../阅读目录.html">阅读目录</a><a href="学习地图.html">学习地图</a><a href="01-第一个字.html" aria-current="page">第一章</a><a href="资料室.html">资料室</a></nav></header>
+<header class="top frame"><a class="brand" href="学习地图.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 7 17 1 32 7 17 13ZM2 14 17 20 32 14M2 21 17 27 32 21M2 27 17 33 32 27" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>从零读懂 AI 模型</span></a><nav aria-label="系列导航"><a href="../../阅读目录.html">阅读目录</a><a href="学习地图.html">学习地图</a><a href="01-第一个字.html" aria-current="page">第一章</a><a href="02-订单的长度.html">第二章</a><a href="资料室.html">资料室</a></nav></header>
 <div class="frame cover">
 <div>
 <div class="over">第一卷　／　01　从一次回答开始</div>
@@ -467,7 +468,7 @@ details{margin:20px 0}
 <div class="text">
 <p>送进模型后，编号用来查一张更大的表。每个编号对应一排在训练中调整过的数字。把这一排当成一个整体，就得到了稍后会反复遇到的<b>向量</b>。先记它的用途，模型可以用这些数比较和组合信息，不必拿汉字的笔画直接做乘法。</p>
 <p>这里也有两件容易弄混的东西。把一个词元换成一排数，和把整篇文档做成一排便于搜索的数，目的和粒度都可能不同。后者还需要安排怎样存、怎样找原文。到第 32 章我们会亲手搭那套东西。今天这台小机器没有外部向量库。</p>
-<p class="linkline">这里的示例由 <a href="https://github.com/openai/tiktoken">tiktoken</a> （0.14.0）的两套公开编码实算并随页保存。下文自建小模型另用一套只有 26 个条目的字符表。切分机制见<a href="https://web.stanford.edu/~jurafsky/slp3/2.pdf">教材第 2.3、2.4 节</a>。第 2 章计划单独研究词表是怎样做出来的。</p>
+<p class="linkline">这里的示例由 <a href="https://github.com/openai/tiktoken">tiktoken</a> （0.14.0）的两套公开编码实算并随页保存。下文自建小模型另用一套只有 26 个条目的字符表。切分机制见<a href="https://web.stanford.edu/~jurafsky/slp3/2.pdf">教材第 2.3、2.4 节</a>。<a href="02-订单的长度.html#train">第二章</a>会让你自己学出一个新条目。</p>
 </div>
 </section>
 <section class="chapter blk" id="movie">
@@ -734,7 +735,7 @@ details{margin:20px 0}
 <a href="https://web.stanford.edu/~jurafsky/slp3/7.pdf">Jurafsky 与 Martin · 第 7.5、7.6 节，输出与解码 ↗</a>
 <a href="资料室.html#c1">第一章资料与阅读提示 →</a>
 </div></details>
-<p class="note">下一章规划要追问，为什么人眼看起来差不多长的两句话，在模型里会占用不同数量的位置。<a href="学习地图.html#c2">看第 2 章课纲</a></p>
+<p class="note">刚才，模型选中一个编号，就写出了一个字。如果一个编号只够写出半个字呢？<a href="02-订单的长度.html">去第二章，拆开一张“订单”</a>。</p>
 </div>
 </section>
 </main>
