@@ -1,0 +1,84 @@
+// 离线操作目录。使用独立浏览器上下文，不改读者的清单。
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+process.chdir(fileURLToPath(new URL('../../../../',import.meta.url)));
+const home = pathToFileURL(resolve('阅读目录.html')).href;
+const {rows,topics} = JSON.parse(readFileSync('阅读目录.html','utf8').match(/id="library">([^<]+)<\/script>/)[1]);
+const browser = await chromium.launch(process.env.CHROME_PATH
+  ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
+try {
+  for(const [width,height] of [[1280,720],[390,844],[320,700]]){
+    const page = await browser.newPage({offline:true,viewport:{width,height}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.setDefaultTimeout(4000);
+    const visible=()=>page.locator('#shelf article:visible').count();
+    const click=selector=>page.locator(selector).first().click();
+    const side=async selector=>{
+      if(await page.isVisible('#menu'))await click('#menu');
+      await click('#rail '+selector);
+    };
+    await page.goto(home);
+    for (const mode of ['#byKind','#byField']){
+      await click(mode);
+      const initial=await visible();
+      assert(initial>0&&initial<=rows.length);
+      await click('#fold');
+      assert.equal(await visible(),0);
+      await click('#fold');
+      await click('#shelf .toggle');
+      const count=await visible();
+      assert(count<initial);
+      await page.reload();
+      assert.equal(await visible(),count);
+      await click('#shelf .toggle');
+      assert.equal(await visible(),initial);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    await click('#rich');
+    await click('#brief');
+    await click('#byKind');
+    for (const r of rows.filter(r=>r.kind==="专题").slice(0,4)){
+      const scope=page.locator('#shelf');
+      const destinations=await scope.locator('[data-read]').evaluateAll(links=>links.map(a=>a.dataset.read));
+      assert(destinations.includes(r.file),r.title);
+    }
+    await page.fill('#q','第二章');
+    assert.equal(await visible(),1);
+    await click('.mainLink');
+    await page.waitForURL(/02-.*html$/);
+    await click('header a[href*="阅读目录"]');
+    await page.waitForSelector('#q');
+    assert.equal(await page.inputValue('#q'),'第二章');
+    await click('#clear');
+    await side('[data-field="自然与科学"]');
+    await page.fill('#q','候鸟');
+    assert.equal(await visible(),1);
+    await click('#shelf [data-mark="saved"]');
+    await click('#shelf [data-mark="done"]');
+    await click('.mainLink');
+    await page.waitForSelector('a[href*="阅读目录"]');
+    await page.goBack();
+    await page.waitForSelector('#q');
+    assert.equal(await page.inputValue('#q'),'候鸟');
+    assert.equal(await page.locator('#rail [aria-pressed="true"]').getAttribute('data-field'),'自然与科学');
+    for (const list of ['稍后读','已读']){
+      await side('[data-group="'+list+'"]');
+      assert.equal(await visible(),1);
+    }
+    await click('#home');
+    await page.fill('#q','配色');
+    assert.match(await page.innerText('#shelf'),/审美/);
+    await click('#bank');
+    await page.fill('#q',topics[0].id);
+    assert((await page.innerText('#shelf')).includes(topics[0].title));
+    assert.deepEqual(errors,[]);
+    await page.close();
+    console.log(width+'px 目录分区、章节、返回、阅读标记与选题检索通过');
+  }
+} finally {
+  await browser.close();
+}

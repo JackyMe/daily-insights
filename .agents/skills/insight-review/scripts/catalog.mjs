@@ -1,6 +1,6 @@
 // README 是公开索引的唯一数据源。页面样式、封面和搜索逻辑保留在阅读目录.html。
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
-import {join,relative,resolve,dirname} from 'node:path';
+import {join,relative,resolve,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('../../../../',import.meta.url)));
 const name='阅读目录.html', read=f=>readFileSync(f,'utf8'), md=read('README.md'), page=read(name);
@@ -8,6 +8,43 @@ const rows=[],seen=new Set(),series=new Map();
 const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(d,e.name)):[join(d,e.name)]);
 function check(ok,msg){if(!ok)throw new Error(msg)}
+// 从正式文章小标题、题库和专题章纲补全查找线索，不把备选题当作已刊作品。
+const source = read('选题库.md');
+const topics = [];
+let field='';
+for (const line of source.split('\n')) {
+ if (/^#{2,3} /.test(line)) field=line.replace(/^#+ /,'').split(' · ')[0];
+ const row=line.match(/^\| ([A-Z]\d+) \| (.*?) \| (.*?) \| (.*?) \|$/);
+ if (!row) continue;
+ const [,id,title,note]=row;
+ const file=note.match(/\]\(((?:作品|专题)\/[^)#]+\.html)\)/)?.[1];
+ const text=note.replace(/\[[^\]]*\]\([^)]+\)/g,'').replaceAll('**','').trim();
+ topics.push({id,field,title,text,file});
+}
+check(topics.length&&new Set(topics.map(t=>t.id)).size===topics.length,'检查选题编号是否重复或缺失');
+const keywords={
+ '集体决策':'灯塔 山谷 夜车 电影 伯灵顿 投票 选举 选票 计票 多数 孔多塞 放映社',
+ '心理学':'回忆 记忆 错觉 目击者 认知偏差',
+ '天文':'冬至 天文学 日出 黄昏 香港 地球 昼长',
+ '视觉设计':'UI UX 界面 美学 色彩 颜色 搭配 配色 构图 海报',
+ '动物行为':'生物 鸟类 迁徙 导航 椋鸟 科学',
+ '货币银行':'银行 贷款 借钱 放款 存款 货币 金融 财经',
+ '建筑力学':'力学 建筑 拱顶 拱桥 结构 受力 承重',
+ '逻辑与判断':'思维 逻辑 认知 推理 举一反三 学习',
+ '人工智能':'AI 大语言模型 LLM',
+};
+function entry(title,file,kind,category,topic,desc,stage=''){
+ const cover=page.includes('id="图-'+topic+'"')?topic:'通用';
+ const extra=topics.filter(t=>t.file===file).map(t=>[t.id,t.title,t.text].join(' ')).join(' ');
+ check(/^(?:作品|专题)\//.test(file)&&!file.split('/').includes('..')&&existsSync(file),'只索引已登记的公开文件 '+file);
+ const raw=file.endsWith('.html')?read(file):'';
+ const headings=raw?Array.from(raw.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi),
+   m=>m[1].replace(/<[^>]+>/g,'').trim()).join(' ').slice(0,1800):'';
+ const body=raw.replace(/<(script|style|svg|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+ const passages=['单篇','章节'].includes(kind)?Array.from(body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi),m=>m[1].replace(/<[^>]*>/g,'').trim()).join(' ').slice(0,18000):'';
+ return {title,file,kind,category,topic,desc,cover,stage,body:passages,keys:[keywords[topic]||'',extra,headings].join(' ')};
+}
+
 for(const m of md.matchAll(/^\| ([^|]+?) \| ([^|]+?) \| \[([^\]]+)\]\(([^)]+)\) \| (?:([^|]+?) \| )?([^|]+?) \|$/gm)){
  const [,category,topic,title,file,stage,desc]=m;
  const kind=file.startsWith('专题/')?'专题':category==='选读'?'选读':'单篇';
@@ -19,8 +56,7 @@ for(const m of md.matchAll(/^\| ([^|]+?) \| ([^|]+?) \| \[([^\]]+)\]\(([^)]+)\) 
  check(!seen.has(file)&&existsSync(file),'重复或缺失 '+file);
  check(!/^(?:【[^】]+】)?\d{4}[-.年]\d{1,2}[-.月]\d{1,2}/.test(file.split('/').at(-1)),'勿以发布日期命名 '+file);
  check(kind==='专题'?/^专题\/[^/]+\//.test(file):file.startsWith('作品/'+category+'/'+(kind==='选读'?'':'【'+topic+'】')),'检查分类与文件名 '+file);
- const covers=page.includes('id="图-'+topic+'"')?topic:'通用';
- rows.push('<a class="entry" data-group="'+esc(category)+'" data-kind="'+kind+'" href="'+esc(file)+'"><svg aria-hidden="true" viewBox="0 0 120 84"><use href="#图-'+esc(covers)+'"/></svg><div><small>'+esc(category)+'　/　'+esc(topic)+(kind==='专题'?'　·　专题<em>'+esc(stage)+'</em>':'')+'</small><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p></div><span aria-hidden="true">↗</span></a>');
+ rows.push(entry(title,file,kind,category,topic,desc,stage));
  seen.add(file);
 }
 check(rows.length,'找不到索引条目');
@@ -37,18 +73,55 @@ if(existsSync('学习记录.md')){
  const active=read('学习记录.md').match(/^## 当前长期专题\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
  if(active)for(const [,f] of active[1].matchAll(/\]\((专题\/[^)]+)\)/g))check(registered.has(f),'本机已登记的长期专题缺少入口 '+f);
 }
-const block='<!-- 作品开始 -->\n'+rows.join('\n')+'\n<!-- 作品结束 -->';
+const plan=[];
+for(const seriesItem of rows.filter(r=>r.kind==='专题')){
+ const {file,category,topic,title}=seriesItem;
+ const folder=dirname(file);
+ const related=[...md.matchAll(/\[([^\]]+)\]\((专题\/[^)#]+\.html)\)/g)]
+  .filter(([,text,f])=>dirname(f)===folder && f!==file);
+ const used=new Set();
+ seriesItem.links=[];
+ for(const [,caption,f] of related){
+  if(used.has(f))continue;
+  used.add(f);
+  const no=basename(f).match(/^(\d+)-/);
+  const k=no?'章节':'资料';
+  const child=entry(caption,f,k,category,topic,title);
+  child.parent=file;
+  if(no) child.no=Number(no[1]);
+  child.keys+=' '+title;
+  if(f.endsWith('/资料室.html')){
+    child.keys+=' '+Array.from(read(f).matchAll(/"name":"([^"]+)","tip":/g),m=>m[1]).join(' ');
+  }
+  seriesItem.links.push(child);
+ }
+ const contents=read(file).match(/\bchapters=(\[\{.*?\}\]),refs=/);
+ if(contents){
+  for(const c of JSON.parse(contents[1])){
+   const child=seriesItem.links.find(r=>r.no===c.id);
+   if(child){child.keys+=' '+[c.title,c.terms,c.goal,c.lab].join(' ');child.desc=c.goal}
+   else plan.push({parent:file,file:file+'#c'+c.id,no:c.id,title:c.title,desc:c.goal,keys:[title,c.terms,c.lab].join(' ')});
+  }
+ }
+}
+
+const files=new Set(rows.flatMap(r=>[r.file,...(r.links||[]).map(l=>l.file)]));
+for(const t of topics)if(t.file)check(files.has(t.file),'选题关联了没有入口的作品 '+t.id);
+check(files.size===rows.reduce((n,r)=>n+1+(r.links||[]).length,0),'专题或章节重复');
+const data=JSON.stringify({rows,topics,plan}).replaceAll('<','\\u003c');
+const fallback=rows.map(r=>[r,...(r.links||[])].map(t=>'<li><a href="'+esc(t.file)+'">'+esc(t.title)+'</a></li>').join('')).join('\n');
+const block='<!-- 作品开始 -->\n<script type="application/json" id="library">'+data+'</script>\n<noscript><ul>'+fallback+'</ul></noscript>\n<!-- 作品结束 -->';
 const re=/<!-- 作品开始 -->[\s\S]*?<!-- 作品结束 -->/;
 check(re.test(page),'找不到目录标记');
 const result=page.replace(re,()=>block);
 const all=[...walk('作品'),...walk('专题')].filter(x=>/\.(html|mp4|webm)$/i.test(x));
 for(const f of all){
  check(!/^\d{4}[-.]/.test(f.split('/').at(-1)),'文件名仍使用日期 '+f);
- check(seen.has(f)||md.includes(']('+f+')')||f.includes('/资源/'),'README 缺少入口 '+f);
+ check(files.has(f)||f.includes('/资源/'),'README 缺少入口 '+f);
 }
 for(const f of [name,...all.filter(x=>x.endsWith('.html')),'README.md','选题库.md']){
  const s=f===name?result:read(f);
- const links=f.endsWith('.md')?s.matchAll(/\]\(([^)]+)\)/g):s.matchAll(/\bhref="([^"]+)"/g);
+ const links=f.endsWith('.md')?s.matchAll(/\]\(([^)]+)\)/g):s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').matchAll(/\bhref="([^"]+)"/g);
  for(const [,link]of links){
   if(/^(?:[a-z]+:|#|'\+)|[{}$]/i.test(link))continue;
   const path=relative('.',resolve(dirname(f),decodeURIComponent(link.split(/[?#]/)[0])));
