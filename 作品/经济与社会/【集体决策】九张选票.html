@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首选票最少的电影，怎么单挑谁都赢？｜集体决策</title>
+<style>
+:root{--ink:#20282e;--paper:#f6f4ed;--rust:#932c22;--sea:#125b61;--fox:#65457e;--line:#c4c5bf;--serif:Georgia,"Songti SC",STSong,serif}*{box-sizing:border-box}
+body{margin:0;font:18px/1.92 system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}.wrap{width:min(1220px,91%);margin:auto}
+nav,footer,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav,footer{padding:20px 0;font-size:16px}nav{border-bottom:2px solid}a{color:var(--sea);text-underline-offset:4px;text-decoration-thickness:1px}nav a,footer a{text-decoration:none;font-weight:650}a:hover{text-decoration:underline}
+p,h1,h2,h3,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.35;text-wrap:pretty}h1{font-size:clamp(38px,3.8vw,55px);letter-spacing:-.03em;margin:15px 0 20px}h2{font-size:clamp(28px,2.6vw,38px);margin:10px 0 18px}h3{font-size:21px;line-height:1.5}p+p{margin-top:16px}small,.cap,figcaption,summary,.label,.muted{font-size:16px;line-height:1.75;color:#515b60}.label{font-weight:650;color:var(--rust);letter-spacing:.08em}b{font-weight:700}button,input{color:inherit;font:inherit}button{border:1px solid #777f81;font-size:16px;font-weight:600;background:#fffefa;cursor:pointer;border-radius:4px;padding:8px 13px;line-height:1.5}button:disabled{cursor:default;opacity:.65}button[aria-pressed=true],.dark{color:white;background:var(--ink);border-color:var(--ink)}button:hover:not(:disabled){outline:1px solid var(--ink)}:focus-visible,button:focus-visible{outline:3px solid #1165b4!important;outline-offset:3px}
+.hero,.pair,.lab,.quiz{display:grid;align-items:center;grid-template-columns: .94fr 1.06fr;gap:5%;padding:52px 0}.hero{min-height:min(640px,77vh)}.hero>*,.pair>*,.lab>*,.quiz>*{min-width:0}.hero p{max-width:28em}
+.reel{background:#252a2c;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:28px 10px;position:relative;transform:rotate(-2deg);box-shadow:0 10px 18px #563c2520}.reel:before,.reel:after{content:"";background:repeating-linear-gradient(90deg,#f6f4ed 0 9px, transparent 9px 19px);position:absolute;top:8px;left:10px;right:10px;height:10px}.reel:after{top:auto;bottom:8px}.reel svg{width:100%;display:block}.reel text{font-family:var(--serif);font-weight:800;letter-spacing:4px}.poster figcaption{text-align:center;margin-top:28px}
+.hook{margin:0 0 42px;border-block:1px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.hook span{font-weight:650}.hook p{max-width:30em}[hidden]{display:none!important}.controls{justify-content:start;gap:8px}
+.band{background:#e4e9e4;padding-block:46px}.intro{max-width:770px}.lab{padding:27px 0 0;align-items:start;grid-template-columns:1fr 1fr;gap:4%}.sheet,.answer{background:#fffefa;border-top:3px solid var(--ink);padding:23px 25px}.answer{position:sticky;top:16px}.sheet .row{margin-bottom:8px}.vote{display:grid;align-items:center;grid-template-columns:34px repeat(3,minmax(0,1fr)) 73px;gap:5px;padding:4px 0;text-align:center;font-size:16px}.vote.head{font-size:14px;color:#46525a;border-bottom:1px solid var(--line);margin-bottom:4px}.vote span{border-radius:2px;line-height:2.2}.vote button{font-size:14px;line-height:1.4;padding:6px 2px}.vote .off{color:#697276;background:#f4f3ee;text-decoration:line-through}.vote .on{font-weight:700;background:var(--c);color:#fff}.vote .rest{color:#475157;background:#efefe9}.vote b{font:17px Georgia;color:#5d6162}.vote.edited b{color:var(--rust);font-weight:bold;text-decoration:underline}
+.a{--c:var(--rust)}.b{--c:var(--sea)}.c{--c:var(--fox)}.note{font-size:16px;line-height:1.78;color:#475052;margin-top:13px}.mode{margin-bottom:12px}.count{padding:5px 0 12px}.count .row{font-size:17px;margin:8px 0 3px}.count b{font-variant-numeric:tabular-nums}.track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}.track span{background:#e7e6df;min-height:26px;line-height:26px;color:#fff;text-align:center;font:600 15px/26px system-ui}.track .lit{background:var(--c)}#result{border-top:1px solid var(--line);padding:11px 0 0;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.grid div{border-block-start:1px solid #adb4b1;line-height:1.7;padding-top:5px}.grid b{display:block;color:var(--c);font-size:20px}.grid small{font-size:14px}#pairs{margin:10px 0}.try{padding-top:19px}.try button{font-size:15px}.try p{margin-top:12px;font-size:16px}
+.read{max-width:735px;margin:auto;padding:55px 0}.read h2:not(:first-child){margin-top:44px}.quote{color:var(--rust);font-family:var(--serif);font-size:23px;font-weight:700;margin:23px 0;border-left:3px solid;padding:0 0 0 20px}.pair{border-top:2px solid var(--ink);align-items:start}.paper{padding:25px;background:#fffcf6;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.6;margin:14px 0 20px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:10px 4px;border-bottom:1px solid var(--line)}tr>:first-child{text-align:left}th{font-weight:600}td.win{font-weight:750;color:var(--sea);background:#e4efea}.paper p{font-size:17px}.paper .controls button{font-size:15px}.numbers{font-size:clamp(23px,2.2vw,33px);line-height:1.5;font-weight:700;font-family:var(--serif);color:var(--rust);margin:18px 0 6px}.wide{padding:28px 0;border-block:1px solid var(--line)}details{margin-top:16px}summary{color:var(--sea);font-weight:bold;cursor:pointer}details p{max-width:750px;margin-top:15px;font-size:17px}.cycle{background:#29283b;color:#fff8ed;padding:42px 0}.cycle .pair{border:0;align-items:center;padding:0}.cycle .label,.cycle .cap{color:#f8d3a6}.cycle button[aria-pressed=true]{background:#ffd4a2;color:#312736}.cycle button{color:#232031}.cycle .result{background:#39374e;padding:22px}.cycle strong{color:#ffdda9}.flow{font-family:var(--serif);font-size:22px;margin-top:18px;line-height:1.6}.cycle a{color:#fff}.cycle button:focus-visible{outline-color:#ffa653!important}
+.quiz{border-block:2px solid var(--ink);align-items:start;grid-template-columns:1fr 2fr}fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}legend{font-weight:700;font-size:19px;line-height:1.75;padding:0;margin-bottom:10px}label{display:flex;gap:10px;align-items:baseline;background:#fffefa;cursor:pointer;margin:6px 0;padding:10px 14px;font-size:17px;border:1px solid var(--line)}label:has(:checked){background:#e4edea;border-color:var(--sea)}input{margin:0;accent-color:var(--sea)}.feedback{padding:12px 16px;font-size:17px;border-left:3px solid var(--rust);background:#f4e4d9}.ok{background:#e1ede9;border-color:var(--sea)}#score{margin-top:10px;font-weight:600}footer{padding-bottom:45px}html{scroll-padding-top:18px}
+@media(max-width:1000px){.wrap{max-width:740px}.hero,.hook,.pair,.lab,.quiz{grid-template-columns:1fr;gap:22px;min-height:0}.hero,.read,.pair,.quiz{padding:32px 0}.hero p{max-width:none}.answer{position:static}.reel{transform:none}.poster{max-width:570px;margin:8px auto}.poster figcaption{margin-top:14px}.sheet,.answer{padding:17px}.band,.cycle{padding-block:33px}.lab{gap:12px}.hook{margin-bottom:26px}}
+@media(max-width:530px){body{font-size:17px}h1{font-size:clamp(30px,8vw,42px)}.reel{padding:20px 5px;gap:4px}.reel:before,.reel:after{height:7px;left:5px;right:5px;top:6px}.reel:after{top:auto;bottom:6px}.sheet,.answer,.paper,.cycle .result{padding:14px}.vote{grid-template-columns:22px repeat(3,1fr) 60px;gap:3px;font-size:15px}.vote.head{font-size:13px}.vote button{font-size:13px}.grid{gap:5px}.grid small{font-size:13px}.grid b{font-size:18px}button,.paper .controls button{font-size:15px;padding:7px 9px}table{font-size:15px}.track{gap:2px}.track span{font-size:13px}.controls{gap:6px}nav,footer{font-size:15px}.mode button{font-size:14px;padding:7px}.flow{font-size:19px}.count .row{font-size:16px}.lab{display:flex;flex-direction:column}.sheet,.answer{width:100%}.vote span{line-height:1.9}.vote{padding:2px 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vote .on{box-shadow:inset 0 -3px 0 #18172150}.on:before{content:"✓ ";font-size:.8em}.vote .off{color:#555e62}.vote.head span{line-height:1.35;padding:4px 0}.paper th,.paper td{font-variant-numeric:tabular-nums}.answer .note{min-height:0}@media(max-width:530px){.vote.head span:first-child{font-size:11px}.vote{grid-template-columns:24px repeat(3,1fr) 56px}.on:before{font-size:.68em}}</style></head><body id="top">
+<div class="wrap"><nav><a href="../../阅读目录.html">← 阅读目录</a><span>经济与社会　／　集体决策</span></nav></div><main><div class="wrap"><section class="hero"><div><div class="label">放映社　·　最后一个夜场</div>
+<h1>首选票最少的电影，<br>怎么单挑谁都赢？</h1>
+<p>九个人凑钱包了一间小放映厅，只够看一部。三张海报贴在门口。每人领一张纸，把最想看的写在第一行，最不想看的写在第三行。</p>
+<p>收票的人念出头一行。《灯塔》四票，《山谷》三票，《夜车》两票。有人起身去拿《灯塔》的片子，却听到身后一句话。</p>
+<p style="font-family:var(--serif);font-size:1.25em;font-weight:700">“等一下。要不，你只问问大家，《灯塔》和《夜车》选哪个？”</p>
+</div>
+<figure class="poster"><div class="reel">
+<svg viewBox="0 0 192 296" role="img" aria-label="虚构海报，红色天幕下的灯塔"><path fill="#cc4936" d="M0 0H192V296H0Z"/><circle cx="147" cy="120" r="64" fill="#fdca85"/><path fill="#fff1c9" d="M62 107L192 64V112Z"/><path fill="#222a31" d="M0 193L36 169L81 180L108 201L192 187V296H0Z"/><path fill="#fce3b5" d="M41 178L48 119H67L75 182Z"/><path fill="#852624" d="M46 137H69L71 150H44Z"/><path fill="#272832" d="M40 116H74V122H40ZM46 115V100L57 91L70 100V116ZM34 187L75 182L106 198H26Z"/><path fill="#fce1a2" d="M51 103H63V112H51Z"/><path stroke="#eabf8b" fill="none" d="M99 213L192 200M0 205L70 198M0 221L107 209"/><text x="96" y="266" fill="#ffebc6" text-anchor="middle" font-size="33">灯塔</text></svg>
+<svg viewBox="0 0 192 296" role="img" aria-label="虚构海报，青色群山中的河谷"><path fill="#efce8b" d="M0 0H192V296H0Z"/><g stroke="#365960" stroke-width="1.6" fill="none"><path d="M39 40q7 -6 13 0q5 -6 11 -3M94 62q6 -7 11 -2q7 -7 12 -5"/></g><path fill="#6c9d8c" d="M0 49L40 67L82 131L121 102L160 51L192 31V296H0Z"/><path fill="#286b68" d="M0 140L48 102L74 119L100 166L163 100L192 92V296H0Z"/><path fill="#103f45" d="M0 138L57 162L105 207L140 169L192 129V296H0Z"/><path fill="#f5d497" d="M97 175Q148 183 110 190T170 215L133 222Q59 198 98 189T97 175"/><text x="96" y="266" fill="#ffecc6" text-anchor="middle" font-size="33">山谷</text></svg>
+<svg viewBox="0 0 192 296" role="img" aria-label="虚构海报，月光下的夜车"><path fill="#3b3055" d="M0 0H192V296H0Z"/><circle fill="#ffecc6" cx="76" cy="78" r="42"/><path fill="#695478" d="M0 65L48 87L94 130L136 116L192 70V296H0Z"/><path fill="#25263a" d="M0 88L96 164L192 100V296H0Z"/><path fill="#aa85a0" d="M0 131L113 173L125 197L0 178Z"/><path fill="#2e2339" d="M0 140L112 180L112 189L0 158Z"/><path stroke="#ffce88" stroke-width="9" stroke-dasharray="10 6" d="M0 149L101 182"/><path fill="#fdcf8d" d="M114 184L192 165V204L114 188Z"/><path stroke="#aa85a0" stroke-width="2" d="M120 201L0 196M119 202L0 224"/><text x="96" y="266" fill="#ffecc6" text-anchor="middle" font-size="33">夜车</text></svg></div><figcaption>灯塔 4 票　／　山谷 3 票　／　夜车 2 票<br>电影和放映社为虚构。选票可以逐张核算。</figcaption></figure></section>
+<div class="hook"><div><span>你愿意现在就定片吗？</span><p class="cap">先作一个选择，也可以直接往下看。</p></div><div><div class="controls" id="guess"><button>先放《灯塔》</button><button>先读完后两行</button></div><p class="note" id="thought" aria-live="polite"></p></div></div>
+</div>
+<div id="story">
+<section class="band" id="desk"><div class="wrap"><div class="intro"><div class="label">计票桌　／　同一叠九张票</div>
+<h2>把《山谷》暂时遮住</h2>
+<p>头四个人都最想看《灯塔》。决定这场对决的，恰好是把《山谷》排在第一的那三个人。看看第 5 到 7 号票，他们把谁放在了第二行？</p>
+<p>点「两两比」，再选「灯塔和夜车」。每张票只给还留在场上、排名最靠前的那一部打勾。票号也会出现在计票条里。</p></div>
+<div class="lab">
+<div class="sheet"><div class="row"><h3>九张选票</h3><small id="changed">未改动</small></div>
+<div class="vote head"><span>票号</span><span>第一</span><span>第二</span><span>第三</span><span>改后两位</span></div><div id="ballots"></div>
+<p class="note">从左到右依次是第一、第二、第三选择。「互换」只调换这张票的第二、第三名。所有人的第一名始终不动。</p>
+<div class="controls try"><button id="reset">还原九张票</button><button id="last">只改第 9 票</button><button id="loop">试试循环</button></div>
+</div>
+<div class="answer"><div class="controls mode" id="mode"><button>只数首选</button><button>淘汰末位</button><button>两两比</button></div>
+<div id="pairs" class="controls" hidden><button>灯塔和夜车</button><button>山谷和夜车</button><button>灯塔和山谷</button></div>
+<div id="live" aria-live="polite"><div class="count" id="bars"></div><div id="result"></div></div>
+<details id="summary"><summary>并排看三种办法各选出了谁</summary><div class="grid" id="all"></div><p class="note" id="compare"></p></details>
+</div></div></div></section>
+<div class="wrap"><section class="read"><h2>有三张票，第二行一直没用上</h2>
+<p>回到最初那九张票。只认第一名，四票就能赢。《灯塔》的确有最多的头号影迷。可另外五个人，全把它写在最后一行。离九个人里的过半数，它还差一票。</p>
+<p>不妨约定，若没有片子拿到五票，就先请首选最少的片子退出。喜欢《夜车》的两个人都把《山谷》列在第二位，于是《山谷》从三票涨到五票，超过了《灯塔》。这叫<b>即时决选</b>。每张票在同一轮都只算一次，轮到它排在前面的片子退出，才往后找。</p>
+<p>但第 5 到 7 号票怎么办？这三个人最爱《山谷》，次选《夜车》，最不想看《灯塔》。整个决选过程中，《山谷》一直在场，所以他们的第二选择一次都没用上。</p>
+<p>现在只摆出《灯塔》和《夜车》。三个人的第一选择暂时不在桌上，终于轮到第二行说话了。他们和两位《夜车》的头号影迷凑成五个人。另一场，《夜车》对《山谷》，又有四位原本想看《灯塔》的人站到了《夜车》这边。六比三。</p>
+<p class="quote">把《夜车》排在前面的人，每次都过半。两次过半，站出来的却是不同的人。</p>
+<p>两场都选《夜车》的，只有第 8、9 号。它能在单独面对每一位对手时取胜。这样的选项叫<b>孔多塞胜者</b>。只要大家照票上的顺序表态，选定它之后，没人能再搬出另一部片子，在一对一的表决里把它推翻。</p>
+<p>这还没告诉我们谁会最开心。票上没有写，第一名和第二名是差不多，还是差得远。七个人把《夜车》写在第二行，可能觉得它也很好，也可能只觉得它比第三名稍强。<b>排序告诉你先后，没告诉你相差多少。</b></p>
+<p class="source cap">可对照<a href="https://plato.stanford.edu/archives/spr2026/entries/voting-methods/">斯坦福哲学百科《投票方法》</a>中的相对多数、即时决选与两两比较。计票桌使用完整且无并列的排序。</p>
+<h2>只改最后一个人的第二行</h2>
+<p>把第 9 号票改成“夜车、灯塔、山谷”。首选依然是四、三、二。《夜车》仍然能单挑赢过另外两部。可它一旦被淘汰，原来流向《山谷》的两票就要分家了。《灯塔》五票，《山谷》四票。</p>
+<p>如果群里只发起一次单选投票，你手里就只剩下四、三、二。原来那叠票和改动后的这一叠，看上去会一模一样。即使每个人都认真回答了你，想补问“首选落选后你更愿意看哪一部”，也只能回去再问。</p>
+<a href="#desk">回计票桌，试着只改第 9 票 ↑</a></section>
+<section class="pair" id="vermont"><div><div class="label">档案　／　美国佛蒙特州，2009 年</div>
+<h2>第三名没进决选，<br>却赢了两场纸上的对决</h2>
+<p>把放映社的九张纸换成伯灵顿市长选举的计票表。这次有五位候选人，还有一栏留给另填姓名。3 月 3 日，选民在同一张票上给人选排序。有人只填了一个名字。</p>
+<p>先看首轮。赖特（Kurt Wright）领先。几位票数较少的人选退出后，剩下三人，赖特依然领先。蒙特罗尔（Andy Montroll）排在第三，随即出局。</p>
+<p>关键的一笔账在最后两列之间。蒙特罗尔当时手里的 2,554 票，后来有 1,332 票转向基斯（Bob Kiss），767 票转向赖特。还有 455 票没有继续算给任何一方。两人原先相差 313 票，这一轮基斯却比赖特多接到 565 票。最终，<b>基斯以 252 票的优势当选。</b></p>
+<p>文中的九张票为方便手算而设计，和这次选举有个重要区别。放映社要求三行填满，真实选票可以在半路停下来。我们接下来能做的，是回到选票上，问两个当时没有正式举行过的二选一问题。</p>
+<p class="cap"><a href="https://www.rangevoting.org/Burl09wards.pdf">全市与各选区逐轮计票表</a>　看顶部三列及下方七个选区的小计。<a href="https://ranked.vote/report/us/vt/btv/2009/03/mayor">另一份逐轮整理</a>可按首选追踪票的去向。</p></div>
+<div class="paper"><h3>全市计票表节录</h3><table><thead><tr><th scope="col">人选</th><th scope="col">第一轮</th><th scope="col">第二轮</th><th scope="col">第三轮</th></tr></thead>
+<tbody><tr><th scope="row">赖特</th><td class="win">2,951</td><td class="win">3,294</td><td>4,061</td></tr>
+<tr><th scope="row">基斯</th><td>2,585</td><td>2,981</td><td class="win">4,313</td></tr>
+<tr><th scope="row">蒙特罗尔</th><td>2,063</td><td>2,554</td><td>—</td></tr>
+<tr><th scope="row">其余合计</th><td>1,377</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">计入本轮</th><td>8,976</td><td>8,829</td><td>8,374</td></tr></tbody></table>
+<p>有人会问，基斯到底有没有过半？先别急着除。把“过半”这两个字后面的名词补上。</p>
+<div class="controls" id="den" style="margin-top:16px"><button>末轮计入的票</button><button>全部投出的票</button></div>
+<div aria-live="polite"><div class="numbers" id="formula"></div><p id="denText"></p></div>
+<figcaption style="margin-top:17px">原表共 8,984 张，含 4 张空白票。末轮有 606 张非空白票没有计入任何一人。缺少后续偏好、排序并列等情况都可能让票无法继续分配。</figcaption></div>
+</section>
+<section class="pair" style="border-top:1px solid var(--line);padding-top:38px">
+<div><h2>没写下的名字，算排在后面吗？</h2>
+<p>一张票上只有蒙特罗尔的名字。比他和基斯时，你愿意把这张票算给蒙特罗尔吗？</p>
+<p>一种办法是把所有没写的名字并列放到末尾。这样我们能用上更多选票。另一种办法只在两个人都被写出来，且明确有先后时才计票。它少做了一步推断，也把一些可能态度很坚决、只写一个名字的人排除在外。</p>
+<p>试试切换两种口径。蒙特罗尔和基斯之间，领先的一方有没有变？再看领先的幅度。<b>这两件事值得分别报告。</b></p>
+<p>两种口径下，蒙特罗尔都能在纸上胜过两位决选人。若真的只有两位候选人参选，谁会来投、会如何竞选、选民会不会改主意，这些票没有告诉我们。</p>
+</div>
+<div class="paper"><h3>拿同一份排序重新比较</h3><div class="controls" id="missing" style="margin:14px 0"><button>未列者排末尾</button><button>只算双方都列出的票</button></div>
+<div id="matrix" aria-live="polite"></div>
+<p class="note">每行单独数一次，同一张票可以在多行出现。按每行的上下顺序读两个人的得票。“未计”包括双方都没写、同名次，以及该口径排除的票。三列人数之和始终是 8,980。</p>
+<details><summary>为什么有四张票对不上正式结果？</summary>
+<p>在完整的非空白票里直接比较基斯和赖特，按第一种口径得到 4,314 比 4,064。正式结果却是 4,313 比 4,061。</p>
+<p>数据中有四张票把两个名字并列放在第一位。一张是基斯与另填人选，三张是赖特与另填人选。单独比较决选两人时，这四张都能分出先后。若从起点就排除它们，恰好复现正式末轮。这个核对能解释数字差异，不能代替逐张裁票记录。</p>
+</details></div></section>
+<div class="wide"><details style="margin-top:0"><summary>查原始排序、研究报告和复算办法</summary>
+<p>数据来自 <a href="https://preflib.github.io/PrefLib-Jekyll/dataset/00005">PrefLib 数据集 00005</a>（Jeffery O’Neill，OpenSTV，2013，按资料库要求标注），取 <a href="https://raw.githubusercontent.com/PrefLib/PrefLib-Data/main/datasets/00005%20-%20burlington/00005-00000002.toi">2009 年保留缺项的 .toi 文件</a>。384 种排序带有出现次数，共 8,980 张非空白票。花括号代表同名次。网页内嵌三组对手的汇总数，不涉及选民身份。</p>
+<p>每行先找两人的位置，比较谁在前，再乘该行票数。只出现一个名字的记录另存，切换按钮时再决定是否加回。双方都未列出或同名次时不向任何一方加票。可以先找文件中出现 840 次、只写了 5 的那一行。5 代表赖特。它在两种口径里怎样改变他和基斯的票差？</p>
+<p><a href="https://www.uvm.edu/d10-files/documents/2024-06/IRVassessment.pdf#page=3">佛蒙特大学研究报告第 3 页</a>列有三组比较。报告正文有一处写领先 930 票，按表格和排序文件相减，4,597 − 3,668 = 929。本文按可复算的表格。该报告对制度有明确批评，读者可将数据与评价分开看。</p>
+</details></div>
+<section class="read"><h2>那就以后每次都两两比？</h2>
+<p>放映社的社长想到了一个新办法，以后每次都选那部单挑谁都赢的电影。大家正准备把它写进章程，小陈翻了翻票，指着中间三张说，万一这三个人的第二名都是《灯塔》呢？</p>
+<p>只改第 5、6、7 号票的后两位。现在喜欢《灯塔》的四个人仍把《夜车》放在第二，喜欢《山谷》的三个人却把《夜车》挪到了最后。试试看，有没有哪一部再也不会输？</p></section>
+</div>
+<section class="cycle"><div class="wrap pair">
+<div><div class="label">反例　／　第二叠票</div><h2>每个人都排得很清楚，<br>大家却绕了一圈</h2>
+<p>先挑两部比，赢家再跟第三部比。投票人始终按自己纸上写好的先后投票，三种安排只改变出场顺序。</p>
+<p class="cap">你可以回到<a href="#desk" id="backCycle">计票桌载入这叠票</a>，逐张追查每一场的多数。这里的演示始终使用小陈提出的固定排序。</p></div>
+<div class="result"><h3>先让哪两部上场？</h3><div class="controls" id="order" style="margin:16px 0"><button>灯塔与山谷</button><button>山谷与夜车</button><button>夜车与灯塔</button></div><div id="agenda" class="flow" aria-live="polite"></div></div>
+</div></section>
+<div class="wrap"><div class="read">
+<p>《山谷》以五比四赢《灯塔》，《灯塔》以七比二赢《夜车》，《夜车》又以六比三赢《山谷》。拿《山谷》和《灯塔》比，支持《山谷》的是第 5 到 9 号。可对上《夜车》，第 8 和第 9 号就走到另一边去了。没有一个人把自己的喜好排成圈，合起来的多数关系却排成了圈。这叫<b>孔多塞循环</b>。</p>
+<p>这时，谁最后才上场，谁就能赢。原先那叠票却经得起同样的考验。只要《夜车》能赢过每一个对手，先上场就连赢两回，最后上场就赢过留下来的那部。顺序在两叠票里起了完全不同的作用。</p>
+<p class="cap">延伸阅读　<a href="https://plato.stanford.edu/entries/social-choice/">社会选择理论与多数循环</a>　·　<a href="https://one-course.com/books/economics/4/zh/chapter/9-social-choice">中文例子中的多数与议程</a>。这里的两轮对决假定每个人都按原排序作答，没有考虑策略性投票。</p>
+<h2>下次投票前，先把一句话说完</h2>
+<p>“我们想选出一部……”</p>
+<p>如果是影迷之夜，大家想把这次放映机会给头号影迷最多的那部片子，只数头一行就很贴切。如果希望首选落选的人也能在剩下的片子里再选一次，可以用逐轮淘汰。如果希望任何一部落选片都没法单独挑战赢家，就检查有没有两两都赢的选项，事先也得说好，万一绕成圈怎么办。</p>
+<p>还有一种情况。第 9 个人搭末班车回家，片长超过两小时他就只能提前走。要是包场的初衷是九个人一起看完，不妨在印选票以前，先查末班车的时间。</p>
+<p>那张纸上写得下三行片名，却没有一行告诉你，有人几点必须离开。</p>
+</div>
+<section class="quiz" id="test"><div><div class="label">散场前　／　三道自测</div><h2>换你来数票</h2><p>每题选一项。可以先跳过，核对时只解释答过的题。</p><p class="cap">也可以直接回复题号和选项。</p></div><form id="quiz"><div id="qs"></div><div class="controls"><button type="submit" class="dark">核对已答题</button><button type="reset">重新作答</button></div><p id="score" role="status" tabindex="-1"></p></form></section>
+<footer><a href="#top">回到放映厅 ↑</a><a href="../../阅读目录.html">回阅读目录 →</a></footer></div></div></main>
+<script>
+const $=s=>document.getElementById(s),names={A:'灯塔',B:'山谷',C:'夜车'},ids=['A','B','C'],film=x=>'《'+names[x]+'》';
+const base=['ACB','ACB','ACB','ACB','BCA','BCA','BCA','CBA','CBA'];
+const reverse=t=>t[0]+t[2]+t[1],cyc=base.map((t,i)=>i>=4&&i<7?reverse(t):t);
+let votes=[...base],mode=0,pair=0;
+function btns(key,handle){[...$(key).children].forEach((b,i)=>b.onclick=()=>handle(i))}
+function press(key,n){[...$(key).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))}
+function count(ballots,choices){const buckets={A:[],B:[],C:[]};ballots.forEach((s,i)=>buckets[[...s].find(z=>choices.includes(z))].push(i+1));return buckets}
+const pairs=['AC','BC','AB'];
+function duel(set,p){const [x,y]=p,c=count(set,p);const first=c[x].length>c[y].length?x:y;return {first,other:x===first?y:x,n:c[first].length}}
+function summary(set){
+ const parts=pairs.map(p=>duel(set,p)),winner=ids.find(x=>parts.filter(d=>d.first===x).length===2);
+ return {parts,winner,final:parts[2].first}
+}
+base.forEach((s,i)=>{
+ const div=document.createElement('div');div.className='vote';div.innerHTML='<b>'+(i+1)+'</b><span></span><span></span><span></span><button type="button">互换</button>';
+ const btn=div.lastElementChild;btn.onclick=()=>{votes[i]=reverse(votes[i]);draw()};$('ballots').append(div)
+});
+function draw(){
+ const choices=mode===0?'ABC':mode===1?'AB':pairs[pair],bs=count(votes,choices),snap=summary(votes);
+ press('mode',mode);press('pairs',pair);$('pairs').hidden=mode!==2;
+ const n=votes.filter((s,i)=>s!==base[i]).length;
+ $('changed').textContent=n?'已改 '+n+' 张':'未改动';
+ [...$('ballots').children].forEach((row,i)=>{
+  const s=votes[i];row.classList.toggle('edited',s!==base[i]);
+  [...row.querySelectorAll('span')].forEach((el,j)=>{const x=s[j],state=bs[x].includes(i+1)?'on':choices.includes(x)?'rest':'off';el.className=x.toLowerCase()+' '+state;el.textContent=names[x];const a=document.createElement('i');a.className='sr';a.textContent=({on:'，本轮计入',rest:'',off:'，本轮不在场'})[state];el.append(a)});
+  row.lastElementChild.setAttribute('aria-label','互换第 '+(i+1)+' 票的第二名'+names[s[1]]+'和第三名'+names[s[2]]);
+ });
+ $('bars').innerHTML=[...choices].map(x=>'<div class="'+x.toLowerCase()+'"><div class="row"><b>'+film(x)+'</b><b>'+bs[x].length+' 票</b></div><div class="track" aria-label="计入的票号 '+bs[x].join('、')+'" role="img">'+Array.from({length:9},(_,i)=>bs[x].includes(i+1)?'<span class="lit">'+(i+1)+'</span>':'<span></span>').join('')+'</div></div>').join('');
+ const win=mode===0?'A':duel(votes,choices).first;
+ let why='4 人把它排在最前面。其余两部各有 3 票和 2 票，没有一部拿到过半所需的 5 票。';
+ if(mode===1)why='首轮 4、3、2 票。《夜车》先出局。第 8 票转给'+film(votes[7][1])+'，第 9 票转给'+film(votes[8][1])+'。其余 7 张留在原处。';
+ if(mode===2){const absent=ids.find(x=>!choices.includes(x));const transfer=votes.filter(s=>s[0]===absent&&s[1]===win).length;why='暂时遮住'+film(absent)+'。原先首选它的 '+votes.filter(s=>s[0]===absent).length+' 人中，'+(transfer?'有 '+transfer+' 人更想看':'没有人更想看')+film(win)+'。这次只比这两部。'}
+ $('result').innerHTML='<h3>'+film(win)+(mode===0?'首选最多':mode===1?'赢得决选':'赢下这一场')+'</h3><p class="note">'+why+'</p>';
+ $('all').innerHTML=[['首选最多','A'],['淘汰决选',snap.final],['两两全胜',snap.winner]].map(([k,x])=>'<div class="'+(x?x.toLowerCase():'')+'"><small>'+k+'</small><b>'+(x?names[x]:'没有')+'</b></div>').join('');
+ $('compare').textContent=snap.parts.map(({first,other,n})=>names[first]+' '+n+' 比 '+(9-n)+' 赢'+names[other]).join('。')+'。'+(snap.winner?'':'多数关系绕成了圈。');
+}
+btns('guess',i=>{press('guess',i);$('thought').textContent=i?'票上还剩十八个位置，每次只挑出和问题有关的那些。':'如果约好了首选最多就放映，这个决定符合规则。看看它还满足什么条件。'});
+btns('mode',i=>{mode=i;if(i===2)pair=0;draw()});btns('pairs',i=>{pair=i;draw()});
+function loadSet(k){votes=k===2?[...cyc]:[...base];if(k===1)votes[8]=reverse(votes[8]);mode=k===2?2:k;pair=0;$('summary').open=k>0;draw()}
+$('reset').onclick=()=>loadSet(0);$('last').onclick=()=>loadSet(1);$('loop').onclick=$('backCycle').onclick=()=>loadSet(2);
+draw();
+function agenda(i){
+ press('order',i);const match=['AB','BC','CA'][i],z=ids.find(x=>!match.includes(x)),one=duel(cyc,match),two=duel(cyc,one.first+z);
+ $('agenda').innerHTML='先比　'+names[one.first]+' '+one.n+' ∶ '+(9-one.n)+' '+names[one.other]+'<br>再比　'+names[two.first]+' '+two.n+' ∶ '+(9-two.n)+' '+names[two.other]+'<br><strong>最后放映　'+film(two.first)+'</strong>'
+}
+btns('order',agenda);agenda(0);
+function denominator(i){press('den',i);const d=i?8984:8374;$('formula').textContent='4,313 ÷ '+d.toLocaleString('en-US')+' ≈ '+(431300/d).toFixed(1)+'%';$('denText').textContent=i?'把空白和没能分配到末轮的票都留在分母里，基斯没有超过全部选票的一半。':'只数末轮仍在两位决选人之间作出选择的票，基斯得到过半支持。'}
+btns('den',denominator);denominator(0);
+const real=[['蒙特罗尔','基斯',2707,2638,1360,839],['蒙特罗尔','赖特',2422,2109,2175,1559],['基斯','赖特',2026,1871,2288,2193]];
+function report(i){
+ press('missing',i);let lead;
+ $('matrix').innerHTML='<table aria-label="三场两两比较，各列为票数"><thead><tr><th scope="col">双方</th><th scope="col">上方</th><th scope="col">下方</th><th scope="col">未计</th></tr></thead><tbody>'+real.map(([x,y,a,b,c,d],j)=>{
+  if(!i){a+=c;b+=d}if(!j)lead=a-b;
+  return '<tr><th scope="row">'+x+'<br>对'+y+'</th><td class="win">'+a.toLocaleString('en-US')+'</td><td>'+b.toLocaleString('en-US')+'</td><td>'+(8980-a-b).toLocaleString('en-US')+'</td></tr>'}).join('')+'</tbody></table><p>第一行，蒙特罗尔领先基斯 <b>'+lead+' 票</b>。'+(i?'只保留两人都列出且能分先后的 5,345 张票。原来领先的 590 票里，521 票的差额来自只写了其中一人的选票。':'其中只写了这两人之一的，有 1,360 张偏向蒙特罗尔，839 张偏向基斯。')+'</p>'
+}
+btns('missing',report);report(0);
+const qs=[
+ ['原来的九张票中，若只比《灯塔》和《夜车》，《夜车》取胜的五票来自谁？',['第 1 到 5 号','第 5 到 9 号','第 1、2、3、8、9 号'],1,'5 到 7 号先选山谷，但夜车排在灯塔之前。加上 8、9 号的首选，正好五票。'],
+ ['另一场评选投出 120 张票，末轮两位入围者分得 54 票和 46 票。只凭这些数字，哪一句站得住？',['至少 60 人把胜者写在第一行。','胜者对每一位落选者都能赢。','胜者拿到末轮计入票的 54%，占全部投出票的 45%。'],2,'54 除以 100 是 54%，除以 120 是 45%。末轮的票中可能有转来的票。这里没有给出首选人数，也没有比较其他对手。'],
+ ['读书会有七人。三人排甲、丙、乙，两人排乙、丙、甲，两人排丙、乙、甲。只比较丙与另两本书，丙分别得到几票？',['对甲 4 票，对乙 5 票','对甲 2 票，对乙 2 票','对甲 5 票，对乙 4 票'],0,'对甲，首选乙和丙的两组都把丙排在甲前。对乙，首选甲和丙的两组都把丙排在乙前。此题不需要决定怎样处理首选并列。']
+];
+$('qs').innerHTML=qs.map(([q,opts],i)=>'<fieldset><legend>'+(i+1)+'．'+q+'</legend>'+opts.map((v,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"><b>'+'ABC'[j]+'</b><span>'+v+'</span></label>').join('')+'<div id="f'+i+'" hidden></div></fieldset>').join('');
+function clean(){qs.forEach((q,i)=>$('f'+i).hidden=true);$('score').textContent=''}
+$('quiz').onchange=clean;$('quiz').onreset=clean;
+$('quiz').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);let total=0,correct=0;
+qs.forEach(([q,opts,a,why],i)=>{const box=$('f'+i),v=fd.get('q'+i);box.hidden=false;box.className='feedback';if(v===null){box.textContent='这题暂时跳过。';return}
+total++;if(+v===a){box.classList.add('ok');correct++}box.textContent=(+v===a?'答对了。':'你选了 '+'ABC'[+v]+'，答案是 '+'ABC'[a]+'。')+why});
+$('score').textContent=total?'已答 '+total+' 题，答对 '+correct+' 题。可以改选后再次核对。':'还没有选择。可以先试任意一题。';$('score').focus()};
+</script></body></html>
