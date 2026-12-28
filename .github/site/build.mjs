@@ -125,4 +125,16 @@ const entries=published.map(r=>({...dates(r.file),url:base+route(r.file),title:r
 const updated=entries.map(r=>r.dateModified).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
 put('feed.xml','<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom"><id>'+base+'</id><title>'+name+'</title><link rel="self" href="'+base+'feed.xml"/><link href="'+base+'"/><updated>'+updated+'</updated><author><name>'+name+'</name></author>\n'+entries.map(r=>'<entry><id>'+r.url+'</id><title>'+esc(r.title)+'</title><link href="'+r.url+'"/><published>'+r.datePublished+'</published><updated>'+r.dateModified+'</updated><summary>'+esc(r.desc)+'</summary></entry>').join('\n')+'\n</feed>\n');
 put('404.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>没有找到这篇读物</title><main style="margin:15vh 10vw;font:20px/1.8 system-ui;color:#173f36"><h1>这一页没找到</h1><p>还记得标题里的几个字吗？<a href="'+base+'">回阅读目录搜一搜</a></p></main></html>');
+// A plain-text, human-readable index for anyone who needs a compact list of sources.
+const describe=r=>'- ['+r.title+']('+base+route(r.file)+'): '+routes[r.file][2];
+const lineUp=(group)=>list.filter(r=>group.includes(r.kind)).map(describe).join('\n');
+put('llms.txt',[
+ '# 每日认知拓展 · Daily Insights',
+ '> '+summary,
+ '优先链接独立文章。课程计划与研读札记并非已发布课程。实验中的虚构情境与实际观测数据请按原文区分，引用研究结论时请同时查阅文内的一手来源。',
+ '## 专题和资料索引\n\n'+lineUp(['专题','资料']),
+ '## 已发布章节\n\n'+lineUp(['章节']),
+ '## 独立文章\n\n'+lineUp(['单篇']),
+ '## 选读与更新\n\n'+lineUp(['选读'])+'\n- [完整阅读目录]('+base+')\n- [Atom]('+base+'feed.xml)\n- [GitHub]('+repo+')'
+].join('\n\n')+'\n');
 console.log(urlList.length+' public pages, '+entries.length+' articles, output '+dir);

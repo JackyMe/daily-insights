@@ -3,13 +3,21 @@ import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs';
 import {join,relative,resolve,dirname,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('../../../../',import.meta.url)));
-const name='阅读目录.html', read=f=>readFileSync(f,'utf8'), md=read('README.md'), page=read(name);
+const name='阅读目录.html', read=f=>readFileSync(f,'utf8'), page=read(name);
+const routes=JSON.parse(read('.github/site/routes.json'));
+const paths=new Map(Object.entries(routes).map(([f,[url]])=>[url,f]));
+// GitHub 上的标题直接进入网页。离线目录仍指向同一篇的本机文件。
+const localLinks=text=>text.replace(/https:\/\/jackyme\.github\.io\/daily-insights\/([a-z0-9/-]+\.html)/g,(_,url)=>{
+ check(paths.has(url),'未登记的在线网址 '+url);
+ return paths.get(url);
+});
+const md=localLinks(read('README.md'));
 const rows=[],seen=new Set(),series=new Map();
 const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(d,e.name)):[join(d,e.name)]);
 function check(ok,msg){if(!ok)throw new Error(msg)}
 // 从正式文章小标题、题库和专题章纲补全查找线索，不把备选题当作已刊作品。
-const source = read('选题库.md');
+const source = localLinks(read('选题库.md'));
 const topics = [];
 let field='';
 for (const line of source.split('\n')) {
@@ -61,7 +69,7 @@ for(const m of md.matchAll(/^\| ([^|]+?) \| ([^|]+?) \| \[([^\]]+)\]\(([^)]+)\) 
 }
 check(rows.length,'找不到索引条目');
 // 从已确认的专题反查索引。若只遍历成品，尚未发布第一章的专题会从检查中消失。
-const line=read('选题库.md').split('\n').find(l=>l.startsWith('**长期专题**'));
+const line=source.split('\n').find(l=>l.startsWith('**长期专题**'));
 const registered=new Set(Array.from((line||'').matchAll(/\]\((专题\/[^)]+)\)/g),m=>m[1]));
 check(registered.size,'选题库缺少长期专题入口');
 for(const f of registered)check(series.get(dirname(f))===f,'选题库已列出，阅读目录缺少专题入口 '+f);
@@ -120,12 +128,12 @@ for(const f of all){
  check(files.has(f)||f.includes('/资源/'),'README 缺少入口 '+f);
 }
 for(const f of [name,...all.filter(x=>x.endsWith('.html')),'README.md','选题库.md']){
- const s=f===name?result:read(f);
- const links=f.endsWith('.md')?s.matchAll(/\]\(([^)]+)\)/g):s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').matchAll(/\bhref="([^"]+)"/g);
+ const s=f===name?result:f==='选题库.md'?source:f==='README.md'?md:read(f);
+ const links=f.endsWith('.md')?s.matchAll(/(?:\]\(|<img src=")([^)"]+)(?:\)|")/g):s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').matchAll(/\bhref="([^"]+)"/g);
  for(const [,link]of links){
   if(/^(?:[a-z]+:|#|'\+)|[{}$]/i.test(link))continue;
   const path=relative('.',resolve(dirname(f),decodeURIComponent(link.split(/[?#]/)[0])));
-  check(existsSync(path)&&/^(作品\/|专题\/|阅读目录\.html$|README\.md$|选题库\.md$)/.test(path),f+' 中的路径有误 '+link)
+  check(existsSync(path)&&/^(作品\/|专题\/|assets\/[a-z0-9-]+\.(?:png|jpg|svg)$|阅读目录\.html$|README\.md$|选题库\.md$)/.test(path),f+' 中的路径有误 '+link)
  }
 }
 if(process.argv.includes('--check'))check(result===page,'阅读目录未同步，请去掉 --check 生成');

@@ -1,38 +1,68 @@
-# 每日认知拓展
+<p align="center">
+  <a href="https://jackyme.github.io/daily-insights/"><img src="assets/daily-insights.jpg" width="100%" alt="每日认知拓展 Daily Insights · 书页展开成拱桥，候鸟飞过落日。点击打开中文互动科普目录"></a>
+</p>
 
-[打开阅读目录](阅读目录.html)　·　[浏览选题库](选题库.md)　·　[从零看懂一个领域](选题库.md#foundations)
+<p align="center">
+  <strong><a href="https://jackyme.github.io/daily-insights/">打开互动阅读目录 →</a></strong>　 · 　<a href="https://jackyme.github.io/daily-insights/ai/roadmap.html">AI 学习地图</a>　 · 　<a href="https://github.com/JackyMe/daily-insights/archive/refs/heads/main.zip">离线下载</a>　 · 　<a href="https://jackyme.github.io/daily-insights/feed.xml">订阅更新</a>
+</p>
 
-选一个想弄明白的问题，亲手试一试。每篇附可回查的资料和三道自测。选题库里的线索可以按编号点题，也可以改写或另提问题。
+# 每日认知拓展 · 中文互动科普
+
+在输入框里把「订」补成「订单」，为什么有的 AI 反而少读了一格？九个人给电影排好名次，为什么一张票都不用改，三种规则就能选出三位赢家？
+
+**点开就能试，无需注册、安装或 API Key。** 改一个条件，看看结果怎样变化。每篇正式读物都有可回查的来源，末尾留了三道题，让你换个情境再用一次。
+
+*Daily Insights is a collection of interactive explainers in Simplified Chinese. Explore language models, psychology, economics, design and science in your browser.*
+
+## 先挑一张你想带走的海报
+
+[![《夜渡》设计实验的三张海报。深蓝、橙色和米白分别占据了大部分画面，点击进入互动设计课。](assets/night-crossing.png)](https://jackyme.github.io/daily-insights/read/design.html)
+
+同样四种颜色，哪一张最安静，哪一张让你先看见了展览日期？[亲手改一次配色与构图 →](https://jackyme.github.io/daily-insights/read/design.html#make)
+
+### 再试两个不同的实验
+
+| 你想弄明白什么 | 打开后，先做这一步 |
+|---|---|
+| **<a href="https://jackyme.github.io/daily-insights/ai/tokenization.html">一个汉字占几个 Token？</a>** | 在影院小票上，把「订」补成「订单」。再往下走到第四次合并，看看哪个字节跨过了汉字的边界。 |
+| **[首选票最少的电影，怎么单挑谁都赢？](https://jackyme.github.io/daily-insights/read/voting.html#desk)** | 只调换第 9 张票的后两名，观察哪种计票规则会改变结果。 |
 
 ## 长期专题
 
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
-| 心智与思考 | 逻辑与判断 | [提升认知](专题/提升认知/专题首页.html) | 资料研读中 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？正在对读不同领域的材料，尚未编排章节。 |
-| 技术与工程 | 人工智能 | [从零读懂 AI 模型](专题/AI模型原理/学习地图.html) | 已发布前两章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。第一版规划 11 卷 48 章。 |
+| 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 资料研读中 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？正在对读不同领域的材料，尚未编排章节。 |
+| 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布前两章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。第一版规划 11 卷 48 章。 |
 
-**从零读懂 AI 模型**　[第一章 · 第一个字出现以前，模型算出了什么？](专题/AI模型原理/01-第一个字.html)　·　[第二章 · 多写一个“单”，怎么反而少了一格？](专题/AI模型原理/02-订单的长度.html)　·　[资料室](专题/AI模型原理/资料室.html)
+**从零读懂 AI 模型**　[第一章 · 第一个字出现以前，模型算出了什么？](https://jackyme.github.io/daily-insights/ai/first-token.html)　·　[第二章 · 多写一个“单”，怎么反而少了一格？](https://jackyme.github.io/daily-insights/ai/tokenization.html)　·　[资料室](https://jackyme.github.io/daily-insights/ai/resources.html)
 
-第一章，跟着“金”走一圈，看看给逗号的权重那么高，为什么下一步没写逗号。第二章，在两张词表里找同一个编号 51510。两边都查到了，你敢直接把它们换用吗？
+第一章可以在浏览器里运行一个小型中文 Transformer，逐步查看注意力和下一个字的概率。第二章可以输入自己的文字，比对两套真实的 BPE 分词结果。资料室按章节整理了教材、论文、公开课和代码。
 
 ## 按主题阅读
 
 | 领域 | 主题 | 作品 | 试一试 |
 |---|---|---|---|
-| 经济与社会 | 集体决策 | [首选票最少的电影，怎么单挑谁都赢？](作品/经济与社会/【集体决策】九张选票.html) | 九个人选一部电影。把第 9 张票的后两名互换，看看哪一种计票办法会换赢家。 |
-| 心智与思考 | 心理学 | [我明明记得，怎么会错？](作品/心智与思考/【心理学】记忆的来处.html) | 看一眼候车室，留下一句最初的印象。后来三个人都记得同一件事，你手上究竟有几份证据？ |
-| 自然与科学 | 天文 | [冬至看日落，得比月初早出门吗？](作品/自然与科学/【天文】冬至的日落.html) | 先把到码头的时间定在 17:41，再到全年图里找两天。白昼一样长，日落也在同一时刻吗？ |
-| 自然与科学 | 动物行为 | [把候鸟送错地方，它还认得路吗？](作品/自然与科学/【动物行为】椋鸟的冬天.html) | 从苏黎世出发的两只椋鸟讲起。把三组脚环记录叠到地图上，找找最能改变你想法的那几个点。 |
-| 艺术与设计 | 视觉设计 | [审美怎么练？从一朵烟花到一张票](作品/艺术与设计/【视觉设计】审美怎么练.html) | 三张海报，哪一张让你想走进画里的夜晚？再把同样的颜色用在购票页，看看你会留下哪一笔。 |
-| 经济与社会 | 货币银行 | [借来的钱，原先在谁账上？](作品/经济与社会/【货币银行】贷款的来去.html) | 让印刷店买同一台机器，只换卖家的开户行。盯住放贷款的那家银行手里还剩多少准备金。 |
-| 技术与工程 | 建筑力学 | [穹顶裂了，为什么要挂一根绳？](作品/技术与工程/【建筑力学】倒过来的拱.html) | 把垂下来的绳翻个面，再换一次重物的位置，试着让压力线留在拱身里。 |
+| 经济与社会 | 集体决策 | [首选票最少的电影，怎么单挑谁都赢？](https://jackyme.github.io/daily-insights/read/voting.html) | 九个人选一部电影。把第 9 张票的后两名互换，看看哪一种计票办法会换赢家。 |
+| 心智与思考 | 心理学 | [我明明记得，怎么会错？](https://jackyme.github.io/daily-insights/read/memory.html) | 看一眼候车室，留下一句最初的印象。后来三个人都记得同一件事，你手上究竟有几份证据？ |
+| 自然与科学 | 天文 | [冬至看日落，得比月初早出门吗？](https://jackyme.github.io/daily-insights/read/sunset.html) | 先把到码头的时间定在 17:41，再到全年图里找两天。白昼一样长，日落也在同一时刻吗？ |
+| 自然与科学 | 动物行为 | [把候鸟送错地方，它还认得路吗？](https://jackyme.github.io/daily-insights/read/migration.html) | 从苏黎世出发的两只椋鸟讲起。把三组脚环记录叠到地图上，找找最能改变你想法的那几个点。 |
+| 艺术与设计 | 视觉设计 | [审美怎么练？从一朵烟花到一张票](https://jackyme.github.io/daily-insights/read/design.html) | 三张海报，哪一张让你想走进画里的夜晚？再把同样的颜色用在购票页，看看你会留下哪一笔。 |
+| 经济与社会 | 货币银行 | [借来的钱，原先在谁账上？](https://jackyme.github.io/daily-insights/read/banking.html) | 让印刷店买同一台机器，只换卖家的开户行。盯住放贷款的那家银行手里还剩多少准备金。 |
+| 技术与工程 | 建筑力学 | [穹顶裂了，为什么要挂一根绳？](https://jackyme.github.io/daily-insights/read/arches.html) | 把垂下来的绳翻个面，再换一次重物的位置，试着让压力线留在拱身里。 |
 
 ## 跨领域选读
 
 | 领域 | 主题 | 合集 | 从这里开始 |
 |---|---|---|---|
-| 选读 | 三篇选读 | [候鸟、银行与穹顶](作品/选读/候鸟、银行与穹顶.html) | 翻一翻候鸟的旅行记录，坐到银行柜台后面，或者翻转一根悬在半空的绳。 |
+| 选读 | 三篇选读 | [候鸟、银行与穹顶](https://jackyme.github.io/daily-insights/read/three-stories.html) | 翻一翻候鸟的旅行记录，坐到银行柜台后面，或者翻转一根悬在半空的绳。 |
 
-## 在电脑上阅读
+## 阅读、复查和参与
 
-从 GitHub 下载整个仓库的 ZIP，解压后双击根目录的 **阅读目录.html**。在「全部」按领域或类型浏览。点分区标题可折叠，点章号直达正文。按 / 搜索标题、关键词或题号，右上角可以直接浏览选题库。稍后读、已读和最近打开保存在当前浏览器，换设备或移动目录后不一定保留。保留「作品」和「专题」的相对位置，各页就能互相跳转。单篇也可以单独下载阅读，查阅外部资料需要联网。
+- **找下一篇**　在线目录按领域和类型分区，可以搜「配色」「投票」「第二章」或题号。读到一半，点书签留到稍后。阅读标记保存在当前浏览器。
+- **离线阅读**　[下载 ZIP](https://github.com/JackyMe/daily-insights/archive/refs/heads/main.zip) 并解压，用浏览器打开根目录的 `阅读目录.html`。保留「作品」和「专题」文件夹的相对位置。查外部来源时需要联网。
+- **核对依据**　文中区分原始数据、模拟案例与作者推断。发现数字、图表或交互有问题，欢迎[提交勘误](https://github.com/JackyMe/daily-insights/issues/new?title=%5B%E5%8B%98%E8%AF%AF%5D%20)，附上篇名和具体位置。
+- **想看什么**　逛逛[分类选题库](选题库.md)，用编号或自己的问题[提出选题](https://github.com/JackyMe/daily-insights/issues/new?title=%5B%E9%80%89%E9%A2%98%5D%20)。有原始资料、反例或不同解释也欢迎一起贴来。
+
+[纯文字索引](https://jackyme.github.io/daily-insights/llms.txt) 适合快速查阅每篇文章的要点和原始链接。
+
+如果某篇文章让你改变了一个判断，欢迎点一下仓库右上角的 **Star** 收藏，或把那篇文章的链接分享给一个同样好奇的人。只想收到新文章，可以把 [Atom 订阅地址](https://jackyme.github.io/daily-insights/feed.xml) 加入阅读器。
