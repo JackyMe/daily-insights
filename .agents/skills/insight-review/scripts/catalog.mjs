@@ -49,7 +49,7 @@ function entry(title,file,kind,category,topic,desc,stage=''){
  const headings=raw?Array.from(raw.matchAll(/<h[23]\b[^>]*>([\s\S]*?)<\/h[23]>/gi),
    m=>m[1].replace(/<[^>]+>/g,'').trim()).join(' ').slice(0,1800):'';
  const body=raw.replace(/<(script|style|svg|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
- const passages=['单篇','章节'].includes(kind)?Array.from(body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi),m=>m[1].replace(/<[^>]*>/g,'').trim()).join(' ').slice(0,18000):'';
+ const passages=['单篇','章节','研读实验'].includes(kind)?Array.from(body.matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi),m=>m[1].replace(/<[^>]*>/g,'').trim()).join(' ').slice(0,18000):'';
  return {title,file,kind,category,topic,desc,cover,stage,body:passages,keys:[keywords[topic]||'',extra,headings].join(' ')};
 }
 
@@ -93,9 +93,10 @@ for(const seriesItem of rows.filter(r=>r.kind==='专题')){
   if(used.has(f))continue;
   used.add(f);
   const no=basename(f).match(/^(\d+)-/);
-  const k=no?'章节':'资料';
+  const k=no?'章节':basename(f).startsWith('研读-')?'研读实验':'资料';
   const child=entry(caption,f,k,category,topic,title);
   child.parent=file;
+  if(k==='研读实验')child.desc=routes[f][2];
   if(no) child.no=Number(no[1]);
   child.keys+=' '+title;
   if(f.endsWith('/资料室.html')){

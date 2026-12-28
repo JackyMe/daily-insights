@@ -25,7 +25,7 @@ const source='阅读目录.html';
 const home=read(source);
 const library=JSON.parse(home.match(/id="library">([^<]*)<\/script>/)[1]);
 const list=library.rows.flatMap(r=>[r,...(r.links||[])]);
-const published=list.filter(r=>['单篇','章节'].includes(r.kind));
+const published=list.filter(r=>['单篇','章节','研读实验'].includes(r.kind));
 const route=f=>routes[f]?.[0];
 const pathMap=new Map([[source,'']]);
 for(const item of list){
@@ -134,6 +134,7 @@ put('llms.txt',[
  '优先链接独立文章。课程计划与研读札记并非已发布课程。实验中的虚构情境与实际观测数据请按原文区分，引用研究结论时请同时查阅文内的一手来源。',
  '## 专题和资料索引\n\n'+lineUp(['专题','资料']),
  '## 已发布章节\n\n'+lineUp(['章节']),
+ '## 研读实验\n\n'+lineUp(['研读实验']),
  '## 独立文章\n\n'+lineUp(['单篇']),
  '## 选读与更新\n\n'+lineUp(['选读'])+'\n- [完整阅读目录]('+base+')\n- [Atom]('+base+'feed.xml)\n- [GitHub]('+repo+')'
 ].join('\n\n')+'\n');

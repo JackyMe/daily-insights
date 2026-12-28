@@ -31,8 +31,25 @@
 
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
-| 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 资料研读中 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？正在对读不同领域的材料，尚未编排章节。 |
+| 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 12 篇研读实验 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？从一张售票日报、四份入场记录或一则书店消息开始。 |
 | 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 24 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。从第一次预测到多卡训练，前 24 章均可直接实验。 |
+
+<details><summary>提升认知 · 12 篇研读实验，按问题选读</summary>
+
+- 【辨别解释】[多出来的五次，是五位客人，还是一个人的麻烦？](https://jackyme.github.io/daily-insights/thinking/five-reloads.html)
+- 【条件与反例】[“凭票入场”，没票的人进去了，谁错了？](https://jackyme.github.io/daily-insights/thinking/which-way.html)
+- 【来源与独立性】[三家都这么说，算几份证据？](https://jackyme.github.io/daily-insights/thinking/source-trails.html)
+- 【抽样与无回答】[二百多万张回票，哪一栏最值得看？](https://jackyme.github.io/daily-insights/thinking/who-replied.html)
+- 【幸存与筛选】[成功者都敢押注，学他们会怎样？](https://jackyme.github.io/daily-insights/thinking/survivor-window.html)
+- 【加权与因果】[两种表都修得更好，怎么总成绩还输了？](https://jackyme.github.io/daily-insights/thinking/repair-mix.html)
+- 【存量、流量与延迟】[每天少送来十件失物，柜子怎么还在变满？](https://jackyme.github.io/daily-insights/thinking/lost-and-found.html)
+- 【换位与询问】[给你五分钟，怎么才能更懂一个人？](https://jackyme.github.io/daily-insights/thinking/ask-or-imagine.html)
+- 【概率预测】[两份预报都很准，哪份能帮我挑出雨夜？](https://jackyme.github.io/daily-insights/thinking/forecast-scores.html)
+- 【事后判断与复盘】[事故还没发生时，哪条线索最刺眼？](https://jackyme.github.io/daily-insights/thinking/before-the-ending.html)
+- 【学习与提取】[笔记最漂亮的那一刻，你能把它合上吗？](https://jackyme.github.io/daily-insights/thinking/closed-book.html)
+- 【类比与迁移】[换个地方，还认得出同一道题吗？](https://jackyme.github.io/daily-insights/thinking/transfer.html)
+
+</details>
 
 **从零读懂 AI 模型**　[第一章 · 第一个字出现以前，模型算出了什么？](https://jackyme.github.io/daily-insights/ai/first-token.html)　·　[第二章 · 多写一个“单”，怎么反而少了一格？](https://jackyme.github.io/daily-insights/ai/tokenization.html)　·　[资料室](https://jackyme.github.io/daily-insights/ai/resources.html)
 

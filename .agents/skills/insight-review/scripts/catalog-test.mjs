@@ -46,6 +46,19 @@ try {
       const destinations=await scope.locator('[data-read]').evaluateAll(links=>links.map(a=>a.dataset.read));
       assert(destinations.includes(r.file),r.title);
     }
+    for(const series of rows.filter(r=>r.kind==='专题')){
+      const entries=series.links.filter(r=>r.kind==='章节'||r.kind==='研读实验');
+      if(!entries.length)continue;
+      await click('#shelf [data-open="'+series.file+'"]');
+      assert.equal(await page.locator('#dialog article').count(),entries.length);
+      const last=entries.at(-1);
+      await click('#dialog a[data-read="'+last.file+'"]');
+      await page.waitForURL(url=>decodeURIComponent(url.pathname).endsWith(last.file));
+      await click('header a[href*="阅读目录"]');
+      await page.waitForSelector('#dialog[open]');
+      assert.equal(await page.locator('#dialog article').count(),entries.length);
+      await click('#close');
+    }
     await page.fill('#q','第二章');
     assert.equal(await visible(),1);
     await click('.mainLink');
