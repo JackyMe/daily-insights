@@ -32,11 +32,30 @@
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
 | 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 资料研读中 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？正在对读不同领域的材料，尚未编排章节。 |
-| 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布前两章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。第一版规划 11 卷 48 章。 |
+| 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 12 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。第一版规划 11 卷 48 章。 |
 
 **从零读懂 AI 模型**　[第一章 · 第一个字出现以前，模型算出了什么？](https://jackyme.github.io/daily-insights/ai/first-token.html)　·　[第二章 · 多写一个“单”，怎么反而少了一格？](https://jackyme.github.io/daily-insights/ai/tokenization.html)　·　[资料室](https://jackyme.github.io/daily-insights/ai/resources.html)
 
 第一章可以在浏览器里运行一个小型中文 Transformer，逐步查看注意力和下一个字的概率。第二章可以输入自己的文字，比对两套真实的 BPE 分词结果。资料室按章节整理了教材、论文、公开课和代码。
+
+**第 1 卷 · 看见整个系统**
+
+- [第 3 章 · 看完前半句，该拿哪几句话来猜？](https://jackyme.github.io/daily-insights/ai/conditional-probability.html)　条件概率
+- [第 4 章 · 每步都挑第一，整句却输了](https://jackyme.github.io/daily-insights/ai/decoding.html)　解码与温度
+
+**第 2 卷 · 机器凭什么会学**
+
+- [第 5 章 · 把订单上的哪一栏折到背面？](https://jackyme.github.io/daily-insights/ai/learning-tasks.html)　学习任务
+- [第 6 章 · 送书只隔一条街，为什么要等十分钟？](https://jackyme.github.io/daily-insights/ai/linear-model.html)　线性回归
+- [第 7 章 · 同样三公里，过桥的那一单该听谁的？](https://jackyme.github.io/daily-insights/ai/decision-boundaries.html)　树与近邻
+- [第 8 章 · 满分的学徒，换一张书单还能找对书吗？](https://jackyme.github.io/daily-insights/ai/generalization.html)　泛化与泄漏
+
+**第 3 卷 · 语言变成数字**
+
+- [第 9 章 · 一本书离你最近，另一本却更合口味？](https://jackyme.github.io/daily-insights/ai/vectors.html)　向量与相似度
+- [第 10 章 · 六个分数，为什么只写一道乘法？](https://jackyme.github.io/daily-insights/ai/matrix-multiplication.html)　矩阵与张量
+- [第 11 章 · 一百层直线叠起来，会弯吗？](https://jackyme.github.io/daily-insights/ai/nonlinearity.html)　非线性与隐藏层
+- [第 12 章 · “苹果”的邻居是谁教出来的？](https://jackyme.github.io/daily-insights/ai/embeddings.html)　词嵌入
 
 ## 按主题阅读
 
