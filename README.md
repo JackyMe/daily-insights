@@ -115,6 +115,7 @@
 | 心智与思考 | 心理学 | [我明明记得，怎么会错？](https://jackyme.github.io/daily-insights/read/memory.html) | 看一眼候车室，留下一句最初的印象。后来三个人都记得同一件事，你手上究竟有几份证据？ |
 | 自然与科学 | 天文 | [冬至看日落，得比月初早出门吗？](https://jackyme.github.io/daily-insights/read/sunset.html) | 先把到码头的时间定在 17:41，再到全年图里找两天。白昼一样长，日落也在同一时刻吗？ |
 | 自然与科学 | 动物行为 | [把候鸟送错地方，它还认得路吗？](https://jackyme.github.io/daily-insights/read/migration.html) | 从苏黎世出发的两只椋鸟讲起。把三组脚环记录叠到地图上，找找最能改变你想法的那几个点。 |
+| 艺术与设计 | 版画 | [这张《巨浪》，印得早吗？](https://jackyme.github.io/daily-insights/read/great-wave.html) | 把四张《神奈川冲浪里》放大。沿着题签找一截断线，再让木版低一点，富士山的轮廓会怎样变？ |
 | 艺术与设计 | 视觉设计 | [审美怎么练？从一朵烟花到一张票](https://jackyme.github.io/daily-insights/read/design.html) | 三张海报，哪一张让你想走进画里的夜晚？再把同样的颜色用在购票页，看看你会留下哪一笔。 |
 | 经济与社会 | 货币银行 | [借来的钱，原先在谁账上？](https://jackyme.github.io/daily-insights/read/banking.html) | 让印刷店买同一台机器，只换卖家的开户行。盯住放贷款的那家银行手里还剩多少准备金。 |
 | 技术与工程 | 建筑力学 | [穹顶裂了，为什么要挂一根绳？](https://jackyme.github.io/daily-insights/read/arches.html) | 把垂下来的绳翻个面，再换一次重物的位置，试着让压力线留在拱身里。 |
