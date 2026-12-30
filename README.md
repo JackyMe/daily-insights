@@ -109,7 +109,7 @@
 
 </details>
 
-**从零掌握网络与服务器**　[第一章 · 网址是怎样找到服务器？](https://jackyme.github.io/daily-insights/network/first-server-visit.html)
+**从零掌握网络与服务器**　[第一章 · 网址是怎样找到服务器？](https://jackyme.github.io/daily-insights/network/first-server-visit.html)　·　[02 · 家里的电脑为什么有两个地址？](https://jackyme.github.io/daily-insights/network/private-public-ip.html)
 
 ## 按主题阅读
 
