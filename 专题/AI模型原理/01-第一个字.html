@@ -1254,5 +1254,5 @@ $('aReset').onclick=()=>{film=0;layer=1;column=12;drawLens()};
 twoBands.addEventListener('change',drawLens);drawLens();
 
 
-</script>
+document.querySelectorAll('select').forEach((s,i)=>{if(!s.getAttribute('aria-label'))s.setAttribute('aria-label','本章交互选择'+(i+1));});</script>
 </body></html>

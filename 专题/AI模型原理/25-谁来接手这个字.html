@@ -1238,6 +1238,6 @@ quiz.onsubmit=e=>{
  score.focus({preventScroll:true});answerLinks.scrollIntoView({block:'nearest'})
 };
 scrollLabel();
-</script>
+document.querySelectorAll('select').forEach((s,i)=>{if(!s.getAttribute('aria-label'))s.setAttribute('aria-label','本章交互选择'+(i+1));});</script>
 </body>
 </html>
