@@ -32,6 +32,7 @@
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
 | 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 12 篇研读实验 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？从一张售票日报、四份入场记录或一则书店消息开始。 |
+| 技术与工程 | 网络与服务器 | [从零掌握网络与服务器](https://jackyme.github.io/daily-insights/network/overview.html) | 架构已定，第 1 章已刊 | 从网址开始，逐层理解 DNS、IP、端口、监听程序和防火墙，最终独立部署自己的服务。 |
 | 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 25 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。一路读到第 25 章，亲眼看见“厅”字在千问的混合专家层里走了哪条路。 |
 
 <details><summary>提升认知 · 12 篇研读实验，按问题选读</summary>
@@ -107,6 +108,8 @@
 - [第 25 章 · 305 亿，还是 33 亿？跟着“厅”字走一层](https://jackyme.github.io/daily-insights/ai/mixture-of-experts.html)　混合专家 MoE
 
 </details>
+
+**从零掌握网络与服务器**　[第一章 · 网址是怎样找到服务器？](https://jackyme.github.io/daily-insights/network/first-server-visit.html)
 
 ## 按主题阅读
 
