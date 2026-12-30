@@ -32,7 +32,7 @@
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
 | 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 12 篇研读实验 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？从一张售票日报、四份入场记录或一则书店消息开始。 |
-| 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 24 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。从第一次预测到多卡训练，前 24 章均可直接实验。 |
+| 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 25 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。一路读到第 25 章，亲眼看见“厅”字在千问的混合专家层里走了哪条路。 |
 
 <details><summary>提升认知 · 12 篇研读实验，按问题选读</summary>
 
@@ -99,11 +99,12 @@
 
 </details>
 
-<details><summary>第 6 卷 · 从小模型到大工程　3 篇</summary>
+<details><summary>第 6 卷 · 从小模型到大工程　4 篇</summary>
 
 - [第 22 章 · 如果互联网有一万份同样的作业](https://jackyme.github.io/daily-insights/ai/data-mixtures.html)　语料与评测污染
 - [第 23 章 · 给你同一笔算力，买更大的模型还是读更多书？](https://jackyme.github.io/daily-insights/ai/scaling-laws.html)　经验尺度律
 - [第 24 章 · 一张显卡放不下，怎么一起学？](https://jackyme.github.io/daily-insights/ai/distributed-training.html)　显存与并行
+- [第 25 章 · 305 亿，还是 33 亿？跟着“厅”字走一层](https://jackyme.github.io/daily-insights/ai/mixture-of-experts.html)　混合专家 MoE
 
 </details>
 
