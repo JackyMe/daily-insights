@@ -59,13 +59,13 @@ try {
       assert.equal(await page.locator('#dialog article').count(),entries.length);
       await click('#close');
     }
-    await page.fill('#q','第二章');
+    await page.fill('#q','NAT 和路由器');
     assert.equal(await visible(),1);
     await click('.mainLink');
     await page.waitForURL(/02-.*html$/);
     await click('header a[href*="阅读目录"]');
     await page.waitForSelector('#q');
-    assert.equal(await page.inputValue('#q'),'第二章');
+    assert.equal(await page.inputValue('#q'),'NAT 和路由器');
     await click('#clear');
     await side('[data-field="自然与科学"]');
     await page.fill('#q','候鸟');
