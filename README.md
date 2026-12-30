@@ -32,7 +32,7 @@
 | 领域 | 主题 | 专题 | 进度 | 从这里开始 |
 |---|---|---|---|---|
 | 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 12 篇研读实验 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？从一张售票日报、四份入场记录或一则书店消息开始。 |
-| 技术与工程 | 网络与服务器 | [从零掌握网络与服务器](https://jackyme.github.io/daily-insights/network/overview.html) | 架构已定，第 1 章已刊 | 从网址开始，逐层理解 DNS、IP、端口、监听程序和防火墙，最终独立部署自己的服务。 |
+| 技术与工程 | 网络与服务器 | [从零掌握网络与服务器](https://jackyme.github.io/daily-insights/network/overview.html) | 已发布 16 / 31 章 | 从网址开始，逐层理解 DNS、IP、端口、监听程序和防火墙，最终独立部署自己的服务。 |
 | 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 25 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。一路读到第 25 章，亲眼看见“厅”字在千问的混合专家层里走了哪条路。 |
 
 <details><summary>提升认知 · 12 篇研读实验，按问题选读</summary>
@@ -110,6 +110,25 @@
 </details>
 
 **从零掌握网络与服务器**　[第一章 · 网址是怎样找到服务器？](https://jackyme.github.io/daily-insights/network/first-server-visit.html)　·　[02 · 家里的电脑为什么有两个地址？](https://jackyme.github.io/daily-insights/network/private-public-ip.html)
+
+<details><summary>网络与服务器 · 已发布前 16 章</summary>
+
+- [第 3 章 · 你家里那根网线，为什么要先插进路由器？](https://jackyme.github.io/daily-insights/network/local-network-roles.html)
+- [第 4 章 · 从你的电脑到服务器，中间究竟经过了多少个“下一跳”？](https://jackyme.github.io/daily-insights/network/packet-route.html)
+- [第 5 章 · 你改了域名记录，为什么有的人立刻看到新地址，有的人还在旧地址？](https://jackyme.github.io/daily-insights/network/dns-cache.html)
+- [第 6 章 · 同一台服务器怎样同时提供网站、SSH 和数据库？](https://jackyme.github.io/daily-insights/network/ports-sockets.html)
+- [第 7 章 · 为什么有些服务愿意等，有些服务宁可丢一小段？](https://jackyme.github.io/daily-insights/network/tcp-udp.html)
+- [第 8 章 · 浏览器打开网页时，服务器究竟收到了一封什么信？](https://jackyme.github.io/daily-insights/network/http-request.html)
+- [第 9 章 · 浏览器地址栏的小锁，究竟证明了什么？](https://jackyme.github.io/daily-insights/network/https-tls.html)
+- [第 10 章 · 为什么有些地址看起来像“网络里的地址”，却不能从互联网直接访问？](https://jackyme.github.io/daily-insights/network/ipv4-ipv6-nat.html)
+- [第 11 章 · 为什么服务程序不应该用“最大的钥匙”启动？](https://jackyme.github.io/daily-insights/network/linux-permissions.html)
+- [第 12 章 · 终端关掉以后，程序为什么还能继续运行？](https://jackyme.github.io/daily-insights/network/processes-systemd.html)
+- [第 13 章 · 没有把密码发到网上，SSH 是怎样证明你是你？](https://jackyme.github.io/daily-insights/network/ssh-keys.html)
+- [第 14 章 · 服务器为什么越不更新，越容易在某天突然出事？](https://jackyme.github.io/daily-insights/network/packages-logs.html)
+- [第 15 章 · 为什么服务器默认不应该把所有门都打开？](https://jackyme.github.io/daily-insights/network/firewall-sudo.html)
+- [第 16 章 · 买服务器不是挑一台越大越好的电脑](https://jackyme.github.io/daily-insights/network/choose-cloud-server.html)
+
+</details>
 
 ## 按主题阅读
 
