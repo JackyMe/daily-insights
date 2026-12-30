@@ -111,7 +111,7 @@ h1{font-size:clamp(1.95rem,7.9vw,2.8rem)}.headerline{padding:25px 0 10px;gap:14p
 #invert svg{min-height:145px}#invert text{font-size:30px}#invert text:last-child{font-size:34px}#arch text{font-size:23px}#shallow text{font-size:22px}
 #testArch .buttons button{font-size:.94rem}
 }
-</style></head><body>
+.deep{padding:44px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:25px}.deep h2{margin-top:9px}.deep-kicker{font-size:14px;letter-spacing:.12em;color:var(--a);font-weight:700}.deep-note{margin-top:22px;padding:16px 18px;background:var(--wash);border-left:3px solid var(--b)}@media(max-width:800px){.deep{padding:35px 0}}</style></head><body>
 <header class="sheet">
 <div class="wrap">
 <nav><a style="color:inherit;text-underline-offset:4px" href="../../阅读目录.html">阅读目录</a><span>建筑力学　／　<a href="../选读/候鸟、银行与穹顶.html">三篇选读</a></span></nav>
@@ -245,7 +245,7 @@ h1{font-size:clamp(1.95rem,7.9vw,2.8rem)}.headerline{padding:25px 0 10px;gap:14p
 <p>这里我们假定石块几乎不受拉，能承受所需的压力，接缝也不滑动。真实的石材有强度上限，地基会动，开裂还可能伴随其他损伤。这些图只能演示静力平衡，不能用来判断一座建筑的裂缝是否安全。</p>
 <blockquote>下次从桥下经过，试着让目光顺着石缝走完一道弧。到了水边，别急着停。看看桥墩，再看看它靠着的河岸。</blockquote>
 </section></main>
-<footer id="questions"><div class="pair wrap">
+<section class="deep" id="deep-dive"><div class="deep-kicker">关键边界 · 【建筑力学】倒过来的拱</div><h2>力走哪条路，取决于边界和材料</h2><p>拱把竖向荷载转成沿曲线传递的压力，推力最后落到支座。把模型倒过来可以帮助看形状，却不能替代对支座、材料和施工误差的检查。</p><p>同一条几何曲线在不同荷载、支撑和厚度下不一定有同样的受力。工程判断要把理想绳线、真实砌体和安全余量分成三层，不能从一个漂亮模型直接跳到“这座建筑一定安全”。</p><div class="deep-note"><strong>动手检查：</strong>只改一个支座或重物位置，画出力的路径改变，并写出需要再测的现实参数。</div></section><footer id="questions"><div class="pair wrap">
 <div><div class="number">校图　／　三道自测</div><h2>把图纸翻过来</h2><p>按文中的理想模型作答。每题选一项，再一起核对。也可以直接回复题号和选项。</p><a href="../选读/候鸟、银行与穹顶.html">回三篇选读</a></div><form id="quiz"><div id="score" tabindex="-1" role="status"></div><div class="questions"><fieldset><legend>1．一根绳挂了三件东西。保留三处向下的力，把轮廓上下翻转。杆件靠什么作用托起中间接头？</legend><label><input type="radio" name="q0" value="A"><span>A　两侧杆件向上斜推</span></label><label><input type="radio" name="q0" value="B"><span>B　两侧杆件向下斜拉</span></label><label><input type="radio" name="q0" value="C"><span>C　两侧只给水平方向的力</span></label><div class="reason"></div></fieldset><fieldset><legend>2．在厚拱模型里，试出一条越界的压力线。单凭这一次计算，能断定什么？</legend><label><input type="radio" name="q1" value="A"><span>A　所有横推力都无法维持平衡</span></label><label><input type="radio" name="q1" value="B"><span>B　真实建筑一定即将倒塌</span></label><label><input type="radio" name="q1" value="C"><span>C　本次选的传力方案不满足限制</span></label><div class="reason"></div></fieldset><fieldset><legend>3．同样两根对称斜杆的模型，跨度改为 8 米，顶上压着 10 千牛，拱高 2 米。每侧向外推多少？</legend><label><input type="radio" name="q2" value="A"><span>A　5 千牛</span></label><label><input type="radio" name="q2" value="B"><span>B　10 千牛</span></label><label><input type="radio" name="q2" value="C"><span>C　20 千牛</span></label><div class="reason"></div></fieldset></div><div class="buttons"><button class="grade" type="submit">核对三题</button><button type="reset">重新作答</button></div></form>
 </div></footer>
 <script>
