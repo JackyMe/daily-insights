@@ -34,6 +34,16 @@
 | 心智与思考 | 逻辑与判断 | [提升认知](https://jackyme.github.io/daily-insights/thinking/overview.html) | 12 篇研读实验 | 别人一讲就懂，轮到自己却想不到。怎样看清推理中省去的那一步，换个情境也能自己判断？从一张售票日报、四份入场记录或一则书店消息开始。 |
 | 技术与工程 | 网络与服务器 | [从零掌握网络与服务器](https://jackyme.github.io/daily-insights/network/overview.html) | 已发布 16 / 31 章 | 从网址开始，逐层理解 DNS、IP、端口、监听程序和防火墙，最终独立部署自己的服务。 |
 | 技术与工程 | 人工智能 | [从零读懂 AI 模型](https://jackyme.github.io/daily-insights/ai/roadmap.html) | 已发布 25 / 48 章 | 一条临时换厅的影讯，怎样改变模型写下的第一个字？再拆开一张“订单”，看文字怎样变成词元和编号。一路读到第 25 章，亲眼看见“厅”字在千问的混合专家层里走了哪条路。 |
+| 数学与数据 | 统计与数据推理 | [统计与数据推理](https://jackyme.github.io/daily-insights/statistics/overview.html) | 筹备中 | 从图表、比例和概率走到抽样、实验、因果与数据叙事。 |
+| 技术与工程 | 编程与软件工程 | [编程与软件工程](https://jackyme.github.io/daily-insights/programming/overview.html) | 筹备中 | 从零写出可运行、可测试、可维护的软件，再把它部署到真实环境。 |
+| 自然与科学 | 科学方法与实验设计 | [科学方法与实验设计](https://jackyme.github.io/daily-insights/scientific-method/overview.html) | 筹备中 | 学会提出可检验的问题、设置对照、处理误差并判断结论边界。 |
+| 心智与思考 | 心理学与行为科学 | [心理学与行为科学](https://jackyme.github.io/daily-insights/psychology/overview.html) | 筹备中 · 最高优先级 | 从感知、记忆、学习和情绪进入判断、习惯、关系与群体行为。 |
+| 经济与社会 | 经济、金融与货币系统 | [经济、金融与货币系统](https://jackyme.github.io/daily-insights/economics/overview.html) | 筹备中 | 从交易、银行和货币走到公司、市场、周期、风险与制度。 |
+| 艺术与设计 | 视觉设计与审美 | [视觉设计与审美](https://jackyme.github.io/daily-insights/visual-design/overview.html) | 筹备中 | 从视觉感知、颜色和排版走到 UI、设计系统和作品批评。 |
+| 哲学与思考 | 逻辑学与论证 | [逻辑学与论证](https://jackyme.github.io/daily-insights/logic/overview.html) | 筹备中 · 新增专题 | 从必要条件、反例和量词走到证明、论证、概率推理与计算逻辑。 |
+
+
+第二批候选方向会先随机散入每日文章，例如计算机系统、安全与隐私、写作与沟通、历史与制度、生物与进化、物理与宇宙、法律与公共制度、媒体与信息素养。只有在阅读中持续产生兴趣，或小主明确点题时，再升格为长期专题。
 
 <details><summary>提升认知 · 12 篇研读实验，按问题选读</summary>
 
