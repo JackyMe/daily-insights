@@ -138,6 +138,7 @@ h3{font-size:clamp(21px,1.85vw,27px);line-height:1.5;margin:1.65em 0 .5em}
 .totals div:nth-child(3){color:var(--hot)}
 #change{background:#f1eef9;padding:10px 14px;border-left:3px solid var(--violet);font-size:16px;line-height:1.72;min-height:4.8em;margin-top:10px}
 .checkbox{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:15px;font-size:16px;line-height:1.5;min-height:32px}
+#tryFrame{display:block;width:fit-content;max-width:100%;margin-top:8px;padding-block:5px;font-size:16px;font-weight:600;line-height:1.8}
 .compare-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
 .compare-row a{font-size:15px;white-space:nowrap;line-height:2.2}
 .frac{white-space:nowrap}
@@ -659,7 +660,7 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
     </div>
     <div class="measure prose" id="better" tabindex="-1" style="margin-top:clamp(38px,5vw,78px)">
       <h2>还有另一种办法，<br>也能找到七处</h2>
-      <p>让门槛回到四分。给值班员看第三帧。假设 03 和 14 那两个点又沿原来的方向走了一步，他把这两对从三分改成四分。其余评分都没动。<span class="onlyjs"><a id="tryFrame" href="#desk">在表上切到四分起报，加看一帧 ↑</a></span></p>
+      <p>让门槛回到四分。给值班员看第三帧。假设 03 和 14 那两个点又沿原来的方向走了一步，他把这两对从三分改成四分。其余评分都没动。<span class="onlyjs"><a id="tryFrame" href="#desk">回到表里，试试四分起报加一帧 ↑</a></span></p>
       <p>现在也找回了七处。可这一次，复核员只收到了<strong>一份</strong>误报。复核员打开的报告从十一份减到了八份。</p>
       <p>头一次，同一摞记录原封不动，只改了几分算“有”。这条线叫<strong>判断标准</strong>，也就是报告门槛。第二次，两张原本和空片混在一起的真目标得了更高的分。在<strong>同样只误报一张</strong>的条件下，新记录能多认出两张。这份记录把两类图分得更开了。</p>
       <p>心理学家把分开两类情况的本领叫<strong>辨别力</strong>。人在噪声里找信号，既要取得能分辨的线索，又要决定线索有多强才肯报。把这两件事拆开研究，就是<a href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/sdt/sdt.html">信号检测论</a>的一个出发点。</p>
@@ -983,6 +984,12 @@ if('IntersectionObserver' in window){
 function openTarget(){
  const elm=location.hash?document.getElementById(location.hash.slice(1)):null;
  if(elm&&elm.matches('details')){elm.open=true;elm.scrollIntoView({block:'start'})}
+ // 有些浏览器定位吸顶表格时，会把表头藏在导航下方。
+ if(elm?.id==='desk')requestAnimationFrame(()=>{
+   if(location.hash!=='#desk')return;
+   const top=elm.getBoundingClientRect().top,edge=document.querySelector('.topbar').getBoundingClientRect().bottom+6;
+   if(top<edge-1)window.scrollBy(0,Math.floor(top-edge));
+ });
 }
 document.querySelector('a[href="#skynote"]').addEventListener('click',()=>{get('skynote').open=true});
 window.addEventListener('hashchange',openTarget);
