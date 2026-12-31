@@ -138,6 +138,18 @@ h3{font-size:clamp(21px,1.85vw,27px);line-height:1.5;margin:1.65em 0 .5em}
 .totals div:nth-child(3){color:var(--hot)}
 #change{background:#f1eef9;padding:10px 14px;border-left:3px solid var(--violet);font-size:16px;line-height:1.72;min-height:4.8em;margin-top:10px}
 .checkbox{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:15px;font-size:16px;line-height:1.5;min-height:32px}
+.compare-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px}
+.compare-row a{font-size:15px;white-space:nowrap;line-height:2.2}
+.frac{white-space:nowrap}
+.denoms{margin-top:24px;border-top:1px solid #c5bcdf;padding-top:13px;max-width:27rem}
+.denoms figcaption{font-size:15px}
+.denoms .unit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 10px;font-size:16px;line-height:1.6;margin:14px 0 6px}
+.denoms b{font:650 16px/1.45 var(--number);color:var(--hot)}
+.denoms .tray{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(2px,.28vw,5px);max-width:25rem}
+.denoms .tray span{display:grid;place-items:center;color:#50446c;font:560 13px/1 var(--number);font-variant-numeric:tabular-nums;aspect-ratio:1;max-width:28px;background:var(--paper);border:1px solid #9488b3;border-radius:4px}
+.denoms .tray .wrong{color:white;background:var(--hot);border-color:var(--hot)}
+.denoms .tray .right{color:white;background:#5138a7;border-color:#5138a7;border-radius:50%}
+@media(max-width:383px){.denoms .unit{font-size:15px}.denoms .tray span{font-size:12px;letter-spacing:-.06em}.denoms b{font-size:15px}}
 .checkbox input{width:19px;height:19px;accent-color:var(--violet);flex:none}
 .checkbox:has(:focus-visible){outline:2px solid #007695;outline-offset:5px}
 #log .split{row-gap:22px}
@@ -376,6 +388,14 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
 @media(min-width:941px) and (max-height:830px){.lab{padding-block:16px}.lab .field{margin-top:9px}#plate{margin-top:10px}#plate td{padding-block:5px;height:67px}.totals{margin:8px 0 4px}#change{min-height:0}.lab .checkbox{margin-top:9px}#log .checkbox{padding-block:3px}}
 @media(min-width:941px) and (min-height:705px) and (max-height:790px){.lab.hold{position:sticky;top:62px}}
 @media(max-width:520px){#plate th:first-child{width:3.4em}#plate th:first-child,#plate tbody th small{font-size:13px}.lab .caption{font-size:14px}.tokens{max-width:45px}#plate tr>*[data-in]{box-sizing:border-box}.lab .totals{margin-top:10px}#change{font-size:15px;padding:9px}.lab .field{margin-top:11px}.lab #plate{margin-top:10px}.lab .checkbox{margin-top:8px}.hold h2 br{display:none}.stats .pair{width:calc(100% - 34px)}.bars div{font-size:14px}.axis{font-size:12px}.constellation h3{font-size:18px}.pairs{margin:14px 0}.scopefoot .scale{white-space:nowrap}}
+@media(max-width:383px){.new-note{display:none}.lab .compare-row a{font-size:14px}}
+@media(max-width:383px) and (max-height:710px){
+ #desk{scroll-margin-top:-22px;padding-block:10px}
+ #desk .field{margin-top:5px}
+ #desk #change{line-height:1.56;padding:7px 10px}
+ #desk .checkbox{margin-top:6px}
+ #desk .totals{margin-top:5px}
+}
 @media(max-width:370px){#plate th:first-child{width:3.23em}.tokens{max-width:36px}.stats{grid-template-columns:88px 1fr}.barname small{font-size:12px}.stats .pair{width:calc(100% - 32px)}.axis{font-size:11px}.tools button{padding-inline:2px}.constellation h3{font-size:17px}.lab .caption{font-size:13px}.lab #plate th{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.choices input:checked+span{border:3px solid Highlight}.dot{border-width:1px}[data-in] .dot{text-decoration:underline;border-width:2px}.bars span{background:CanvasText!important}.bars div+div span{border:2px dashed CanvasText;background:none!important}#sky,.pairs svg{forced-color-adjust:none}}
@@ -585,7 +605,7 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
         <p><strong>先看四分起报。</strong>第一行的八对图里有五对过了线。第二行只有一对，编号 11。把门槛降到<strong>三分</strong>，看看多出来的五张报告里，谁有目标，谁只是看着像。</p>
 
       </div>
-      <figure id="desk" class="lab hold" aria-labelledby="desktitle">
+      <figure id="desk" tabindex="-1" class="lab hold" aria-labelledby="desktitle">
         <div class="resetrow">
           <div><div class="labnum">教学模拟　/　每个编号是一对图</div><h3 id="desktitle">值班员的 20 条记录</h3></div>
           <button class="onlyjs smallbtn" id="resetdesk" type="button">复原</button>
@@ -618,18 +638,28 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
           <div><dt>正确排除</dt><dd><b id="pass">11</b><span>/ 12</span></dd></div>
         </dl>
         <div role="status" aria-atomic="true" id="change">交出 6 份报告。找到 5 处真移动，另有 1 份误报。三分那列里，还藏着两个目标。</div>
-        <label class="checkbox onlyjs js-flex"><input id="newlook" type="checkbox">再给他一帧，看看新评分</label>
+        <div class="compare-row onlyjs js-flex">
+          <label class="checkbox"><input id="newlook" type="checkbox"><span>再给他一帧<span class="new-note">，看看新评分</span></span></label>
+          <a href="#better" id="resumeText" hidden>回到讲解 ↓</a>
+        </div>
       </figure>
       <div class="prose follow">
         <h3>四份误报，该除以十一，还是十二？</h3>
         <p>03、14 进队了。两处真移动原来只得三分，终于有人看它们了。08、16、19 也进队了。它们同样得三分，却全是空片。</p>
-        <p>门槛从四分降到三分。原来找回 <strong>5 / 8</strong>，现在是 <strong>7 / 8</strong>。这叫<strong>命中率</strong>，只看真正有目标的八对图。原来误报 <strong>1 / 12</strong>，现在是 <strong>4 / 12</strong>。这叫<strong>误报率</strong>，只看没有目标的十二对图。</p>
-        <p>如果你坐在复核员的位置，会更关心 <strong>4 / 11</strong>。手上这十一份报告里，四份白忙了。分子还是那四张，问的事情已经变了。</p>
+        <p>门槛从四分降到三分。原来找回 <strong><span class="frac">5 / 8</span></strong>，现在是 <strong><span class="frac">7 / 8</span></strong>。这叫<strong>命中率</strong>，只看真正有目标的八对图。原来误报 <strong><span class="frac">1 / 12</span></strong>，现在是 <strong><span class="frac">4 / 12</span></strong>。这叫<strong>误报率</strong>，只看没有目标的十二对图。</p>
+        <p>如果你坐在复核员的位置，会更关心 <strong><span class="frac">4 / 11</span></strong>。手上这十一份报告里，四份白忙了。分子还是那四张，问的事情已经变了。</p>
+        <figure class="denoms" aria-labelledby="denoms-title">
+          <figcaption id="denoms-title">只看三分起报。每行开头是同样的四份误报。把它们留下，看看跟在后面的编号换成了谁。</figcaption>
+          <div class="unit">所有空片里，误报占多少？<b>4 / 12</b></div>
+          <div class="tray" role="img" aria-label="误报的是 08、11、16、19。再放进八对正确排除的空片，合计十二对。"><span class="wrong">08</span><span class="wrong">11</span><span class="wrong">16</span><span class="wrong">19</span><span>02</span><span>05</span><span>06</span><span>10</span><span>13</span><span>15</span><span>17</span><span>20</span></div>
+          <div class="unit">交来的报告里，误报占多少？<b>4 / 11</b></div>
+          <div class="tray" role="img" aria-label="仍是 08、11、16、19 这四份误报。这次和七份命中放在一起，合计十一份。"><span class="wrong">08</span><span class="wrong">11</span><span class="wrong">16</span><span class="wrong">19</span><span class="right">01</span><span class="right">03</span><span class="right">04</span><span class="right">09</span><span class="right">12</span><span class="right">14</span><span class="right">18</span></div>
+        </figure>
       </div>
     </div>
-    <div class="measure prose" id="better" style="margin-top:clamp(38px,5vw,78px)">
+    <div class="measure prose" id="better" tabindex="-1" style="margin-top:clamp(38px,5vw,78px)">
       <h2>还有另一种办法，<br>也能找到七处</h2>
-      <p>让门槛回到四分。给值班员看第三帧。假设 03 和 14 那两个点又沿原来的方向走了一步，他把这两对从三分改成四分。其余评分都没动。<span class="onlyjs">你可以回到<a href="#desk">记录表</a>，勾选“再给他一帧”试试。</span></p>
+      <p>让门槛回到四分。给值班员看第三帧。假设 03 和 14 那两个点又沿原来的方向走了一步，他把这两对从三分改成四分。其余评分都没动。<span class="onlyjs"><a id="tryFrame" href="#desk">在表上切到四分起报，加看一帧 ↑</a></span></p>
       <p>现在也找回了七处。可这一次，复核员只收到了<strong>一份</strong>误报。复核员打开的报告从十一份减到了八份。</p>
       <p>头一次，同一摞记录原封不动，只改了几分算“有”。这条线叫<strong>判断标准</strong>，也就是报告门槛。第二次，两张原本和空片混在一起的真目标得了更高的分。在<strong>同样只误报一张</strong>的条件下，新记录能多认出两张。这份记录把两类图分得更开了。</p>
       <p>心理学家把分开两类情况的本领叫<strong>辨别力</strong>。人在噪声里找信号，既要取得能分辨的线索，又要决定线索有多强才肯报。把这两件事拆开研究，就是<a href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/sdt/sdt.html">信号检测论</a>的一个出发点。</p>
@@ -749,7 +779,7 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
     <div class="ordinal">04　/　回到那片天</div>
     <h2 id="returntitle">留一小段时间，<br>看那些没交上来的东西</h2>
     <p>现在轮到你接管观测室。只给你一叠志愿者交来的候选清单。最后确认了多少，误报了多少，都有回音。能从这叠纸上找出谁最少漏报吗？</p>
-    <p>假设有人交来了 20 份报告，16 份得到确认。没报的那堆图里，假如还藏着 4 个目标，他就找回了 16 / 20。假如藏着 16 个，他就只找回了 16 / 32。<strong>从八成到一半，桌上的报告一张都没变。</strong></p>
+    <p>假设有人交来了 20 份报告，16 份得到确认。没报的那堆图里，假如还藏着 4 个目标，他就找回了 <span class="frac">16 / 20</span>。假如藏着 16 个，他就只找回了 <span class="frac">16 / 32</span>。<strong>从八成到一半，桌上的报告一张都没变。</strong></p>
     <p>你得看看那些被人点开、停了一会儿、又关掉的图。可以从<strong>没报的图</strong>里随机抽一批，和报上来的图一起交给不知道原判断的人，去查跨度更长的观测记录。另一个办法是在练习中悄悄混入答案已知的图，连空片也放进去。抽查帮你发现原来无从得知的遗漏，练习让几个人有机会在相同条件下比较。练习太容易，或目标多得反常，都可能高估真实表现。</p>
     <details id="second-eye">
       <summary>再请一位同伴复核，能捞回几处？</summary>
@@ -811,9 +841,9 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
         </fieldset>
         <fieldset>
           <legend><span class="tag">03</span> 两名维修员听同一批录音。20 段确有异响，80 段正常。小周报了 24 段，报对 16 段。小唐报了 20 段，报对 12 段。只看这批录音，哪句对？</legend>
-          <label class="option"><input type="radio" name="q3" value="A"><span>A　两人误报率分别为 8 / 24 和 8 / 20，小周更低。</span></label>
+          <label class="option"><input type="radio" name="q3" value="A"><span>A　两人误报率分别为 <span class="frac">8 / 24</span> 和 <span class="frac">8 / 20</span>，小周更低。</span></label>
           <label class="option"><input type="radio" name="q3" value="B"><span>B　小周多报四段，因此他一定只是把报告标准放宽了。</span></label>
-          <label class="option"><input type="radio" name="q3" value="C"><span>C　两人误报率均为 8 / 80，小周在同等误报率下多找对四段。</span></label>
+          <label class="option"><input type="radio" name="q3" value="C"><span>C　两人误报率均为 <span class="frac">8 / 80</span>，小周在同等误报率下多找对四段。</span></label>
           <div hidden class="feedback" id="fb3"></div>
         </fieldset>
         <div class="onlyjs js-flex actions">
@@ -825,7 +855,7 @@ code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
           <details><summary>作答后核对三题</summary><div class="foldbody">
             <p>第一题选 B。降低门槛只会保留和增加报告，原来过线的仍然过线。</p>
             <p>第二题选 A。同一批评分只移动门槛也能出现这种组合。还要查停止时间、改答和辨别力。</p>
-            <p>第三题选 C。误报率的分母都是 80 段正常录音。两人均误报 8 段，小周的命中率为 16 / 20，小唐为 12 / 20，比较只限这批。</p>
+            <p>第三题选 C。误报率的分母都是 80 段正常录音。两人均误报 8 段，小周的命中率为 <span class="frac">16 / 20</span>，小唐为 <span class="frac">12 / 20</span>，比较只限这批。</p>
           </div></details>
         </div>
       </form>
@@ -992,9 +1022,9 @@ function displayLog(){
   get('hit').textContent=h;get('miss').textContent=8-h;get('false').textContent=f;get('pass').textContent=12-f;
   const usual=[
     '连一分的也报了，没漏一个，十二对空片也全进了队。',
-    '07 也进队了。目标一个不漏，仍有七对空片要查。',
+    '07 号也进队了。目标一个不漏，仍有七对空片要查。',
     '比原来四分起报多交五份。03、14 是真目标，08、16、19 是误报。',
-    '11 是唯一的误报。三分那列里，还藏着两个目标。',
+    '唯一的误报是 11 号。三分那列里，还藏着两个目标。',
     '没误报一张，代价是五个真目标也被留下了。',
     '没人白跑一趟，也没找回任何目标。没有报告，不能计算报告里的误报占比。'
   ];
@@ -1002,7 +1032,7 @@ function displayLog(){
     '两张评分变了，但所有图照样全报。单看这份名单发现不了改进。',
     '03、14 原先也超过两分。改评分后，名单没变。',
     '03、14 从三分升为四分。在三分就上报的规则下，这两张原本就在名单里。',
-    '03、14 升到了四分。和原来四分起报相比，多找回两个，误报的还是 11。',
+    '03 和 14 号升到四分，找回两个。唯一的误报仍是 11 号。',
     '03、14 虽然升到了四分，仍然进不了五分名单。',
     '即使有了新线索，一张都不报，仍会漏掉全部八个目标。'
   ];
@@ -1011,6 +1041,12 @@ function displayLog(){
 cuts.forEach(el=>el.addEventListener('change',displayLog));
 check.addEventListener('change',displayLog);
 get('resetdesk').onclick=()=>{cuts[3].checked=true;check.checked=false;displayLog()};
+get('tryFrame').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  cuts[3].checked=true;check.checked=true;
+  get('resumeText').hidden=false;
+  displayLog();
+});
 displayLog();
 
 const picker=get('rowpick'),other=get('otherrow');
@@ -1057,7 +1093,7 @@ const reasons=[
     '03 和 14 原来三分，正好能从漏报变成命中。','', '像 08 这样的三分空片会跟着过线。'],
   ['标准一抬高，边缘位置的真、假目标都会少报。这就足以产生一升一降。还要看搜索时间、允许改答的结果等，才能分辨不同原因。',
     '', '只看漏报，忽略了空片也更少被报。','少报一些本来就能减少误报，哪怕辨别力没变。'],
-  ['小周误报 24 − 16 = 8 段，小唐误报 20 − 12 = 8 段。分母都是 80 段正常录音。命中率分别是 16 / 20 和 12 / 20。只凭这一批还不能断定谁一直更强。',
+  ['小周误报 24 − 16 = 8 段，小唐误报 20 − 12 = 8 段。分母都是 80 段正常录音。命中率分别是 16 / 20 和 12 / 20。只凭这一批还不能断定谁一直更强。',
     '你算的是各自报告里有多少是误报。','多报四段是结果，两人的评分过程还不知道。','']
 ];
 let reviewed=false;
