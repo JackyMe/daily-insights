@@ -18,16 +18,42 @@ const walk=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?wal
 function check(ok,msg){if(!ok)throw new Error(msg)}
 // 从正式文章小标题、题库和专题章纲补全查找线索，不把备选题当作已刊作品。
 const source = localLinks(read('选题库.md'));
+// 索引与网页共用原文。把每段的链接起点、长度和去向留给网页渲染。
+function passage(body){
+ const refs=[];
+ let text='',start=0;
+ body=body.replaceAll('**','').replace(/^[\s·]+|[\s·]+$/g,'');
+ for(const m of body.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g)){
+  text+=body.slice(start,m.index);
+  refs.push([text.length,m[1].length,m[2]]);
+  text+=m[1];
+  start=m.index+m[0].length;
+ }
+ text+=body.slice(start);
+ check(!text.includes(']('),'选题里有未识别的链接 '+text);
+ return {text,...(refs.length?{refs}:{})};
+}
 const topics = [];
 let field='';
-for (const line of source.split('\n')) {
- if (/^#{2,3} /.test(line)) field=line.replace(/^#+ /,'').split(' · ')[0];
+for(const line of source.split('\n')){
+ if(/^#{2,3} /.test(line))field=line.replace(/^#+ /,'').split(' · ')[0];
  const row=line.match(/^\| ([A-Z]\d+) \| (.*?) \| (.*?) \| (.*?) \|$/);
- if (!row) continue;
- const [,id,title,note]=row;
- const file=note.match(/\]\(((?:作品|专题)\/[^)#]+\.html)\)/)?.[1];
- const text=note.replace(/\[[^\]]*\]\([^)]+\)/g,'').replaceAll('**','').trim();
- topics.push({id,field,title,text,file});
+ if(!row)continue;
+ const [,id,title,note]=row,extra=[],jumps=[];
+ let file;
+ const body=note.replace(/\[([^\]]+)\]\(((?:作品|专题)\/[^)]+)\)/g,(_,label,f)=>{
+  if(f.includes('#'))jumps.push({title:label,file:f});
+  else file=f;
+  return '';
+ }).replace(/\[([^\]]+)\]\(#([a-z0-9-]+)\)/g,(_,label,anchor)=>{
+  // 表格里的附注就在本条下展开。离线读者不必跳到另一份 Markdown 文件找位置。
+  const section=source.split('<a id="'+anchor+'"></a>')[1]?.split(/<a id=|^#{1,3} /m)[0].trim();
+  check(section?.startsWith('**'+id+'　'),'选题附注缺失或编号不符 '+id);
+  const [heading,...paragraphs]=section.split(/\n\s*\n/);
+  extra.push({label,heading:heading.replaceAll('**','').slice(id.length).trim(),parts:paragraphs.map(passage)});
+  return '';
+ });
+ topics.push({id,field,title,file,...passage(body),...(extra.length?{extra}:{}),...(jumps.length?{jumps}:{})});
 }
 check(topics.length&&new Set(topics.map(t=>t.id)).size===topics.length,'检查选题编号是否重复或缺失');
 const keywords={
@@ -116,7 +142,13 @@ for(const seriesItem of rows.filter(r=>r.kind==='专题')){
 }
 
 const files=new Set(rows.flatMap(r=>[r.file,...(r.links||[]).map(l=>l.file)]));
-for(const t of topics)if(t.file)check(files.has(t.file),'选题关联了没有入口的作品 '+t.id);
+for(const t of topics){
+ if(t.file)check(files.has(t.file),'选题关联了没有入口的作品 '+t.id);
+ for(const j of t.jumps||[]){
+  const [f,id]=j.file.split('#');
+  check(files.has(f)&&read(f).includes('id="'+id+'"'),'选题链接的段落不存在 '+t.id);
+ }
+}
 check(files.size===rows.reduce((n,r)=>n+1+(r.links||[]).length,0),'专题或章节重复');
 const data=JSON.stringify({rows,topics,plan}).replaceAll('<','\\u003c');
 const fallback=rows.map(r=>[r,...(r.links||[])].map(t=>'<li><a href="'+esc(t.file)+'">'+esc(t.title)+'</a></li>').join('')).join('\n');

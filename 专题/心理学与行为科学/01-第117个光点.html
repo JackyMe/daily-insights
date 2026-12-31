@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 117 个光点 ｜ 漏报少了，眼力就更好了吗？ · 心理学与行为科学 01</title>
+<style>
+:root{--ink:#221f35;--dim:#5f5a70;--hot:#a13918;--violet:#5235ae;--haze:#e8e4fc;--paper:#fcfbf8;--hair:#d7d3df;--night:#161731;--sun:#ffd599;--number:"SFMono-Regular",Consolas,Menlo,monospace;--title:"Iowan Old Style",Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.92 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+body,h1,h2,h3,p,figure,blockquote,ul,ol,dd{margin:0}
+a{color:var(--violet);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button,summary,label,select{cursor:pointer;touch-action:manipulation}
+button{border:1px solid currentColor;background:transparent;padding:.45em .82em;line-height:1.45;border-radius:7px}
+:focus-visible{outline:3px solid #007695;outline-offset:4px}
+.dark :focus-visible,.scope :focus-visible{outline-color:var(--sun)}
+[hidden],.onlyjs{display:none!important}
+.live .onlyjs{display:revert!important}
+.live .js-flex{display:flex!important}
+.live .js-grid{display:grid!important}
+.live .hidejs,.live .onlyjs[hidden]{display:none!important}
+.skip,.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;top:8px;left:15px;background:white;width:auto;height:auto;padding:.45em 1em;z-index:99}
+::selection{background:#ffda98;color:#17142c}
+.wrap{width:min(91%,1296px);margin-inline:auto}
+.measure{width:min(89%,37em);margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:12;background:#f5f2ff;border-bottom:1px solid #2923402b;font-size:15px;line-height:1.55}
+.nav{min-height:61px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav a,.paths a{color:inherit;text-decoration:none}
+.nav a:hover,.paths a:hover{text-decoration:underline}
+.navlinks,.brand,.jump,.tiny,.legend,.resetrow,.stagefoot,.key,.tools{display:flex;align-items:center}
+.navlinks{gap:clamp(14px,2.4vw,36px)}
+.brand{font-weight:650;gap:9px}
+.brand svg{width:33px;height:27px}
+.indexlink{display:flex;align-items:center;gap:7px}
+.cover{background:#e5dffd;color:#201935;position:relative;isolation:isolate;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 66% 120% at 88% 60%,#b7acf6 0%,transparent 81%),linear-gradient(125deg,#f8f0ff 0%,transparent 66%)}
+.orbits{position:absolute;z-index:-1;width:100%;height:100%;inset:0;pointer-events:none}
+.opening{display:grid;grid-template-columns: .88fr 1.25fr;gap:clamp(35px,5.3vw,86px);align-items:center;padding-block:clamp(44px,5.3vw,84px) clamp(51px,5.7vw,92px)}
+.kicker,.ordinal,.labnum{font:650 14px/1.55 system-ui,"PingFang SC",sans-serif;letter-spacing:.11em;color:var(--violet)}
+.kicker{display:flex;align-items:center;gap:13px}
+.kicker:before{content:"";width:28px;flex:none;height:2px;background:currentColor}
+h1{font:700 clamp(50px,5.35vw,80px)/1.27 var(--title);letter-spacing:-.045em;margin:12px 0 14px;white-space:nowrap}
+h1 em{font:italic 500 1.52em/.99 Georgia,serif;letter-spacing:-.067em;margin-right:.08em;color:#52329e}
+.tagline{font:650 clamp(21px,1.89vw,30px)/1.55 var(--title);letter-spacing:.008em}
+.intro{max-width:24em;margin:24px 0 16px;line-height:1.87}
+.prompt{max-width:23em;line-height:1.8}
+.jump{width:max-content;gap:13px;color:#452490;font-weight:650;font-size:16px;margin-top:30px;text-decoration:none}
+.jump:after{content:'↓';font:22px/1 var(--number)}
+.jump:hover{color:#231551;text-decoration:underline}
+.scope{margin:0;border-radius:16px;position:relative;background:#14142d;color:#faf8ff;border:1px solid #463d68;box-shadow:0 27px 52px -25px #38296977,0 4px 9px -4px #38296966;overflow:hidden}
+.scopehead,.scopefoot{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;line-height:1.5}
+.scopehead{padding:14px 20px;border-bottom:1px solid #bbb0f84f;color:#ddd9f6}
+.instrument{display:flex;align-items:center;gap:9px;font-weight:600}
+.instrument svg{width:20px;height:20px}
+.frame{font-variant-numeric:tabular-nums;color:var(--sun)}
+.chart-hold{position:relative;overflow:hidden;background:#101427}
+#sky{width:100%;display:block;aspect-ratio:3/2}
+#pick{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;border:0;border-radius:0;cursor:crosshair}
+#pick:focus-visible{outline:3px solid var(--sun);outline-offset:-5px}
+#probe{pointer-events:none;position:absolute;width:28px;height:28px;border-radius:50%;border:2px dashed #fbd18d;transform:translate(-50%,-50%)}
+#guide{font-size:14px;line-height:1.48;position:absolute;left:20px;bottom:17px;max-width:calc(100% - 40px);background:#161731eb;color:#fdfaff;padding:5px 9px;border-radius:4px;pointer-events:none}
+#pick:not(:focus-visible)~#guide{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#probe:not([hidden])[data-bottom]~#guide{bottom:auto;top:10px}
+#probe[data-wrong]{border-color:#ffb7aa}
+.mounts{position:absolute;inset:13px;pointer-events:none;--c:linear-gradient(#f9f5ffb3,#f9f5ffb3);background:var(--c) top left/13px 1px,var(--c) top left/1px 13px,var(--c) bottom left/13px 1px,var(--c) bottom left/1px 13px,var(--c) top right/13px 1px,var(--c) top right/1px 13px,var(--c) bottom right/13px 1px,var(--c) bottom right/1px 13px;background-repeat:no-repeat}
+.tools{padding:14px 18px;gap:8px;border-block:1px solid #b4acf238;flex-wrap:wrap}
+.tools button{display:inline-flex;gap:.36em;justify-content:center;align-items:center;min-height:43px;border:1px solid #ada6e06b;background:#242342;color:#f8f5ff;padding:8px clamp(10px,.95vw,17px);font-weight:520;font-size:15px}
+.tools button svg{width:16px;height:16px;fill:currentColor}
+.tools button:first-child{background:#ffda98;color:#2c1f20;font-weight:660;border-color:#ffda98}
+.tools button:last-child{margin-left:auto;background:transparent;border-color:transparent;color:#dedaf8}
+.tools button:hover,.tools button[aria-pressed=true]{border-color:#fefbff;background:#534582;color:white}
+.tools button:first-child:hover,.tools button:first-child[aria-pressed=true]{color:#251833;background:#ffe7bf;border-color:#ffe7bf}
+.scopefoot{padding:11px 20px 13px;color:#d1cde3;min-height:48px}
+.scopefoot a,.dark a{color:inherit}
+.scale{flex:none;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.ruler{height:7px;border:solid #efecff;border-width:0 1px 1px;display:inline-block}
+#revealtext{padding:0 20px 15px;line-height:1.68;font-size:16px;color:var(--sun)}
+.opening article,.opening figure,.split>*{min-width:0}
+h2,h3{font-family:var(--title);text-wrap:pretty}
+h2{font-size:clamp(30px,3.05vw,44px);line-height:1.38;letter-spacing:-.025em;margin:12px 0 24px}
+h3{font-size:clamp(21px,1.85vw,27px);line-height:1.5;margin:1.65em 0 .5em}
+.prose p+p,.prose details+p,.prose details+details,.prose figure+p{margin-top:1em}
+.prose p{max-width:37em}
+.prose strong{font-weight:680}
+.descent{padding:clamp(56px,6.2vw,96px) 0}
+.lead:first-letter{font:600 2.95em/1.16 var(--title);float:left;color:var(--violet);margin:.07em .13em 0 0}
+.dropquote{border-left:3px solid #825fd4;padding:2px 0 2px 1.15em;margin:1.5em 0;font:600 clamp(19px,1.7vw,24px)/1.75 var(--title)}
+.dropquote div+div{margin-top:.44em}
+.side,.source,.caption,figcaption,.note,.aside{font:16px/1.78 system-ui,"PingFang SC",sans-serif;color:var(--dim)}
+.side{margin-top:22px}
+.strip{padding:clamp(58px,6vw,95px) 0;background:#efedf8;border-block:1px solid #ddd7ee}
+.split{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.27fr);gap:clamp(36px,6vw,94px);align-items:start}
+.wide{width:min(90%,1180px);margin-inline:auto}
+.hold{position:sticky;top:78px}
+.lab{background:var(--paper);border:1px solid #d2cbe2;border-radius:14px;padding:clamp(20px,2.3vw,34px);box-shadow:0 12px 33px -20px #493b7452}
+.lab+.prose{margin-top:28px}
+.labnum{font-size:13px;letter-spacing:.07em}
+.lab h3{font:670 clamp(21px,1.75vw,25px)/1.45 system-ui,"PingFang SC",sans-serif;margin:5px 0 0}
+.resetrow{justify-content:space-between;gap:10px}
+.smallbtn{padding:7px 9px;font-size:15px;min-height:39px;color:#55359d;border-color:transparent;text-decoration:underline;text-underline-offset:4px;flex:none}
+.smallbtn:hover{background:var(--haze)}
+.field{padding:0;border:0;min-width:0;margin:17px 0 0}
+.field legend{padding:0;font-size:16px;font-weight:640;margin-bottom:7px;line-height:1.5}
+.choices{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.choices label{position:relative;min-width:0}
+.choices input{position:absolute;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.choices span{display:flex;justify-content:center;align-items:center;border:1px solid #cac4d7;border-radius:6px;min-height:43px;background:white;font-size:16px;line-height:1.3;font-weight:560}
+.choices input:checked+span{background:#5234ac;border-color:#5234ac;color:white}
+.choices input:focus-visible+span{outline:3px solid #007695;outline-offset:3px}
+.choices input:hover+span{border-color:var(--violet)}
+#plate{width:100%;table-layout:fixed;border-spacing:0;margin-top:15px;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+#plate th,#plate td{padding:8px 3px;text-align:center;border-bottom:1px solid #e2deeb;vertical-align:middle}
+#plate thead th{font-weight:500;color:var(--dim);padding-block:6px}
+#plate th:first-child{width:4.2em;padding-left:0;text-align:left}
+#plate tbody th{font-weight:630}
+#plate th small{display:block;font-weight:450;font-size:14px;color:var(--dim);margin-top:2px}
+#plate tr>*[data-in]{background:#ece8fb}
+#plate tr>*.edge{box-shadow:inset 2px 0 #6f51c8}
+#plate thead th[data-in]{color:#493198;font-weight:660}
+#plate td{height:74px}
+.tokens{display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:4px}
+.dot{display:grid;place-items:center;font:550 13px/1 var(--number);width:24px;height:24px;color:#584879;border:1px solid #aaa0c2;border-radius:50%;background:transparent}
+[data-in] .dot{color:white;border-color:#5138a7;background:#5138a7}
+#plate tr+tr .dot{border-radius:4px}
+#plate tr+tr [data-in] .dot{border-color:var(--hot);background:var(--hot)}
+.live .arrow-up{font-weight:700;box-shadow:0 0 0 2px white,0 0 0 3px currentColor}
+.live [data-in] .arrow-up{outline:1px dashed #291749;outline-offset:2px}
+.lab .caption{font-size:15px;margin-top:8px;line-height:1.55}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:16px 0 8px}
+.totals dt{font-size:15px;font-weight:580}
+.totals dd{font:600 clamp(22px,2.45vw,32px)/1.4 var(--number);letter-spacing:-.045em}
+.totals dd span{font:500 15px/1.5 var(--number);letter-spacing:0;color:var(--dim);margin-left:3px}
+.totals div:first-child{color:var(--violet)}
+.totals div:nth-child(3){color:var(--hot)}
+#change{background:#f1eef9;padding:10px 14px;border-left:3px solid var(--violet);font-size:16px;line-height:1.72;min-height:4.8em;margin-top:10px}
+.checkbox{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:15px;font-size:16px;line-height:1.5;min-height:32px}
+.checkbox input{width:19px;height:19px;accent-color:var(--violet);flex:none}
+.checkbox:has(:focus-visible){outline:2px solid #007695;outline-offset:5px}
+#log .split{row-gap:22px}
+#log .follow h3{margin-top:0}
+@media(min-width:941px){#log .split{grid-template-rows:auto auto;row-gap:32px}#desk{grid-column:2;grid-row:1/span 2}#log .follow{grid-column:1;grid-row:2}}
+@media(min-width:941px) and (max-height:810px){.opening{padding-block:30px 41px}.scope{width:min(100%,max(530px,calc(150svh - 425px)));justify-self:center}.topbar .nav{min-height:55px}.cover .intro{margin-top:14px}}
+
+aside.inset{margin:28px 0 0;padding:0 0 0 20px;border-left:2px solid #bcb2dd;font-size:16px;line-height:1.82}
+aside.inset h3{font-family:inherit;font-size:17px;margin:0 0 .35em}
+details{border:1px solid var(--hair);border-radius:10px;background:#fff;font-size:17px;line-height:1.82;margin-top:25px}
+summary{list-style:none;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;font-weight:630;color:#473385;line-height:1.58;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-weight:450;font-size:21px;line-height:1.4}
+details[open]>summary:after{content:"−"}
+summary:hover{background:#f3f0ff;border-radius:9px}
+.foldbody{padding:4px 21px 23px}
+.foldbody p+p{margin-top:.8em}
+.foldbody h3{font:650 18px/1.6 system-ui;margin:1.4em 0 .6em}
+details .caption{margin-top:12px}
+.roc{display:block;width:min(100%,500px);margin:16px auto 0}
+.key{justify-content:center;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:600}
+.key b{color:#5235ae}
+.key strong{color:var(--hot)}
+.case{padding:clamp(54px,6.5vw,94px) 0}
+.case .split{grid-template-columns:1.11fr .89fr;gap:clamp(30px,5vw,88px)}
+.case .measure{margin-top:50px}
+.evidence{border-top:2px solid var(--ink);border-bottom:1px solid var(--hair);padding:24px 0;margin-block:8px 0}
+.evidence h3{margin:0 0 10px}
+.evidence .legend{gap:20px;font-size:15px;line-height:1.5;margin:9px 0 25px}
+.blockA,.blockB{display:inline-block;width:12px;height:12px;margin-right:7px;background:#8579b5}
+.blockB{background:#402489}
+.stats{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:17px 18px}
+.barname{font-weight:660;line-height:1.4}
+.barname small{display:block;font-size:14px;font-weight:450;color:var(--dim);margin-top:4px}
+.bars{border-left:1px solid #777286;position:relative}
+.bars:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),#e4e0e9 calc(20% - 1px),#e4e0e9 20%);z-index:-1}
+.bars div{display:flex;align-items:center;gap:7px;padding:2px 0;font:600 16px/1.6 var(--number);white-space:nowrap}
+.bars span{display:block;flex:none;width:var(--n);height:15px;background:#8579b5}
+.bars div+div span{background:#402489}
+.stats .pair{width:calc(100% - 48px)}
+.stats .pair strong{font-weight:560}
+.axis{display:flex;justify-content:space-between;font:14px/1.6 var(--number);color:#676072;margin:3px 0 0 1px}.axis span{flex:none;width:0;display:flex;justify-content:center;white-space:nowrap}
+.evidence figcaption{margin-top:15px}
+.dark{background:#201d39;color:#fbf8ff;padding:clamp(60px,6vw,90px) 0}
+.dark .ordinal{color:#c5b4ff}
+.dark h2{margin-bottom:20px}
+.dark .caption,.dark figcaption{color:#d5cfe8}
+.dark strong{color:var(--sun)}
+.dark .split{grid-template-columns:1fr 1.1fr;align-items:center;gap:5.3%}
+.constellation{background:#2c2849;padding:25px 29px 26px;border-radius:12px;border:1px solid #524b70}
+.constellation h3{font:650 21px/1.5 system-ui;margin:0}
+.constellation .big{font:400 clamp(44px,4.7vw,70px)/1 Georgia,serif;color:#d4c5ff;letter-spacing:-.04em}
+.big small{font-size:55%;color:#ebe5ff;letter-spacing:0}
+.constellation svg{width:100%;display:block;margin:12px 0}
+.leg{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;color:var(--dim);font-size:15px}
+.leg b{color:var(--violet)}
+.leg b+b{color:var(--hot)}
+.pairs{margin:20px 0;padding:22px 20px 20px;background:#faf8ff;color:var(--ink);border-radius:8px}
+.pairs h4{margin:0 0 4px;font-size:17px;line-height:1.5}
+.dark details{background:#292445;border-color:#5e567c}
+.dark summary{color:#ede8ff}
+.dark summary:hover{background:#3c345e}
+.dark .foldbody{color:#ece8fa;font-size:16px}
+.dark .explore{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;margin-top:12px}
+.explore select{font-size:15px;background:#faf9ff;color:var(--ink);padding:9px;border-radius:6px;max-width:100%;width:100%;min-width:0;line-height:1.5}
+.explore output{grid-column:1/-1;font-size:16px}
+.ghost{min-height:42px;padding:.4em .7em;color:#f6f3ff;border-color:#978abb;font-size:15px;background:#40385f}
+.ghost:hover{background:#574782}
+.sourcenote{font-size:15px;line-height:1.74;color:#d4ccea;margin-top:13px}
+.sourcebox{margin-top:32px}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.downloads button,.softbtn{border:1px solid #bdb0eb;color:var(--violet);padding:9px 15px;font-size:16px;background:#f3f0ff;min-height:44px;font-weight:570}
+.downloads button:hover,.softbtn:hover{background:white;border-color:var(--violet)}
+.last{background:#eeeaf8;padding:clamp(54px,6.7vw,100px) 0}
+.quizgrid{display:grid;grid-template-columns:.7fr 1.4fr;gap:7%}
+.last form{min-width:0}
+.last fieldset{border:0;padding:0;margin:0;min-width:0}
+.last fieldset+fieldset{margin-top:36px;padding-top:0}
+.last legend{display:block;width:100%;font-size:18px;font-weight:640;line-height:1.8;padding:0;margin:0 0 12px}
+.tag{display:block;color:var(--violet);font:650 14px/1.6 var(--number);letter-spacing:.1em;margin-bottom:6px}
+.option{display:flex;align-items:flex-start;gap:10px;margin-top:7px;background:#fcfbff;border:1px solid #d9d5e5;padding:12px 14px;border-radius:8px;line-height:1.65;font-size:17px}
+.option input{width:18px;height:18px;flex:none;accent-color:var(--violet);margin:5px 2px 0 0}
+.option:has(input:checked){background:#f4f0ff;border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.option:hover{border-color:#6f6290}
+.option:has(input:focus-visible){outline:3px solid #007695;outline-offset:3px}
+.option input:focus-visible{outline:none}
+.feedback{margin-top:14px;line-height:1.75;font-size:17px;padding:12px 16px;background:#fff6e7;border-left:3px solid var(--hot)}
+.feedback.yes{background:#e2f2e9;border-color:#2d7251}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:30px}
+.actions button{min-height:46px;padding:10px 19px;font-size:16px;font-weight:650}
+.actions .check{background:var(--violet);color:white;border-color:var(--violet)}
+.actions .check:hover{background:#372275}
+.actions a{font-size:16px}
+#qsummary{scroll-margin-top:18px;padding:12px 16px;margin:0 0 18px;background:white;border-left:3px solid var(--violet);font-weight:600}
+.paths{display:flex;justify-content:space-between;gap:18px 36px;align-items:center;flex-wrap:wrap;padding:32px 0 45px;font-size:16px}
+.paths a:first-child{color:var(--violet);font-weight:650}
+code{font: .91em/1.55 var(--number);overflow-wrap:anywhere}
+@media (max-width:1210px){
+ .tokens{grid-template-columns:repeat(3,22px);gap:3px}
+ .dot{width:22px;height:22px;font-size:12px}
+ .tools{padding:12px;gap:6px}
+ .tools button{font-size:14px}
+ .opening{grid-template-columns:.87fr 1.21fr;gap:4%}
+}
+@media(max-width:1090px){
+ .tokens{grid-template-columns:repeat(2,24px);gap:4px}
+ .dot{width:24px;height:24px;font-size:13px}
+ .lab{padding:20px}
+ .tools button{padding:8px 9px}
+ .tools button svg{display:none}
+ .scopehead,.scopefoot{padding-inline:14px}
+ .opening{gap:3.5%}
+ .navlinks{gap:19px}
+ .split{gap:4%}
+ .intro{margin:20px 0 14px}
+ .jump{margin-top:16px}
+ .dark .split{grid-template-columns:1fr 1fr}
+ .constellation{padding:21px 22px}
+}
+@media(max-width:940px){
+ .opening,.split,.case .split,.dark .split,.quizgrid{grid-template-columns:1fr;gap:30px;width:min(90%,680px);margin-inline:auto}
+ .opening{padding:42px 0 45px;gap:25px}
+ h1{font-size:clamp(43px,8.5vw,68px)}
+ .intro,.prompt{max-width:100%}
+ .opening .intro{margin-block:14px 8px}
+ .jump{display:none}
+ .hold{position:static}
+ .nav{min-height:55px}
+ .navlinks{gap:15px}
+ .tokens{grid-template-columns:repeat(3,24px)}
+ .tools button{font-size:15px;padding:9px 14px}
+ .tools button svg{display:initial}
+ .scopehead,.scopefoot{padding-inline:17px}
+ .scope{box-shadow:0 18px 29px -18px #42387588}
+ .case .measure{margin-top:29px}
+ .case .split .evidence{grid-row:2}
+ .last h2{margin-bottom:9px}
+ .last .prose p+p{margin-top:.35em}
+ .wide{width:min(89%,680px)}
+ .quizgrid{width:100%}
+ .lab{padding:24px}
+ .sourcenote{font-size:16px}
+}
+@media(max-width:690px){
+ body{font-size:17px;line-height:1.86}
+ .navlinks{display:none}
+ .nav{font-size:14px;gap:7px}
+ .indexlink{gap:3px}
+ .nav .brand{gap:5px}
+ .nav .brand svg{width:27px}
+ .opening{padding:32px 0}
+ .scope{border-radius:12px}
+ .scopehead,.scopefoot{font-size:13px;padding:10px 12px}
+ .tools{justify-content:space-between;gap:6px;padding:11px 10px}
+ .tools button{flex:auto;min-height:42px;font-size:14px;padding:9px}
+ .tools button:last-child{margin:0}
+ .tokens{grid-template-columns:repeat(2,24px)}
+ .lab{padding:18px}
+ .tagline{font-size:21px}
+ .prose .lead:first-letter{font-size:2.85em}
+ .foldbody{padding:4px 16px 20px}
+ summary{padding:13px 16px}
+ .descent,.strip,.case,.dark,.last{padding-block:45px}
+ .dropquote{line-height:1.65;padding-left:.85em}
+ .constellation{padding:18px}
+ .totals{gap:2px}
+ .dark .explore{grid-template-columns:minmax(0,1fr)}
+ .stats{gap:12px}
+ .paths{display:grid;gap:12px}
+ h2{font-size:clamp(27px,6.5vw,33px);margin-bottom:17px}
+}
+@media(max-width:520px){
+ .tools{display:grid;grid-template-columns:repeat(6,1fr)}
+ .live .tools.js-flex{display:grid!important}
+ .tools button:first-child,.tools button:nth-child(2){grid-column:span 3}
+ .tools button:nth-child(n+3){grid-column:span 2}
+ .tools button{padding:7px 4px}
+ .wide,.measure,.opening,.split,.case .split,.dark .split{width:90%}
+ .lab{margin-inline:-2.5%;padding:17px 12px}
+ #plate th:first-child{width:3.5em}
+ #plate thead th{font-size:14px}
+ #plate th,#plate td{padding:6px 1px}
+ .tokens{grid-template-columns:repeat(2,20px);gap:4px 2px}
+ .dot{width:20px;height:20px;font-size:12px;letter-spacing:-.03em}
+ .totals dt{font-size:14px}
+ .totals dd{font-size:21px}
+ .totals dd span{font-size:13px}
+ .choices{gap:4px}
+ .choices span{font-size:14px;min-height:42px}
+ .tagline{font-size:20px}
+ .stagefoot,.scopefoot{align-items:flex-start}
+ .scopefoot{min-height:0;gap:5px}
+ .scopefoot span:first-child{font-size:13px}
+ .mounts{inset:7px}
+ .last legend{font-size:17px}
+ .option{padding:11px 10px;gap:8px;font-size:16px}
+ .option input{margin-top:4px}
+ .key{font-size:14px;gap:2px 10px}
+ .pairs{padding:14px 12px}
+ .labnum{letter-spacing:.02em}
+ .platewide{letter-spacing:0}
+ .scale{font-size:13px;gap:4px}
+ .instrument{gap:5px}
+ .instrument svg{width:18px}
+ .sourcenote{font-size:15px}
+}
+@media(max-width:425px){.live .hint-more.onlyjs{display:none!important}}
+@media(max-width:370px){
+ h1{font-size:39px}
+ .tagline{font-size:18px}
+ .brand svg{display:none}
+ .tools button{font-size:13px}
+ .lab h3{font-size:19px}
+ .tokens{grid-template-columns:repeat(2,17px);gap:4px 2px}
+ .dot{width:17px;height:17px;font-size:11px}
+ .totals dt{font-size:13px}
+ .totals dd{font-size:20px}
+ .totals dd span{font-size:12px}
+ .choices span{font-size:13px}
+ .scopehead{padding-inline:10px}
+ .scopehead,.scopefoot{font-size:12px}
+ .instrument svg{display:none}
+ .checkbox{font-size:15px}
+ #plate th:first-child{width:3.1em}
+ #plate td{padding-inline:0}
+ .stats{column-gap:8px}
+ .barname{font-size:16px}
+ .barname small{font-size:13px}
+}
+@media(max-height:790px){.hold:not(.short){position:static}}
+.tokens{display:flex;justify-content:center;flex-wrap:wrap;max-width:81px;margin-inline:auto}
+.dot{flex:none}
+#plate tr th{white-space:nowrap}
+#log .checkbox{padding-block:6px}
+#plate tbody th small{line-height:1.35}
+@media(min-width:941px) and (max-height:830px){.lab{padding-block:16px}.lab .field{margin-top:9px}#plate{margin-top:10px}#plate td{padding-block:5px;height:67px}.totals{margin:8px 0 4px}#change{min-height:0}.lab .checkbox{margin-top:9px}#log .checkbox{padding-block:3px}}
+@media(min-width:941px) and (min-height:705px) and (max-height:790px){.lab.hold{position:sticky;top:62px}}
+@media(max-width:520px){#plate th:first-child{width:3.4em}#plate th:first-child,#plate tbody th small{font-size:13px}.lab .caption{font-size:14px}.tokens{max-width:45px}#plate tr>*[data-in]{box-sizing:border-box}.lab .totals{margin-top:10px}#change{font-size:15px;padding:9px}.lab .field{margin-top:11px}.lab #plate{margin-top:10px}.lab .checkbox{margin-top:8px}.hold h2 br{display:none}.stats .pair{width:calc(100% - 34px)}.bars div{font-size:14px}.axis{font-size:12px}.constellation h3{font-size:18px}.pairs{margin:14px 0}.scopefoot .scale{white-space:nowrap}}
+@media(max-width:370px){#plate th:first-child{width:3.23em}.tokens{max-width:36px}.stats{grid-template-columns:88px 1fr}.barname small{font-size:12px}.stats .pair{width:calc(100% - 32px)}.axis{font-size:11px}.tools button{padding-inline:2px}.constellation h3{font-size:17px}.lab .caption{font-size:13px}.lab #plate th{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.choices input:checked+span{border:3px solid Highlight}.dot{border-width:1px}[data-in] .dot{text-decoration:underline;border-width:2px}.bars span{background:CanvasText!important}.bars div+div span{border:2px dashed CanvasText;background:none!important}#sky,.pairs svg{forced-color-adjust:none}}
+@media print{body{color:black;font-size:12pt}.opening,.split,.case .split,.dark .split,.quizgrid{display:block}.topbar,.tools,.live .tools.js-flex,.live .onlyjs,.onlyjs,.live .js-flex,.live .js-grid,.paths,.jump,.skip,.orbits,.actions{display:none!important}.hold{position:static}.lab,figure,fieldset{break-inside:avoid}.cover,.dark,.last,.strip,.constellation{background:white!important;color:black!important}.scope,.pairs,.bars,.dot{print-color-adjust:exact;-webkit-print-color-adjust:exact}.opening,.strip,.last,.dark,.case,.descent{padding-block:1.7em}.scope{max-width:28em;margin:2em auto}.dark *{color:black!important}.live .hidejs{display:block!important}}
+</style>
+</head>
+<body id="start">
+<a class="skip" href="#first">跳到正文</a>
+<header class="topbar">
+  <nav class="wrap nav" aria-label="阅读导航">
+    <a class="indexlink" href="../../阅读目录.html"><span aria-hidden="true">←</span> 阅读目录</a>
+    <div class="navlinks"><a href="#start">星图</a><a href="#log">值班记录</a><a href="#experiment">行李实验</a><a href="#wider">再查一层</a><a href="#quiz">自测</a></div>
+    <a class="brand" href="专题首页.html"><svg aria-hidden="true" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 14Q20-10 39 14Q20 38 1 14Z"/><circle cx="20" cy="14" r="9"/><circle cx="20" cy="14" r="4" fill="#593eb7" stroke="none"/><circle cx="22" cy="12" r="1.6" fill="white" stroke="none"/></svg>心理学与行为科学</a>
+  </nav>
+</header>
+<main>
+  <section class="cover" aria-labelledby="title">
+    <svg class="orbits" viewBox="0 0 1500 780" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#7050be" fill="none" stroke-opacity=".15">
+        <ellipse cx="1070" cy="385" rx="670" ry="607" transform="rotate(-28 1070 385)"/>
+        <ellipse cx="1070" cy="385" rx="685" ry="626" stroke-dasharray="1 7" transform="rotate(-28 1070 385)"/>
+        <ellipse cx="950" cy="197" rx="1090" ry="475" transform="rotate(-23 950 197)"/>
+        <ellipse cx="950" cy="197" rx="1090" ry="459" stroke-dasharray="2 7" transform="rotate(-23 950 197)"/>
+      </g>
+    </svg>
+    <div class="wrap opening">
+      <article>
+        <div class="kicker">第一章　感知与判断</div>
+        <h1 id="title">第 <em>117</em> 个光点</h1>
+        <div class="tagline">漏报少了，眼力就更好了吗？</div>
+        <p class="intro">吃过晚饭，罗莎·卡斯特罗打开电脑，翻看一小块夜空。她和另外几位志愿者注意到一个不起眼的光点。它挪了地方。</p>
+        <p class="prompt">现在把这片天交给你。来回切换两帧，看看哪一点动了。<strong>有几分把握，你才愿意报上去？</strong></p>
+        <a class="jump" href="#first">这份报告后来去了哪里</a>
+      </article>
+      <figure class="scope" aria-label="交替查看同一片天空">
+        <div class="scopehead"><span class="instrument"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1V8M12 16V23M1 12H8M16 12H23"/></svg>星图比对台<span class="onlyjs hint-more"> · 点选光点核对</span></span><span class="frame" id="frame">A　星表位置</span></div>
+        <div class="chart-hold">
+          <svg id="sky" role="img" aria-labelledby="skyTitle skyDesc" viewBox="0 0 450 300" xmlns="http://www.w3.org/2000/svg">
+            <title id="skyTitle">由 AllWISE 星表画出的 110 个红外光源</title>
+            <desc id="skyDesc">北在上，东在左。图宽 450 角秒。A 帧来自星表，B 帧仅按论文推算一个光点五年的位置变化。下文有位置说明。</desc>
+            <defs>
+              <radialGradient id="glow"><stop stop-color="#f6f8ff"/><stop offset=".13" stop-color="#b4bdff" stop-opacity=".73"/><stop offset=".37" stop-color="#959ffc" stop-opacity=".28"/><stop offset="1" stop-color="#6c79ff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ink" cx="45%" cy="47%" r="70%"><stop stop-color="#242750"/><stop offset=".66" stop-color="#1a1c40"/><stop offset="1" stop-color="#0b1028"/></radialGradient>
+              <pattern id="sgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#dad7ff" stroke-width=".65" stroke-opacity=".105" fill="none"/></pattern>
+            </defs>
+            <rect width="450" height="300" fill="url(#ink)"/>
+            <rect width="450" height="300" fill="url(#sgrid)"/>
+            <g fill="#fcfcff" id="sources">
+<g transform="translate(445.8499 229.7445)" opacity="0.717" data-source="0"><circle r="2.050" fill="url(#glow)"/><circle r="0.891"/></g>
+<g transform="translate(443.8719 238.9317)" opacity="0.795" data-source="1"><circle r="2.259" fill="url(#glow)"/><circle r="0.982"/></g>
+<g transform="translate(439.1364 11.7058)" opacity="0.819" data-source="2"><circle r="2.334" fill="url(#glow)"/><circle r="1.015"/></g>
+<g transform="translate(433.4226 101.7858)" opacity="0.586" data-source="3"><circle r="1.853" fill="url(#glow)"/><circle r="0.806"/></g>
+<g transform="translate(432.5812 151.1331)" opacity="0.753" data-source="4"><circle r="2.138" fill="url(#glow)"/><circle r="0.930"/></g>
+<g transform="translate(431.1185 71.3722)" opacity="0.657" data-source="5"><circle r="1.935" fill="url(#glow)"/><circle r="0.841"/></g>
+<g transform="translate(428.8304 234.5185)" opacity="0.799" data-source="6"><circle r="2.271" fill="url(#glow)"/><circle r="0.988"/></g>
+<g transform="translate(428.7364 83.3444)" opacity="0.654" data-source="7"><circle r="1.929" fill="url(#glow)"/><circle r="0.839"/></g>
+<g transform="translate(427.9261 260.9504)" opacity="0.654" data-source="8"><circle r="1.930" fill="url(#glow)"/><circle r="0.839"/></g>
+<g transform="translate(424.6563 271.4959)" opacity="0.645" data-source="9"><circle r="1.917" fill="url(#glow)"/><circle r="0.833"/></g>
+<g transform="translate(423.2528 36.2377)" opacity="0.676" data-source="10"><circle r="1.966" fill="url(#glow)"/><circle r="0.855"/></g>
+<g transform="translate(421.4645 98.4669)" opacity="0.618" data-source="11"><circle r="1.882" fill="url(#glow)"/><circle r="0.818"/></g>
+<g transform="translate(415.158 213.6468)" opacity="0.596" data-source="12"><circle r="1.861" fill="url(#glow)"/><circle r="0.809"/></g>
+<g transform="translate(412.3115 278.9792)" opacity="0.592" data-source="13"><circle r="1.858" fill="url(#glow)"/><circle r="0.808"/></g>
+<g transform="translate(411.0288 238.8108)" opacity="0.752" data-source="14"><circle r="2.135" fill="url(#glow)"/><circle r="0.928"/></g>
+<g transform="translate(408.0604 141.4779)" opacity="1.000" data-source="15"><circle fill="url(#glow)" r="38.49"/><path transform="scale(4.139)" d="M-7 0L-.48 -.32L0 -7L.48 -.32L7 0L.48 .32L0 7L-.48 .32Z" fill="#e9ecff" opacity=".67"/><circle r="9.519" fill="url(#glow)"/><circle r="4.139"/></g>
+<g transform="translate(407.9851 153.6769)" opacity="0.792" data-source="16"><circle r="2.248" fill="url(#glow)"/><circle r="0.977"/></g>
+<g transform="translate(404.9372 75.3996)" opacity="0.586" data-source="17"><circle r="1.853" fill="url(#glow)"/><circle r="0.806"/></g>
+<g transform="translate(399.1172 44.4162)" opacity="0.756" data-source="18"><circle r="2.146" fill="url(#glow)"/><circle r="0.933"/></g>
+<g transform="translate(391.605 248.3227)" opacity="1.000" data-source="19"><circle fill="url(#glow)" r="17.66"/><path transform="scale(1.899)" d="M-7 0L-.48 -.32L0 -7L.48 -.32L7 0L.48 .32L0 7L-.48 .32Z" fill="#e9ecff" opacity=".67"/><circle r="4.368" fill="url(#glow)"/><circle r="1.899"/></g>
+<g transform="translate(391.542 184.7247)" opacity="0.811" data-source="20"><circle r="2.310" fill="url(#glow)"/><circle r="1.004"/></g>
+<g transform="translate(387.6956 76.9526)" opacity="1.000" data-source="21"><circle fill="url(#glow)" r="13.35"/><circle r="3.303" fill="url(#glow)"/><circle r="1.436"/></g>
+<g transform="translate(386.5721 147.3398)" opacity="0.833" data-source="22"><circle r="2.383" fill="url(#glow)"/><circle r="1.036"/></g>
+<g transform="translate(383.3235 292.5667)" opacity="0.726" data-source="23"><circle r="2.070" fill="url(#glow)"/><circle r="0.900"/></g>
+<g transform="translate(374.9271 14.1776)" opacity="0.785" data-source="24"><circle r="2.229" fill="url(#glow)"/><circle r="0.969"/></g>
+<g transform="translate(372.3333 205.329)" opacity="0.823" data-source="25"><circle r="2.350" fill="url(#glow)"/><circle r="1.022"/></g>
+<g transform="translate(363.5763 215.6149)" opacity="0.779" data-source="26"><circle r="2.211" fill="url(#glow)"/><circle r="0.961"/></g>
+<g transform="translate(363.278 254.4556)" opacity="1.000" data-source="27"><circle fill="url(#glow)" r="13.14"/><circle r="3.250" fill="url(#glow)"/><circle r="1.413"/></g>
+<g transform="translate(358.5703 171.2413)" opacity="0.844" data-source="28"><circle r="2.423" fill="url(#glow)"/><circle r="1.054"/></g>
+<g transform="translate(356.632 10.637)" opacity="0.588" data-source="29"><circle r="1.854" fill="url(#glow)"/><circle r="0.806"/></g>
+<g transform="translate(344.0711 76.5256)" opacity="0.634" data-source="30"><circle r="1.901" fill="url(#glow)"/><circle r="0.827"/></g>
+<g transform="translate(343.7244 243.4717)" opacity="0.707" data-source="31"><circle r="2.028" fill="url(#glow)"/><circle r="0.882"/></g>
+<g transform="translate(336.7545 161.5011)" opacity="0.810" data-source="32"><circle r="2.307" fill="url(#glow)"/><circle r="1.003"/></g>
+<g transform="translate(335.7504 130.5764)" opacity="0.630" data-source="33"><circle r="1.896" fill="url(#glow)"/><circle r="0.825"/></g>
+<g transform="translate(334.716 190.1398)" opacity="0.701" data-source="34"><circle r="2.016" fill="url(#glow)"/><circle r="0.876"/></g>
+<g transform="translate(334.2593 226.5657)" opacity="0.764" data-source="35"><circle r="2.168" fill="url(#glow)"/><circle r="0.943"/></g>
+<g transform="translate(328.0233 26.4892)" opacity="0.777" data-source="36"><circle r="2.204" fill="url(#glow)"/><circle r="0.958"/></g>
+<g transform="translate(326.098 183.8337)" opacity="0.612" data-source="37"><circle r="1.875" fill="url(#glow)"/><circle r="0.815"/></g>
+<g transform="translate(326.0705 292.1962)" opacity="0.936" data-source="38"><circle r="2.787" fill="url(#glow)"/><circle r="1.212"/></g>
+<g transform="translate(315.9577 182.4214)" opacity="0.801" data-source="39"><circle r="2.277" fill="url(#glow)"/><circle r="0.990"/></g>
+<g transform="translate(314.2655 257.6575)" opacity="0.973" data-source="40"><circle fill="url(#glow)" r="11.97"/><circle r="2.959" fill="url(#glow)"/><circle r="1.287"/></g>
+<g transform="translate(313.6696 106.3495)" opacity="0.822" data-source="41"><circle r="2.346" fill="url(#glow)"/><circle r="1.020"/></g>
+<g transform="translate(304.734 32.1423)" opacity="0.780" data-source="42"><circle r="2.215" fill="url(#glow)"/><circle r="0.963"/></g>
+<g transform="translate(304.3133 235.7223)" opacity="0.760" data-source="43"><circle r="2.157" fill="url(#glow)"/><circle r="0.938"/></g>
+<g transform="translate(301.5436 58.7067)" opacity="0.716" data-source="44"><circle r="2.048" fill="url(#glow)"/><circle r="0.890"/></g>
+<g transform="translate(298.5663 49.8784)" opacity="0.691" data-source="45"><circle r="1.996" fill="url(#glow)"/><circle r="0.868"/></g>
+<g transform="translate(295.3276 13.4396)" opacity="0.902" data-source="46"><circle r="2.642" fill="url(#glow)"/><circle r="1.149"/></g>
+<g transform="translate(293.8194 64.3087)" opacity="0.601" data-source="47"><circle r="1.865" fill="url(#glow)"/><circle r="0.811"/></g>
+<g transform="translate(293.092 188.6487)" opacity="0.681" data-source="48"><circle r="1.977" fill="url(#glow)"/><circle r="0.859"/></g>
+<g transform="translate(291.3155 292.9818)" opacity="0.627" data-source="49"><circle r="1.892" fill="url(#glow)"/><circle r="0.823"/></g>
+<g transform="translate(287.8941 177.6028)" opacity="1.000" data-source="50"><circle fill="url(#glow)" r="13.79"/><circle r="3.409" fill="url(#glow)"/><circle r="1.482"/></g>
+<g transform="translate(285.2885 15.1417)" opacity="0.808" data-source="51"><circle r="2.299" fill="url(#glow)"/><circle r="1.000"/></g>
+<g transform="translate(283.5512 63.6531)" opacity="0.695" data-source="52"><circle r="2.003" fill="url(#glow)"/><circle r="0.871"/></g>
+<g transform="translate(280.8591 27.165)" opacity="0.994" data-source="53"><circle fill="url(#glow)" r="12.39"/><circle r="3.063" fill="url(#glow)"/><circle r="1.332"/></g>
+<g transform="translate(267.5751 26.3114)" opacity="0.708" data-source="54"><circle r="2.031" fill="url(#glow)"/><circle r="0.883"/></g>
+<g transform="translate(259.8133 14.4721)" opacity="0.714" data-source="55"><circle r="2.044" fill="url(#glow)"/><circle r="0.889"/></g>
+<g transform="translate(249.7625 45.6124)" opacity="0.595" data-source="56"><circle r="1.860" fill="url(#glow)"/><circle r="0.809"/></g>
+<g transform="translate(245.922 180.3471)" opacity="0.578" data-source="57"><circle r="1.848" fill="url(#glow)"/><circle r="0.804"/></g>
+<g transform="translate(242.8856 65.9733)" opacity="0.597" data-source="58"><circle r="1.861" fill="url(#glow)"/><circle r="0.809"/></g>
+<g transform="translate(238.1137 41.3169)" opacity="0.837" data-source="59"><circle r="2.396" fill="url(#glow)"/><circle r="1.042"/></g>
+<g id="wander"><g transform="translate(237.0 134.0)" opacity="0.913" data-source="60"><circle r="2.690" fill="url(#glow)"/><circle r="1.170"/></g></g>
+<g transform="translate(232.5344 256.6635)" opacity="0.622" data-source="61"><circle r="1.887" fill="url(#glow)"/><circle r="0.820"/></g>
+<g transform="translate(224.6201 96.7436)" opacity="0.574" data-source="62"><circle r="1.846" fill="url(#glow)"/><circle r="0.803"/></g>
+<g transform="translate(223.253 133.4388)" opacity="0.697" data-source="63"><circle r="2.008" fill="url(#glow)"/><circle r="0.873"/></g>
+<g transform="translate(222.2597 243.7255)" opacity="0.557" data-source="64"><circle r="1.841" fill="url(#glow)"/><circle r="0.800"/></g>
+<g transform="translate(218.2584 200.2137)" opacity="0.703" data-source="65"><circle r="2.019" fill="url(#glow)"/><circle r="0.878"/></g>
+<g transform="translate(216.3477 286.6515)" opacity="0.557" data-source="66"><circle r="1.841" fill="url(#glow)"/><circle r="0.800"/></g>
+<g transform="translate(215.5307 141.2493)" opacity="0.684" data-source="67"><circle r="1.981" fill="url(#glow)"/><circle r="0.861"/></g>
+<g transform="translate(200.1926 50.9289)" opacity="0.862" data-source="68"><circle r="2.489" fill="url(#glow)"/><circle r="1.082"/></g>
+<g transform="translate(200.096 162.7953)" opacity="0.786" data-source="69"><circle r="2.233" fill="url(#glow)"/><circle r="0.971"/></g>
+<g transform="translate(184.0882 272.9913)" opacity="0.894" data-source="70"><circle r="2.611" fill="url(#glow)"/><circle r="1.135"/></g>
+<g transform="translate(181.198 201.7898)" opacity="0.786" data-source="71"><circle r="2.231" fill="url(#glow)"/><circle r="0.970"/></g>
+<g transform="translate(180.6159 161.324)" opacity="0.764" data-source="72"><circle r="2.168" fill="url(#glow)"/><circle r="0.943"/></g>
+<g transform="translate(179.9974 122.4152)" opacity="0.569" data-source="73"><circle r="1.844" fill="url(#glow)"/><circle r="0.802"/></g>
+<g transform="translate(179.8172 30.0979)" opacity="0.808" data-source="74"><circle r="2.299" fill="url(#glow)"/><circle r="1.000"/></g>
+<g transform="translate(166.9626 163.7652)" opacity="0.722" data-source="75"><circle r="2.061" fill="url(#glow)"/><circle r="0.896"/></g>
+<g transform="translate(160.4871 102.7635)" opacity="0.667" data-source="76"><circle r="1.951" fill="url(#glow)"/><circle r="0.848"/></g>
+<g transform="translate(146.4709 8.9943)" opacity="0.755" data-source="77"><circle r="2.144" fill="url(#glow)"/><circle r="0.932"/></g>
+<g transform="translate(145.5406 272.3109)" opacity="0.580" data-source="78"><circle r="1.850" fill="url(#glow)"/><circle r="0.804"/></g>
+<g transform="translate(130.7019 73.6914)" opacity="0.678" data-source="79"><circle r="1.970" fill="url(#glow)"/><circle r="0.856"/></g>
+<g transform="translate(130.2551 38.6515)" opacity="0.842" data-source="80"><circle r="2.415" fill="url(#glow)"/><circle r="1.050"/></g>
+<g transform="translate(123.3455 285.6039)" opacity="0.722" data-source="81"><circle r="2.061" fill="url(#glow)"/><circle r="0.896"/></g>
+<g transform="translate(121.2328 5.4742)" opacity="0.767" data-source="82"><circle r="2.176" fill="url(#glow)"/><circle r="0.946"/></g>
+<g transform="translate(118.9233 135.445)" opacity="0.702" data-source="83"><circle r="2.018" fill="url(#glow)"/><circle r="0.877"/></g>
+<g transform="translate(113.0661 36.0458)" opacity="0.696" data-source="84"><circle r="2.004" fill="url(#glow)"/><circle r="0.871"/></g>
+<g transform="translate(111.4919 48.8222)" opacity="0.656" data-source="85"><circle r="1.933" fill="url(#glow)"/><circle r="0.840"/></g>
+<g transform="translate(107.8941 83.3761)" opacity="0.698" data-source="86"><circle r="2.009" fill="url(#glow)"/><circle r="0.874"/></g>
+<g transform="translate(107.6239 261.3781)" opacity="0.684" data-source="87"><circle r="1.982" fill="url(#glow)"/><circle r="0.862"/></g>
+<g transform="translate(106.6429 250.5691)" opacity="0.877" data-source="88"><circle r="2.543" fill="url(#glow)"/><circle r="1.106"/></g>
+<g transform="translate(85.4922 42.2853)" opacity="0.864" data-source="89"><circle r="2.495" fill="url(#glow)"/><circle r="1.085"/></g>
+<g transform="translate(81.4562 17.0058)" opacity="0.723" data-source="90"><circle r="2.063" fill="url(#glow)"/><circle r="0.897"/></g>
+<g transform="translate(73.8368 113.349)" opacity="0.869" data-source="91"><circle r="2.513" fill="url(#glow)"/><circle r="1.093"/></g>
+<g transform="translate(70.824 287.3794)" opacity="0.928" data-source="92"><circle r="2.754" fill="url(#glow)"/><circle r="1.198"/></g>
+<g transform="translate(62.597 246.4752)" opacity="0.849" data-source="93"><circle r="2.439" fill="url(#glow)"/><circle r="1.060"/></g>
+<g transform="translate(58.508 156.563)" opacity="0.694" data-source="94"><circle r="2.001" fill="url(#glow)"/><circle r="0.870"/></g>
+<g transform="translate(52.9143 212.3302)" opacity="1.000" data-source="95"><circle fill="url(#glow)" r="23.67"/><path transform="scale(2.545)" d="M-7 0L-.48 -.32L0 -7L.48 -.32L7 0L.48 .32L0 7L-.48 .32Z" fill="#e9ecff" opacity=".67"/><circle r="5.853" fill="url(#glow)"/><circle r="2.545"/></g>
+<g transform="translate(46.5042 276.8185)" opacity="0.758" data-source="96"><circle r="2.151" fill="url(#glow)"/><circle r="0.935"/></g>
+<g transform="translate(44.4475 25.8582)" opacity="1.000" data-source="97"><circle fill="url(#glow)" r="27.58"/><path transform="scale(2.965)" d="M-7 0L-.48 -.32L0 -7L.48 -.32L7 0L.48 .32L0 7L-.48 .32Z" fill="#e9ecff" opacity=".67"/><circle r="6.821" fill="url(#glow)"/><circle r="2.965"/></g>
+<g transform="translate(42.8496 198.8292)" opacity="0.611" data-source="98"><circle r="1.874" fill="url(#glow)"/><circle r="0.815"/></g>
+<g transform="translate(41.2729 100.3929)" opacity="0.765" data-source="99"><circle r="2.171" fill="url(#glow)"/><circle r="0.944"/></g>
+<g transform="translate(40.079 57.6192)" opacity="0.679" data-source="100"><circle r="1.971" fill="url(#glow)"/><circle r="0.857"/></g>
+<g transform="translate(37.2407 74.6641)" opacity="0.867" data-source="101"><circle r="2.506" fill="url(#glow)"/><circle r="1.089"/></g>
+<g transform="translate(29.4958 132.7699)" opacity="0.955" data-source="102"><circle r="2.874" fill="url(#glow)"/><circle r="1.249"/></g>
+<g transform="translate(29.0068 72.1009)" opacity="0.813" data-source="103"><circle r="2.317" fill="url(#glow)"/><circle r="1.007"/></g>
+<g transform="translate(27.8442 30.1033)" opacity="0.824" data-source="104"><circle r="2.353" fill="url(#glow)"/><circle r="1.023"/></g>
+<g transform="translate(20.7515 89.5198)" opacity="0.803" data-source="105"><circle r="2.283" fill="url(#glow)"/><circle r="0.993"/></g>
+<g transform="translate(18.4921 189.1902)" opacity="1.000" data-source="106"><circle fill="url(#glow)" r="23.16"/><path transform="scale(2.490)" d="M-7 0L-.48 -.32L0 -7L.48 -.32L7 0L.48 .32L0 7L-.48 .32Z" fill="#e9ecff" opacity=".67"/><circle r="5.727" fill="url(#glow)"/><circle r="2.490"/></g>
+<g transform="translate(13.308 32.8641)" opacity="0.974" data-source="107"><circle fill="url(#glow)" r="11.99"/><circle r="2.966" fill="url(#glow)"/><circle r="1.290"/></g>
+<g transform="translate(12.8547 245.7408)" opacity="0.644" data-source="108"><circle r="1.914" fill="url(#glow)"/><circle r="0.832"/></g>
+<g transform="translate(5.7063 51.9499)" opacity="0.783" data-source="109"><circle r="2.223" fill="url(#glow)"/><circle r="0.967"/></g>
+            </g>
+            <g id="target" fill="none" stroke="#ffcc7f" opacity="0" aria-hidden="true">
+              <circle cx="238.7975" cy="133.86" r="10" stroke-width="1.4"/>
+              <path d="M249 124L261 112H274" stroke-width="1.15"/>
+            </g>
+          </svg>
+          <div class="mounts" aria-hidden="true"></div>
+          <button type="button" class="onlyjs" id="pick" aria-label="选一个光点，核对是否移动" aria-describedby="guide"></button>
+          <div id="probe" hidden aria-hidden="true"></div>
+          <div id="guide" class="onlyjs">用左右键逐点选，回车核对，Esc 清除。也可直接按“指出位置”。</div>
+        </div>
+        <div class="tools onlyjs js-flex" role="group" aria-label="比对两帧">
+          <button id="play" type="button" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="playicon" d="M4 2L16 9 4 16Z"/></svg><span>自动交替</span></button>
+          <button id="step" type="button">切到 B</button>
+          <button id="point" type="button" aria-pressed="false" aria-controls="revealtext">指出位置</button>
+          <button id="zoom" type="button" aria-pressed="false">放大局部</button>
+          <button id="restore" type="button"><span aria-hidden="true">↺</span> 复位</button>
+        </div>
+        <figcaption class="scopefoot"><span>AllWISE 星表重绘 · <a href="#skynote">推算说明</a></span><span id="scale">一格 30 角秒</span></figcaption>
+        <div id="revealtext" hidden></div><span id="announce" class="sr" role="status"></span>
+        <noscript><div style="padding:0 18px 18px;font-size:16px">这是静止的 A 帧。目标在画面中心的右上方一点。把它向右挪约八分之一格，同时稍稍向上，就得到 B 帧。下文有不依赖动态画面的完整推演。</div></noscript>
+      </figure>
+    </div>
+  </section>
+
+  <section class="measure prose descent" id="first" aria-label="一次报告的分量">
+    <p class="lead">如果报上去，只需要同伴花十秒钟再看一遍，你也许已经举手了。假如一举手，今晚唯一一次动用大望远镜的机会就给了它呢？</p>
+    <p>眼前的光点还是那一个。刚才闪过的那点犹豫，倒是值得留住。</p>
+    <p>2017 年，公众科学项目“后院世界”把红外巡天图像做成可以翻看的短片。卡斯特罗在家就能参与。真正交到她手上的图更难看清。研究者把不同时间的照片相减，静止的背景大多消失了，移动的小点却会在新旧位置各留一个印子。噪声也能留下相似的痕迹。</p>
+    <p>她注意到的这个光点，在论文里留下一条有趣的记录。按网页表单收到的先后，它是<strong>第 117 个候选天体</strong>。</p>
+    <p>研究团队后来用另一台望远镜把它的光按波长展开，跟一批已知天体的光谱对照，才认出它是一颗褐矮星。它的质量不够大，无法像太阳那样维持氢聚变。志愿者的任务到“值得再看一眼”就已经完成了。发现一个疑点，和确认它究竟是什么，可以由不同的人接力。</p>
+    <p class="side">故事见 <a href="https://www.nasa.gov/centers-and-facilities/goddard/nasa-funded-citizen-science-project-discovers-new-brown-dwarf/">NASA 对参与者的采访</a>。编号、原始图像处理和后续光谱分别见<a href="https://arxiv.org/pdf/1705.02919#page=4">发现论文第 3、4 节与图 1 至 3</a>。开头的两种代价是设想，实际项目会先筛选再跟进。编号只说明提交次序，前 116 个的结局不能靠它猜。</p>
+    <h2>一句“没有”，有多重？</h2>
+    <p>想象两个人看完了同一批图。一个说自己找到了八处。另一个只找到五处。先别急着把下一班交给第一个人。有个办法可以保证一个都不漏。</p>
+    <blockquote class="dropquote">每一对图都报上去。</blockquote>
+    <p>连屏幕都不用开。只要目标真的在里头，这位“高手”就一定报得中。代价是，所有没有移动目标的图也都进了复核队列。</p>
+    <p>所以想知道一个人眼力如何，还得专门去找那些<strong>根本没有目标</strong>的片子。碰到这些，他报了多少？</p>
+    <p>心理学常常从这里动手。一个人做了什么，我们能记录。那一刻他感觉到了什么、心里有多大把握，光看最后一次按键，很难分清。这个系列会从这样的缝隙，走到注意、记忆、学习和人与人之间的判断。</p>
+  </section>
+
+  <section class="strip" id="log" aria-labelledby="logtitle">
+    <div class="split wide">
+      <div class="prose">
+        <div class="ordinal">01　/　把那一刻的感觉留下来</div>
+        <h2 id="logtitle">不许再看一眼，<br>能多找出两个吗？</h2>
+        <p>我们给一位虚构的值班员准备了 20 对星图。其中 8 对藏着移动目标，另外 12 对没有。下文管后者叫“空片”，上面也有光点，只是全都没动。事先知道答案的人负责核对，值班员只看图。</p>
+        <p>这次请他先别按“有”或“没有”。每看完一对，先记下自己的把握，分五档。<strong>一分</strong>是“看不出动静”，<strong>三分</strong>是“好像动了”，<strong>五分</strong>是“我很有把握”。这个分数描述他的感觉，三分可不等于有六成概率。</p>
+        <p>等他交了记录，收走全部图片。现在轮到你安排复核。</p>
+        <p><strong>先看四分起报。</strong>第一行的八对图里有五对过了线。第二行只有一对，编号 11。把门槛降到<strong>三分</strong>，看看多出来的五张报告里，谁有目标，谁只是看着像。</p>
+
+      </div>
+      <figure id="desk" class="lab hold" aria-labelledby="desktitle">
+        <div class="resetrow">
+          <div><div class="labnum">教学模拟　/　每个编号是一对图</div><h3 id="desktitle">值班员的 20 条记录</h3></div>
+          <button class="onlyjs smallbtn" id="resetdesk" type="button">复原</button>
+        </div>
+        <fieldset class="onlyjs field">
+          <legend>几分起报？</legend>
+          <div class="choices" id="choices">
+            <label><input type="radio" name="cut" value="1"><span>1 分</span></label>
+            <label><input type="radio" name="cut" value="2"><span>2 分</span></label>
+            <label><input type="radio" name="cut" value="3"><span>3 分</span></label>
+            <label><input type="radio" name="cut" value="4" checked><span>4 分</span></label>
+            <label><input type="radio" name="cut" value="5"><span>5 分</span></label>
+            <label><input type="radio" name="cut" value="6"><span>全不报</span></label>
+          </div>
+        </fieldset>
+        <div class="hidejs">图中按四分起报。若改为三分起报，就把第三列也送去复核。</div>
+        <table id="plate">
+          <caption class="sr">两行是事后核对的实情，五列是值班员的把握分。<span id="caprule">4 分及以上送复核。</span></caption>
+          <thead><tr><th scope="col">实情</th><th scope="col">1 分</th><th scope="col">2 分</th><th scope="col">3 分</th><th scope="col" data-in class="edge">4 分</th><th scope="col" data-in>5 分</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">有目标<small>8 对</small></th><td>—</td><td>07</td><td>03　14</td><td data-in class="edge">01　09</td><td data-in>04　12　18</td></tr>
+            <tr><th scope="row">无目标<small>12 对</small></th><td>02　06　10　15　17</td><td>05　13　20</td><td>08　16　19</td><td data-in class="edge">11</td><td data-in>—</td></tr>
+          </tbody>
+        </table>
+        <figcaption class="caption" id="loglegend">底色标出要送去复核的分数。行首的实情在交卷后才揭开。</figcaption>
+        <dl class="totals">
+          <div><dt>命中</dt><dd><b id="hit">5</b><span>/ 8</span></dd></div>
+          <div><dt>漏报</dt><dd><b id="miss">3</b><span>/ 8</span></dd></div>
+          <div><dt>误报</dt><dd><b id="false">1</b><span>/ 12</span></dd></div>
+          <div><dt>正确排除</dt><dd><b id="pass">11</b><span>/ 12</span></dd></div>
+        </dl>
+        <div role="status" aria-atomic="true" id="change">交出 6 份报告。找到 5 处真移动，另有 1 份误报。三分那列里，还藏着两个目标。</div>
+        <label class="checkbox onlyjs js-flex"><input id="newlook" type="checkbox">再给他一帧，看看新评分</label>
+      </figure>
+      <div class="prose follow">
+        <h3>四份误报，该除以十一，还是十二？</h3>
+        <p>03、14 进队了。两处真移动原来只得三分，终于有人看它们了。08、16、19 也进队了。它们同样得三分，却全是空片。</p>
+        <p>门槛从四分降到三分。原来找回 <strong>5 / 8</strong>，现在是 <strong>7 / 8</strong>。这叫<strong>命中率</strong>，只看真正有目标的八对图。原来误报 <strong>1 / 12</strong>，现在是 <strong>4 / 12</strong>。这叫<strong>误报率</strong>，只看没有目标的十二对图。</p>
+        <p>如果你坐在复核员的位置，会更关心 <strong>4 / 11</strong>。手上这十一份报告里，四份白忙了。分子还是那四张，问的事情已经变了。</p>
+      </div>
+    </div>
+    <div class="measure prose" id="better" style="margin-top:clamp(38px,5vw,78px)">
+      <h2>还有另一种办法，<br>也能找到七处</h2>
+      <p>让门槛回到四分。给值班员看第三帧。假设 03 和 14 那两个点又沿原来的方向走了一步，他把这两对从三分改成四分。其余评分都没动。<span class="onlyjs">你可以回到<a href="#desk">记录表</a>，勾选“再给他一帧”试试。</span></p>
+      <p>现在也找回了七处。可这一次，复核员只收到了<strong>一份</strong>误报。复核员打开的报告从十一份减到了八份。</p>
+      <p>头一次，同一摞记录原封不动，只改了几分算“有”。这条线叫<strong>判断标准</strong>，也就是报告门槛。第二次，两张原本和空片混在一起的真目标得了更高的分。在<strong>同样只误报一张</strong>的条件下，新记录能多认出两张。这份记录把两类图分得更开了。</p>
+      <p>心理学家把分开两类情况的本领叫<strong>辨别力</strong>。人在噪声里找信号，既要取得能分辨的线索，又要决定线索有多强才肯报。把这两件事拆开研究，就是<a href="https://www.cns.nyu.edu/~david/courses/perception/lecturenotes/sdt/sdt.html">信号检测论</a>的一个出发点。</p>
+      <p>这里容易多走一步。<strong>同样只误报一张，就能证明眼力变好了吗？</strong> 假如原先三分那列恰好只有 03 和 14，没有那三张空片，光是把门槛降到三分，也能多中两个而不多误报。我们这回敢说两次做法不同，靠的是能翻回去看每一张的评分。</p>
+      <p>况且多给一帧，线索本身也变了。要检验他自己有没有练出本事，可以各找一批难度相当、从未见过的图，训练前后都只给两帧，在好几个门槛下比一比。</p>
+      <details id="roc">
+        <summary>把六种门槛都画出来</summary>
+        <div class="foldbody">
+          <p>从左下角开始。那里一张都不报，命中和误报都是零。每放宽一档，每多报一个真目标，纵坐标就加一，每多报一对空片，横坐标就加一。图上的点是可以实际选的门槛，连线只帮你追踪顺序。</p>
+          <svg class="roc" viewBox="0 0 350 265" role="img" aria-label="横轴误报 0 到 12，纵轴命中 0 到 8。两组的五分起报均为零误报、三次命中。四分起报误报同为一次，原来命中五次，补拍后七次。三分及更低的门槛两条线重叠。">
+            <g fill="none" stroke="#d8d4e3"><path d="M40 28H316M40 76H316M40 124H316M40 172H316M63 28V220M132 28V220M201 28V220M316 28V220"/></g>
+            <path d="M40 28V220H316" fill="none" stroke="#2a273d" stroke-width="1.5"/>
+            <g font-family="system-ui,sans-serif" font-size="13" fill="#554e69"><text x="7" y="15">命中 / 8</text><text x="271" y="259">误报 / 12</text>
+              <g text-anchor="middle"><text x="40" y="238">0</text><text x="63" y="238">1</text><text x="132" y="238">4</text><text x="201" y="238">7</text><text x="316" y="238">12</text></g>
+              <g text-anchor="end"><text x="31" y="225">0</text><text x="31" y="153">3</text><text x="31" y="105">5</text><text x="31" y="57">7</text><text x="31" y="33">8</text></g>
+            </g>
+            <path d="M40 220V148M132 52L201 28H316" stroke="#7f7498" stroke-width="2.3" fill="none"/>
+            <path d="M40 148L63 52H132" stroke="#ab3f1d" stroke-dasharray="5 3" stroke-width="2.6" fill="none"/>
+            <path d="M40 148L63 100L132 52" stroke="#5235ae" stroke-width="2.6" fill="none"/>
+            <g fill="#635581" stroke="white" stroke-width="1.3"><circle cx="40" cy="220" r="4.4"/><circle cx="40" cy="148" r="4.4"/><circle cx="132" cy="52" r="4.4"/><circle cx="201" cy="28" r="4.4"/><circle cx="316" cy="28" r="4.4"/></g>
+            <circle cx="63" cy="100" r="5" fill="#5235ae"/><path d="M63 46l6 6-6 6-6-6Z" fill="#ab3f1d"/>
+            <g font-size="13" font-family="system-ui,sans-serif"><text x="56" y="39" fill="#a03916">补拍 · 4 分</text><text x="93" y="113" fill="#5235ae">原来 · 4 分</text><text x="145" y="70" fill="#544863">3 分</text><text x="54" y="160" fill="#544863">5 分</text><text x="209" y="49" fill="#544863">2 分</text><text x="294" y="49" fill="#544863">1 分</text><text x="49" y="210" fill="#544863">全不报</text></g>
+          </svg>
+          <div class="key"><b>● 原来两帧</b><strong>◆ 加看一帧</strong><span>灰色为两者重合处</span></div>
+          <p class="caption">横坐标是十二对空片里误报了几对，纵坐标是八对有目标的图里命中了几对。各自除以 12 和 8，改用比率标轴，就得到常说的 ROC 曲线。</p>
+          <p>对准横轴上的 1 往上看，同样只错报一对，四分起报的两个点分别停在 5 和 7。真实实验常要比较多个门槛，还得看样本带来的波动。两条线有时会交叉，取哪一段比，要看能承受多少误报。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case" id="experiment" aria-labelledby="exp-title">
+    <div class="split wide">
+      <div class="prose">
+        <div class="ordinal">02　/　把猜想带回实验室</div>
+        <h2 id="exp-title">连续看了几十张空片，<br>下一张会怎样？</h2>
+        <p>值班记录是编的，我们知道分数有没有动。可真让人坐在屏幕前，他会一直守着同一道门槛吗？</p>
+        <p>杰里米·沃尔夫和同事请来 24 个人，给他们看一件件电脑合成的行李。画面里叠着衣服、玩具、钥匙等物品。看见指定目标就按“有”，找不到就按“没有”。图片会一直留到他们按键。每答完一张，都能知道对错。</p>
+        <p>每个人都做两轮。一轮 200 张，大约一半有目标。另一轮足足 1,000 张，目标出现的比例只有 2%。有人先做常见的那轮，有人顺序相反。</p>
+        <p>先读漏报率那一栏。<strong>20% 变成了 46%。</strong>好不容易等来一张有目标的图，差不多有一半的机会漏过去。</p>
+      </div>
+      <figure class="evidence hold short" aria-labelledby="figa">
+        <h3 id="figa">两种错，往相反方向走</h3>
+        <div class="legend" aria-hidden="true"><span><i class="blockA"></i>目标占 50%</span><span><i class="blockB"></i>目标占 2%</span></div>
+        <div class="stats" role="img" aria-label="比较两轮的平均错误率。目标出现率从 50% 降到 2%，漏报率从 20% 增至 46%，误报率从 19% 降至 1%。两组条形统一从零开始，刻度上限是百分之五十。">
+          <div class="barname">漏报率<small>只看有目标的图</small></div>
+          <div class="pair"><div class="bars"><div><span style="--n:40%"></span><strong>20%</strong></div><div><span style="--n:92%"></span><strong>46%</strong></div></div></div>
+          <div class="barname">误报率<small>只看没目标的图</small></div>
+          <div class="pair"><div class="bars"><div><span style="--n:38%"></span><strong>19%</strong></div><div><span style="--n:2%"></span><strong>1%</strong></div></div><div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50%</span></div></div>
+        </div>
+        <figcaption>沃尔夫等，2007 年，<a href="https://search.bwh.harvard.edu/new/pubs/LongPrevalenceJEPGen07.pdf#page=4">实验 1a，第 626 页与图 2</a>。浅色是目标常见的那轮，深色是目标少见的那轮。横轴从 0 到 50%。原文将比例变换后求平均，再换回百分比，不能直接拿图上的数乘总张数倒推错了几张。</figcaption>
+      </figure>
+    </div>
+    <div class="measure prose">
+      <p>可是那些没有目标的行李，待遇也变了。原先看一百张，大致会有十九张被错报。目标稀少时，这个数降到了<strong>一张</strong>。人们连“冤枉”一张空图都变得很少了。</p>
+      <p>这像不像把值班记录的门槛从三分抬到四分？三分那列里的空片免了复核，两个真目标也一起溜走。</p>
+      <p>可一个人按下“没有”，还有好几种可能。你大概也碰到过，手指刚按完，心里已经在喊“等等，按错了”。</p>
+      <p>弗莱克和米特罗夫真给了人们一个反悔的机会。在<a href="https://mitrofflab.weebly.com/uploads/2/3/4/2/23421944/07_fleckmitroff_psychsci.pdf#page=2">另一次找工具的实验</a>里，下一张图已经出来了，按一下 Esc，还能把上一题的答案反过来。目标占 2% 时，允许改答的那组人，按第一次回答算漏了 27%，把改答算进去就只漏了 10%。光存最后一次按键，这一段心思就丢了。</p>
+      <p>还有一种可能。人太早结束了搜索，根本没看到那个角落。沃尔夫和范韦特后来提出的模型，把搜索过程拆成两个决定。<strong>看到一个可疑物，要多像才算？一直没找到，要找多久才肯停？</strong> 两个问题都能影响最后那句“没有”。<a href="https://search.bwh.harvard.edu/new/pubs/Wolfe%2CVanWert10%20Current%20Bio.pdf#page=3">图 4 画出了这两处分岔</a>。</p>
+      <aside class="inset"><h3>换个角度看那 1,000 张图</h3>假如恰好 20 张有目标，有个人一路按“没有”，就能答对 980 张。上班第一天，准确率 98%，一个目标也没找着。所以单问“总共答对了多少”也救不了我们。</aside>
+    </div>
+  </section>
+
+  <section class="dark" id="wider" aria-labelledby="moretitle">
+    <div class="wide split">
+      <div class="prose">
+        <div class="ordinal">03　/　一处不合群的结果</div>
+        <h2 id="moretitle">两条例外，<br>能算两份证据吗？</h2>
+        <p>行李实验换成字母、物品和其他图像，结论还站得住吗？卡鲁索等人从 29 篇文献中整理出 62 组比较，分别估计目标变少时，人的报告门槛和辨别力怎样变化。</p>
+        <p>把他们的公开表格逐行排开，先不管变化大小，只看方向。<strong>60 组</strong>的结果指向更严的门槛，两组方向相反。那两组看似互相印证，细读才发现，它们竟然来自<strong>同一篇论文</strong>。</p>
+        <p>这篇论文请新手和专业人士分别看图找目标。每个人有时一答完就知道对错，有时得不到反馈。两个例外恰好分属这两类人，都出现在<strong>没有即时反馈</strong>的条件下。同一研究中，收到反馈的另两组方向又转了回来。</p>
+        <p>由此可以追问，反复听到“对，这张确实没有”，会怎样影响下一次判断？还不能把“不告诉对错”写成通用妙方。同一张门槛表里，还有 32 组比较也没给反馈，方向却是更严。</p>
+      </div>
+      <figure class="constellation" aria-labelledby="compare-label">
+        <div class="resetrow"><div class="big">60 <small>/ 62</small></div><span>只看方向</span></div>
+        <h3 id="compare-label">目标变少，报告门槛怎么变？</h3>
+        <div class="pairs">
+          <svg viewBox="0 0 500 36" role="img" aria-label="两行，每行三十一个符号，按公开表的原顺序排列。第二行第一和第三个是菱形，为门槛更宽的第 32 和 34 组，其他六十个圆点的估计方向是更严。">
+            <g fill="#5235ae"><circle cx="10" cy="10" r="4.85"/><circle cx="26" cy="10" r="4.85"/><circle cx="42" cy="10" r="4.85"/><circle cx="58" cy="10" r="4.85"/><circle cx="74" cy="10" r="4.85"/><circle cx="90" cy="10" r="4.85"/><circle cx="106" cy="10" r="4.85"/><circle cx="122" cy="10" r="4.85"/><circle cx="138" cy="10" r="4.85"/><circle cx="154" cy="10" r="4.85"/><circle cx="170" cy="10" r="4.85"/><circle cx="186" cy="10" r="4.85"/><circle cx="202" cy="10" r="4.85"/><circle cx="218" cy="10" r="4.85"/><circle cx="234" cy="10" r="4.85"/><circle cx="250" cy="10" r="4.85"/><circle cx="266" cy="10" r="4.85"/><circle cx="282" cy="10" r="4.85"/><circle cx="298" cy="10" r="4.85"/><circle cx="314" cy="10" r="4.85"/><circle cx="330" cy="10" r="4.85"/><circle cx="346" cy="10" r="4.85"/><circle cx="362" cy="10" r="4.85"/><circle cx="378" cy="10" r="4.85"/><circle cx="394" cy="10" r="4.85"/><circle cx="410" cy="10" r="4.85"/><circle cx="426" cy="10" r="4.85"/><circle cx="442" cy="10" r="4.85"/><circle cx="458" cy="10" r="4.85"/><circle cx="474" cy="10" r="4.85"/><circle cx="490" cy="10" r="4.85"/><path fill="#bf4a22" d="M10 19l7 7-7 7-7-7Z"/><circle cx="26" cy="26" r="4.85"/><path fill="#bf4a22" d="M42 19l7 7-7 7-7-7Z"/><circle cx="58" cy="26" r="4.85"/><circle cx="74" cy="26" r="4.85"/><circle cx="90" cy="26" r="4.85"/><circle cx="106" cy="26" r="4.85"/><circle cx="122" cy="26" r="4.85"/><circle cx="138" cy="26" r="4.85"/><circle cx="154" cy="26" r="4.85"/><circle cx="170" cy="26" r="4.85"/><circle cx="186" cy="26" r="4.85"/><circle cx="202" cy="26" r="4.85"/><circle cx="218" cy="26" r="4.85"/><circle cx="234" cy="26" r="4.85"/><circle cx="250" cy="26" r="4.85"/><circle cx="266" cy="26" r="4.85"/><circle cx="282" cy="26" r="4.85"/><circle cx="298" cy="26" r="4.85"/><circle cx="314" cy="26" r="4.85"/><circle cx="330" cy="26" r="4.85"/><circle cx="346" cy="26" r="4.85"/><circle cx="362" cy="26" r="4.85"/><circle cx="378" cy="26" r="4.85"/><circle cx="394" cy="26" r="4.85"/><circle cx="410" cy="26" r="4.85"/><circle cx="426" cy="26" r="4.85"/><circle cx="442" cy="26" r="4.85"/><circle cx="458" cy="26" r="4.85"/><circle cx="474" cy="26" r="4.85"/><circle cx="490" cy="26" r="4.85"/></g>
+            <rect x="3" y="19" width="14" height="14" rx="2" fill="none" stroke="#241249" stroke-width="1.8" id="cursor" style="display:none"/>
+          </svg>
+          <div class="leg"><b>● 更严 60 组</b><b>◆ 更宽 2 组</b></div>
+        </div>
+        <figcaption>每个记号是一组比较，按<a href="https://osf.io/rwx79/">公开数据表</a>的次序排列。菱形在第 32、34 组。符号只标方向。变化有多大、能否排除抽样波动，还得另查。</figcaption>
+        <details>
+          <summary>沿着两个例外回查原表</summary>
+          <div class="foldbody">
+            <p><span class="onlyjs">黑框标出当前选中的一组。</span>原表第 31 至 34 组都出自 <a href="https://link.springer.com/article/10.1186/s41235-025-00632-7#Fig2">Lyu 等人的实验</a>。原论文还按先做哪种条件拆开报告。其中一些小组的差异很小，原研究没有检出显著变化。汇总表里的方向不能替代原实验的检验。</p>
+            <div class="onlyjs js-grid explore">
+              <label class="sr" for="rowpick">查看哪一组比较</label>
+              <select id="rowpick"></select>
+              <button id="otherrow" type="button" class="ghost">转到第 34 组</button>
+              <output for="rowpick" id="readrow"></output>
+            </div>
+            <p>这里的数值是两种条件的标准化差值。原表的减法顺序是中等出现率减去低出现率。门槛列是负数，说明目标少时门槛更高。辨别力列是负数，说明目标少时辨别力更高。差值以标准差为单位，不能读成百分比。</p>
+          </div>
+        </details>
+      </figure>
+    </div>
+    <div class="measure prose" style="margin-top:clamp(36px,4.3vw,64px)">
+      <h3>那眼力到底变没变？</h3>
+      <p>同一篇文献可以贡献好几组数据，彼此有牵连。小样本里一个人的一次迟疑，可能就会让比例动一大截。研究者合并估计时考虑了这些差异。不能把 62 个记号当成 62 张分量相等的选票。</p>
+      <p>合起来看，<strong>目标稀少时，报告门槛倾向于变严。辨别力却没有显示出一致的变化。</strong>这给了我们一个很具体的提醒。听说一个人漏报更多，先别替他的眼睛下结论。看一眼他怎样处理那些没有目标的图。</p>
+      <details>
+        <summary>这两句话，原论文支持到哪一步？</summary>
+        <div class="foldbody">
+          <p>看<a href="https://link.springer.com/article/10.1186/s41235-026-00747-5#Fig3">图 3 的判断标准</a>和<a href="https://link.springer.com/article/10.1186/s41235-026-00747-5#Fig4">图 4 的辨别力</a>。研究者比较的是目标出现率在 40% 至 60% 和 1% 至 30% 的条件。每组先算“中等出现率减去低出现率”，再换算成以标准差为单位的差值。图中零线表示没有差别。</p>
+          <p>门槛的合并差值约为 −1.80，95% 置信区间从 −2.142 到 −1.457。辨别力的合并差值约为 0.131，区间从 −0.108 到 0.371，跨过零。前者的方向较明确，后者的数据还容得下两种方向的小幅差异。</p>
+          <p>研究者怎样从一次次“有”和“没有”估计门槛呢？他们把命中率和误报率一起放进统计模型。以一种常见模型为例，假设两类图引起的感觉强度各自像一座钟形的小山，宽度相同。两座山的中心相距多少个标准差，描述辨别力。那条决定是否报告的线，离两山的中点多远，描述判断标准。<a href="https://isle.hanover.edu/isle2/Ch02Methods/Ch02SDTDecision_evt.html">这份大学课程演示</a>可以移动那条线。假设改变，估计也可能改变。</p>
+          <p>区间取自论文的合并分析。上面的点图只根据原表逐行判断方向。一些符合条件的研究没有提供足够的数据，作者在局限部分也提醒，小研究的门槛变化看起来更大。不能拿这个平均数去预测某个人今晚会漏掉几个。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="measure prose descent" id="return" aria-labelledby="returntitle">
+    <div class="ordinal">04　/　回到那片天</div>
+    <h2 id="returntitle">留一小段时间，<br>看那些没交上来的东西</h2>
+    <p>现在轮到你接管观测室。只给你一叠志愿者交来的候选清单。最后确认了多少，误报了多少，都有回音。能从这叠纸上找出谁最少漏报吗？</p>
+    <p>假设有人交来了 20 份报告，16 份得到确认。没报的那堆图里，假如还藏着 4 个目标，他就找回了 16 / 20。假如藏着 16 个，他就只找回了 16 / 32。<strong>从八成到一半，桌上的报告一张都没变。</strong></p>
+    <p>你得看看那些被人点开、停了一会儿、又关掉的图。可以从<strong>没报的图</strong>里随机抽一批，和报上来的图一起交给不知道原判断的人，去查跨度更长的观测记录。另一个办法是在练习中悄悄混入答案已知的图，连空片也放进去。抽查帮你发现原来无从得知的遗漏，练习让几个人有机会在相同条件下比较。练习太容易，或目标多得反常，都可能高估真实表现。</p>
+    <details id="second-eye">
+      <summary>再请一位同伴复核，能捞回几处？</summary>
+      <div class="foldbody">
+        <p>先问同伴能看到什么。要是只给他看已经报上来的图，哪怕他一眼就能看出真假，刚才没报的那一摞，仍然一张也没动。</p>
+        <p>两人都从头看呢？刚才的行李实验里，24 个人恰好分成 12 对，每对看同一批图，各自作答。目标稀少的那轮，合计有 240 张含目标的图。研究者等成绩出来，才从每对里挑出较准的那位。十二位合起来漏了 92 张，<strong>其中 83 张，搭档也漏了。</strong></p>
+        <p>只要有一个人报就送去查，相比这十二位的成绩，能找回 92 减 83，也就是 9 张。两双眼睛也会被同一张难图绊住。换成事先随便指定一个人先看，或让同伴多看一个角度，这个数就得重新测。还别忘了数数多送去复核的空片。<a href="https://search.bwh.harvard.edu/new/pubs/LongPrevalenceJEPGen07.pdf#page=5">原文第 627 页，配对错误分析</a>。</p>
+      </div>
+    </details>
+    <p>把观测室换成书稿编辑部，这个办法照样有用。两位校对员一个圈了四十处，一个只圈了十处。要选人，别光摊开那两叠红笔记号。找一份两人都没读过的校样，已知的错字照留，也别忘了留下那些<strong>看着别扭、偏偏写对了的字</strong>。</p>
+    <p>还有个细节，我把它留到了最后。早在志愿者指给研究者看以前，第 117 个光点就已经在<a href="https://arxiv.org/pdf/1705.02919#page=4">红外星表</a>里了。它有坐标，有亮度，当时查到的记录里却没有已发表的光谱类型。后来有人觉得，这一行值得再看一眼。</p>
+    <p class="side"><a href="#start">回到星图再看一次 ↑</a>　把两帧放大，留意旁边两个没动的光点。下一次我们会追问，东西一直在眼前，注意力却被另一项任务占着，人究竟会错过什么？</p>
+    <div class="sourcebox">
+      <details id="skynote">
+        <summary>星图是怎样画出来的？</summary>
+        <div class="foldbody">
+          <p>目标全名为 WISEA J110125.95+540052.8。A 帧按 <a href="https://doi.org/10.26131/IRSA1">AllWISE 源表</a>的天球坐标绘制。B 帧固定其余 109 个光源，只移动这一个目标，演示它相对背景约五年的变化。两帧都是星表绘图，原始观测影像见<a href="https://arxiv.org/pdf/1705.02919#page=5">论文图 2</a>。</p>
+          <p>天上的间隔用角度量。一度分成 3,600 角秒。<a href="https://arxiv.org/pdf/1705.02919#page=6">表 1</a> 给出的年移动量换成图上的方向，向右约 0.719 角秒，向上约 0.056 角秒。各乘五，得到向右 3.595、向上 0.280 角秒。实际观测还受测量误差、地球绕日造成的视角变化等影响。</p>
+          <p>全图宽 450、高 300 角秒，北上东左，使用小范围平面近似。以目标为参照，经度方向用赤经差乘参考赤纬的余弦。按<a href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec2_1a.html">星表字段说明</a>，只画 W2 波段信噪比至少为 3 且该波段污染标志为 0 的记录。光斑大小随 W2 亮度作示意，光晕与颜色用于辨认。图上亮点也可能是星系等其他天体。</p>
+          <p>数据来自加州理工学院 IPAC 的 NASA 红外科学档案馆。WISE 由加州大学洛杉矶分校与加州理工学院喷气推进实验室合作开展，NEOWISE 由后者开展。两项任务均获 NASA 资助。<a href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">项目与文献</a></p>
+          <div class="onlyjs js-flex downloads"><button id="dlstars" type="button">下载 110 个光源的坐标表</button></div>
+        </div>
+      </details>
+      <details>
+        <summary>核算值班记录与 62 组比较</summary>
+        <div class="foldbody">
+          <p>值班记录、第三帧和校对情境均为教学自编。下载表中，目标列的 1 表示有目标，0 表示没有。把评分不低于门槛的行筛出来，再分别数两类记录即可。记录与真实志愿者的表现无关。</p>
+          <p>点图依据 Caruso 等人的<a href="https://osf.io/rwx79/">公开项目</a>，取 <code>summarized_data</code> 目录下的<a href="https://osf.io/download/dk2fc/">门槛表</a>和<a href="https://osf.io/download/njrax/">辨别力表</a>，按文献和研究条件逐项配对。按数据顺序从 1 编号，不含表头。方向据原表的 <code>Hedges_g</code> 列统计。网页只做配对、计数和绘图，合并分析引用<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13710735/">论文原结果</a>。</p>
+          <p>复核时请留意，门槛表第 59、60 组的区间下限列数值大于上限列。这里保留点估计，未用这两列计算或绘制单组区间。下载的对照表保留原作者的数据标签，差值四舍五入至小数点后六位。反馈一列中，0 是不反馈，1 是分批反馈，2 是逐题反馈。</p>
+          <div class="onlyjs js-flex downloads"><button id="dlsim" type="button">下载模拟值班记录</button><button id="dlpairs" type="button">下载 62 组对照表</button></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="quiz" class="last" aria-labelledby="quiztitle">
+    <div class="wide quizgrid">
+      <div class="prose hold short">
+        <div class="ordinal">自测　/　三题</div>
+        <h2 id="quiztitle">这一次，<br>把两种变化分开</h2>
+        <p>可以一口气答完，也可以跳过没有把握的题。核对后再看每一题的理由。</p>
+        <p class="note">作答只留在当前页面。也可以用一行字记下三个选项。</p>
+      </div>
+      <form id="test">
+        <div id="qsummary" hidden tabindex="-1"></div>
+        <fieldset>
+          <legend><span class="tag">01</span> 看图的人已经回家了。你把原来“四分起报”的记录改为“两分起报”。下列哪种变化不可能单靠这一步发生？</legend>
+          <label class="option"><input type="radio" name="q1" value="A"><span>A　原来漏掉的一张被送去复核。</span></label>
+          <label class="option"><input type="radio" name="q1" value="B"><span>B　原来误报的一张从复核名单里消失。</span></label>
+          <label class="option"><input type="radio" name="q1" value="C"><span>C　原来正确排除的一张变成了误报。</span></label>
+          <div hidden class="feedback" id="fb1"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="tag">02</span> 目标变少的那轮，漏报率上升，误报率下降。只有这两项汇总结果，最稳妥的解释是哪一个？</legend>
+          <label class="option"><input type="radio" name="q2" value="A"><span>A　这与报告标准变严相符，仍需查人们何时停止搜索。</span></label>
+          <label class="option"><input type="radio" name="q2" value="B"><span>B　漏报更多，足以说明这批人区分两类图的能力降低了。</span></label>
+          <label class="option"><input type="radio" name="q2" value="C"><span>C　误报更少，足以说明这批人区分两类图的能力提高了。</span></label>
+          <div hidden class="feedback" id="fb2"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="tag">03</span> 两名维修员听同一批录音。20 段确有异响，80 段正常。小周报了 24 段，报对 16 段。小唐报了 20 段，报对 12 段。只看这批录音，哪句对？</legend>
+          <label class="option"><input type="radio" name="q3" value="A"><span>A　两人误报率分别为 8 / 24 和 8 / 20，小周更低。</span></label>
+          <label class="option"><input type="radio" name="q3" value="B"><span>B　小周多报四段，因此他一定只是把报告标准放宽了。</span></label>
+          <label class="option"><input type="radio" name="q3" value="C"><span>C　两人误报率均为 8 / 80，小周在同等误报率下多找对四段。</span></label>
+          <div hidden class="feedback" id="fb3"></div>
+        </fieldset>
+        <div class="onlyjs js-flex actions">
+          <button class="check" type="submit">核对三题</button>
+          <button class="softbtn" type="reset">重新作答</button>
+          <a href="#end">跳过自测</a>
+        </div>
+        <div class="hidejs">
+          <details><summary>作答后核对三题</summary><div class="foldbody">
+            <p>第一题选 B。降低门槛只会保留和增加报告，原来过线的仍然过线。</p>
+            <p>第二题选 A。同一批评分只移动门槛也能出现这种组合。还要查停止时间、改答和辨别力。</p>
+            <p>第三题选 C。误报率的分母都是 80 段正常录音。两人均误报 8 段，小周的命中率为 16 / 20，小唐为 12 / 20，比较只限这批。</p>
+          </div></details>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="paths wide" id="end"><a href="专题首页.html">心理学与行为科学 · 学习地图 →</a><a href="#start">回到星图 ↑</a><a href="../../阅读目录.html">返回阅读目录</a></footer>
+
+<script type="application/json" id="catalog-stars">[["J110102.26+535917.0",165.2594288,53.9880825,16.305,5.3,445.8499,229.7445],["J110102.48+535907.9",165.2603639,53.9855305,15.933,7.8,443.8719,238.9317],["J110103.02+540255.1",165.2626026,54.0486488,15.821,8.0,439.1364,11.7058],["J110103.67+540125.0",165.2653038,54.0236266,16.928,3.3,433.4226,101.7858],["J110103.76+540035.7",165.2657016,54.009919,16.134,6.4,432.5812,151.1331],["J110103.93+540155.4",165.2663931,54.0320748,16.589,4.3,431.1185,71.3722],["J110104.19+535912.3",165.2674748,53.9867564,15.914,8.2,428.8304,234.5185],["J110104.20+540143.4",165.2675192,54.0287492,16.607,4.4,428.7364,83.3444],["J110104.29+535845.8",165.2679023,53.9794142,16.603,4.3,427.9261,260.9504],["J110104.66+535835.3",165.2694481,53.9764849,16.646,4.3,424.6563,271.4959],["J110104.82+540230.6",165.2701116,54.0418344,16.501,4.7,423.2528,36.2377],["J110105.02+540128.3",165.270957,54.0245485,16.775,3.5,421.4645,98.4669],["J110105.74+535933.1",165.2739384,53.9925541,16.88,3.5,415.158,213.6468],["J110106.06+535827.8",165.2752841,53.9744062,16.898,3.3,412.3115,278.9792],["J110106.21+535908.0",165.2758905,53.9855641,16.14,6.7,411.0288,238.8108],["J110106.55+540045.3",165.2772938,54.012601,11.229,51.7,408.0604,141.4779],["J110106.55+540033.1",165.2773294,54.0092124,15.95,5.7,407.9851,153.6769],["J110106.90+540151.4",165.2787703,54.0309561,16.929,3.1,404.9372,75.3996],["J110107.56+540222.4",165.2815217,54.0395626,16.121,6.2,399.1172,44.4162],["J110108.41+535858.5",165.2850731,53.9829219,13.933,29.1,391.605,248.3227],["J110108.42+540002.1",165.2851029,54.000588,15.857,8.5,391.542,184.7247],["J110108.86+540149.8",165.2869213,54.0305247,14.763,18.3,387.6956,76.9526],["J110108.98+540039.5",165.2874524,54.0109727,15.752,9.1,386.5721,147.3398],["J110109.35+535814.2",165.2889882,53.9706319,16.264,5.9,383.3235,292.5667],["J110110.30+540252.6",165.2929576,54.0479622,15.98,7.5,374.9271,14.1776],["J110110.60+535941.5",165.2941838,53.9948646,15.799,8.6,372.3333,205.329],["J110111.59+535931.2",165.2983237,53.9920074,16.01,7.4,363.5763,215.6149],["J110111.63+535852.3",165.2984647,53.9812183,14.81,19.2,363.278,254.4556],["J110112.16+540015.6",165.3006903,54.0043334,15.698,10.0,358.5703,171.2413],["J110112.38+540256.2",165.3016066,54.0489457,16.92,3.3,356.632,10.637],["J110113.81+540150.3",165.3075448,54.0306433,16.7,4.1,344.0711,76.5256],["J110113.85+535903.3",165.3077087,53.9842694,16.352,5.7,343.7244,243.4717],["J110114.64+540025.3",165.3110037,54.007039,15.861,8.1,336.7545,161.5011],["J110114.75+540056.2",165.3114784,54.0156292,16.717,4.0,335.7504,130.5764],["J110114.87+535956.7",165.3119674,53.9990838,16.38,5.3,334.716,190.1398],["J110114.92+535920.2",165.3121833,53.9889655,16.081,7.3,334.2593,226.5657],["J110115.63+540240.3",165.3151314,54.0445423,16.021,7.4,328.0233,26.4892],["J110115.84+540003.0",165.3160416,54.0008355,16.806,3.6,326.098,183.8337],["J110115.85+535814.6",165.3160546,53.9707348,15.264,13.3,326.0705,292.1962],["J110117.00+540004.4",165.3208354,54.0012278,15.906,8.0,315.9577,182.4214],["J110117.19+535849.1",165.3216354,53.9803289,15.086,14.9,314.2655,257.6575],["J110117.26+540120.4",165.3219171,54.0223589,15.804,8.8,313.6696,106.3495],["J110118.27+540234.6",165.3261414,54.042972,16.003,7.5,304.734,32.1423],["J110118.32+535911.1",165.3263403,53.986422,16.1,6.5,304.3133,235.7223],["J110118.63+540208.1",165.3276497,54.035593,16.309,5.8,301.5436,58.7067],["J110118.97+540216.9",165.3290572,54.0380453,16.427,5.4,298.5663,49.8784],["J110119.34+540253.4",165.3305883,54.0481672,15.426,12.1,295.3276,13.4396],["J110119.51+540202.5",165.3313013,54.0340369,16.855,3.7,293.8194,64.3087],["J110119.59+535958.1",165.3316452,53.999498,16.474,5.0,293.092,188.6487],["J110119.79+535813.8",165.332485,53.9705166,16.732,4.0,291.3155,292.9818],["J110120.18+540009.2",165.3341025,54.0025663,14.67,21.5,287.8941,177.6028],["J110120.48+540251.6",165.3353343,54.0476944,15.872,8.2,285.2885,15.1417],["J110120.67+540203.1",165.3361556,54.034219,16.409,5.4,283.5512,63.6531],["J110120.98+540239.6",165.3374283,54.0443546,14.984,16.6,280.8591,27.165],["J110122.48+540240.5",165.3437083,54.0445917,16.346,5.5,267.5751,26.3114],["J110123.37+540252.3",165.3473777,54.0478804,16.318,5.6,259.8133,14.4721],["J110124.51+540221.2",165.3521292,54.0392303,16.884,3.5,249.7625,45.6124],["J110124.94+540006.4",165.3539448,54.001804,16.969,3.1,245.922,180.3471],["J110125.29+540200.8",165.3553803,54.0335745,16.877,3.5,242.8856,65.9733],["J110125.83+540225.5",165.3576362,54.0404235,15.735,9.2,238.1137,41.3169],["J110125.95+540052.8",165.3581627,54.0146782,15.371,12.5,237.0,134.0],["J110126.46+535850.1",165.3602738,53.980605,16.755,3.8,232.5344,256.6635],["J110127.36+540130.0",165.3640153,54.0250272,16.987,3.1,224.6201,96.7436],["J110127.51+540053.4",165.3646616,54.0148341,16.398,5.4,223.253,133.4388],["J110127.63+535903.1",165.3651312,53.9841989,17.067,3.0,222.2597,243.7255],["J110128.08+535946.6",165.3670228,53.9962855,16.372,5.5,218.2584,200.2137],["J110128.30+535820.1",165.3679261,53.972275,17.065,3.0,216.3477,286.6515],["J110128.39+540045.5",165.3683123,54.0126645,16.463,5.0,215.5307,141.2493],["J110130.13+540215.9",165.3755634,54.0377535,15.612,10.3,200.1926,50.9289],["J110130.14+540024.0",165.3756091,54.0066795,15.974,7.3,200.096,162.7953],["J110131.96+535833.8",165.3831768,53.9760695,15.463,11.5,184.0882,272.9913],["J110132.29+535945.0",165.3845431,53.9958477,15.977,7.4,181.198,201.7898],["J110132.35+540025.5",165.3848183,54.0070882,16.081,6.8,180.6159,161.324],["J110132.42+540104.4",165.3851107,54.0178962,17.009,3.0,179.9974,122.4152],["J110132.44+540236.7",165.3851959,54.0435399,15.872,8.3,179.8172,30.0979],["J110133.90+540023.0",165.3912729,54.0064101,16.282,5.9,166.9626,163.7652],["J110134.64+540124.0",165.3943342,54.023355,16.541,4.4,160.4871,102.7635],["J110136.23+540257.8",165.4009604,54.049402,16.124,7.0,146.4709,8.9943],["J110136.33+535834.5",165.4014002,53.9762585,16.955,3.2,145.5406,272.3109],["J110138.01+540153.1",165.4084152,54.0314306,16.492,5.1,130.7019,73.6914],["J110138.07+540228.1",165.4086264,54.0411639,15.709,9.7,130.2551,38.6515],["J110138.85+535821.2",165.4118929,53.972566,16.283,5.7,123.3455,285.6039],["J110139.09+540301.3",165.4128917,54.0503798,16.068,7.5,121.2328,5.4742],["J110139.35+540051.3",165.4139835,54.0142768,16.375,5.6,118.9233,135.445],["J110140.02+540230.7",165.4167525,54.0418877,16.407,5.2,113.0661,36.0458],["J110140.19+540218.0",165.4174967,54.0383387,16.594,4.5,111.4919,48.8222],["J110140.60+540143.4",165.4191976,54.0287404,16.395,5.2,107.8941,83.3761],["J110140.63+535845.4",165.4193253,53.9792954,16.461,4.7,107.6239,261.3781],["J110140.74+535856.2",165.4197891,53.9822979,15.544,10.7,106.6429,250.5691],["J110143.14+540224.5",165.4297881,54.0401545,15.604,10.1,85.4922,42.2853],["J110143.60+540249.8",165.4316961,54.0471766,16.278,6.1,81.4562,17.0058],["J110144.47+540113.4",165.4352982,54.0204146,15.582,10.7,73.8368,113.349],["J110144.81+535819.4",165.4367225,53.9720728,15.3,13.7,70.824,287.3794],["J110145.74+535900.3",165.4406118,53.9834351,15.677,9.3,62.597,246.4752],["J110146.21+540030.2",165.4425449,54.0084107,16.415,5.5,58.508,156.563],["J110146.84+535934.5",165.4451893,53.9929198,13.006,41.8,52.9143,212.3302],["J110147.57+535830.0",165.4482197,53.9750064,16.111,7.1,46.5042,276.8185],["J110147.80+540240.9",165.449192,54.0447176,12.484,46.5,44.4475,25.8582],["J110147.98+535948.0",165.4499474,53.9966701,16.81,3.6,42.8496,198.8292],["J110148.16+540126.4",165.4506928,54.0240135,16.076,6.6,41.2729,100.3929],["J110148.30+540209.2",165.4512572,54.0358951,16.488,5.1,40.079,57.6192],["J110148.62+540152.1",165.452599,54.0311604,15.591,10.4,37.2407,74.6641],["J110149.50+540054.0",165.4562604,54.0150199,15.173,13.7,29.4958,132.7699],["J110149.55+540154.7",165.4564916,54.0318724,15.846,8.0,29.0068,72.1009],["J110149.68+540236.7",165.4570412,54.0435384,15.794,8.8,27.8442,30.1033],["J110150.49+540137.3",165.4603943,54.0270338,15.896,7.9,20.7515,89.5198],["J110150.75+535957.6",165.4614624,53.9993476,13.078,40.7,18.4921,189.1902],["J110151.33+540233.9",165.4639132,54.0427715,15.079,16.0,13.308,32.8641],["J110151.39+535901.1",165.4641275,53.9836391,16.654,4.1,12.8547,245.7408],["J110152.20+540214.8",165.4675069,54.0374699,15.99,7.3,5.7063,51.9499]]</script>
+<script type="application/json" id="study-pairs">[[1,"Pinto & Papesh 2024","exp 1",-0.424262,0.367129,2],[2,"Pinto & Papesh 2024","exp 2",-0.598515,-0.073709,2],[3,"Goodhew & Edwards 2024A","exp 1",-1.030608,0.00588,0],[4,"Thomson & Goodhew 2021","exp 1-2",-0.404977,0.176274,0],[5,"Goodhew & Edwards 2024B","exp 3",-1.561089,-0.047548,0],[6,"Zsido et al 2024","exp 1 snake",-2.145995,0.513636,1],[7,"Zsido et al 2024","exp 1 rabbit",-1.267999,0.335645,1],[8,"Zsido et al 2024","exp 2 snake",-1.812175,0.111146,1],[9,"Zsido et al 2024","exp 2 rabbit",-1.410294,0.636789,1],[10,"Zsido et al 2024","exp 2 caterpillar",-1.062244,0.669741,1],[11,"Zsido et al 2024","exp 2 cockroach",-1.292808,0.454719,1],[12,"Moher 2019","exp 1-2",-1.134457,0.255803,0],[13,"Kunar et al 2021","exp 1a single",-2.551118,-0.02432,0],[14,"Kunar et al 2021","exp 1b single",-2.695643,-0.112391,0],[15,"Corbett & Munneke 2018","exp 1 mammograms",-1.477802,-1.021738,2],[16,"Corbett & Munneke 2018","exp 2 tools",-2.667689,-0.528082,2],[17,"Fleck & Mitroff 2007","correctable",-3.184795,-0.60937,0],[18,"Fleck & Mitroff 2007","non-correctable",-2.804133,0.040507,0],[19,"Kunar et al 2017","exp 1 t/l",-1.298648,1.038691,0],[20,"Kunar et al 2017","exp 1 mammograms",-1.200525,1.292298,0],[21,"Kang et al 2023","exp 2 non-reward",-1.222168,-0.02989,2],[22,"Kang et al 2023","exp 2 reward",-1.424182,0.272279,2],[23,"Nakashima et al 2013","radiologist (bulla-ggo)",-0.568828,-1.890404,0],[24,"Nakashima et al 2013","radiologist (bulla-cancer)",-1.623986,-2.272414,0],[25,"Nakashima et al 2013","novice (bulla-ggo)",-0.198725,-0.097805,0],[26,"Nakashima et al 2013","novice (bulla-cancer)",-1.070846,0.066664,0],[27,"Hebert et al 2020","exp 1-2 single",-1.782592,1.173746,2],[28,"Rich et al 2008","set size 6",-2.806515,0.339109,2],[29,"Rich et al 2008","set size 12",-2.897727,0.181944,2],[30,"Drew & Williams 2017","exp 5-6",-0.256396,0.575477,0],[31,"Lyu et al 2025","novice - feedback",-2.666596,0.217837,2],[32,"Lyu et al 2025","novice - no feedback",0.113085,0.0955,0],[33,"Lyu et al 2025","expert - feedback",-3.365691,0.265661,2],[34,"Lyu et al 2025","expert - no feedback",0.189905,0.038828,0],[35,"Wolfe et al 2007","exp 2",-4.216,-1.5676,2],[36,"Russell and Kunar 2012","exp 1 black/white",-2.3297,0.3045,0],[37,"Russell and Kunar 2012","exp 1 colored",-2.9866,0.76,0],[38,"Russell and Kunar 2012","exp 2 majority",-1.3211,0.4542,0],[39,"Russell and Kunar 2012","exp 2 minority",-1.6822,0.7001,0],[40,"Russell and Kunar 2012","exp 3 tbox",-1.9274,-0.4494,0],[41,"Russell and Kunar 2012","exp 3 dbox",-2.0931,0.592,0],[42,"Russell and Kunar 2012","exp 3 no box",-2.1461,0.634,0],[43,"Evans et al 2011A","Boston",-2.9305,-0.2971,0],[44,"Evans et al 2011B","Cardiff",-1.8973,1.1085,0],[45,"Nakashima et al 2015","radiologist bulla",-0.7425,0.4067,0],[46,"Nakashima et al 2015","radiologist cancer",-1.8063,1.4777,0],[47,"Nakashima et al 2015","novice bulla",-2.0522,1.9245,0],[48,"Nakashima et al 2015","novice cancer",-2.1813,1.7895,0],[49,"Van Wert et al 2009","exp 1a",-1.2637,1.0734,0],[50,"Van Wert et al 2009","exp 2",-1.4639,0.2501,0],[51,"Buser et al 2020","exp 1",-2.7934,-0.8409,2],[52,"Schwark et al 2012","exp 1 true feedback",-2.4977,-1.4425,2],[53,"Schwark et al 2012","exp 2 true feedback",-2.0236,-0.3465,2],[54,"Miyazaki 2015","monitored",-4.0463,0.2637,2],[55,"Miyazaki 2015","not monitored",-4.1653,0.2792,2],[56,"Ishibashi & Kita 2014","exp 1a",-2.2897,-1.1763,2],[57,"Ishibashi & Kita 2014","exp 2",-3.131,-0.06,2],[58,"Madhavan et al 2013","exp 1",-4.1125,-0.2991,2],[59,"Beanland et al 2015","exp 1",-0.8303,2.0909,0],[60,"Beanland et al 2015","exp 2",-1.1259,1.3626,0],[61,"Gillies & Kosovicheva","exp 1",-2.1031,-0.3248,2],[62,"Gillies & Kosovicheva","exp 2",-1.6024,-0.0341,2]]</script>
+<script>
+(()=>{
+'use strict';
+const get=id=>document.getElementById(id);
+const stars=JSON.parse(get('catalog-stars').textContent);
+const studies=JSON.parse(get('study-pairs').textContent);
+const sky=get('sky'),play=get('play'),step=get('step'),point=get('point'),zoom=get('zoom');
+let frame=0,timer=null,marked=false,closeUp=false;
+const say=msg=>get('announce').textContent=msg;
+const pick=get('pick'),probe=get('probe'),info=get('revealtext');
+const moving=stars.findIndex(s=>s[0]==='J110125.95+540052.8');
+let chosen=-1;
+function where(i){
+ const rect=sky.viewBox.baseVal;
+ const shift=i===moving&&frame===1;
+ return [(stars[i][5]+(shift?3.595:0)-rect.x)/rect.width,(stars[i][6]-(shift?0.280:0)-rect.y)/rect.height];
+}
+function candidates(){
+ return stars.map((s,i)=>i).filter(i=>where(i).every(x=>x>=0&&x<=1)).sort((a,b)=>stars[a][6]-stars[b][6]);
+}
+function position(){
+ if (chosen<0){probe.hidden=true;return}
+ const [x,y]=where(chosen);
+ probe.hidden=false;probe.toggleAttribute('data-bottom',y>.55);probe.style.left=100*x+'%';probe.style.top=100*y+'%';
+}
+function erase(){
+ chosen=-1;probe.hidden=true;probe.removeAttribute('data-wrong');
+}
+function examine(i){
+ if(i===moving){
+   erase();marked=true;mark();
+   info.textContent='找到了！'+info.textContent;
+ }else{
+   marked=false;mark();chosen=i;probe.toggleAttribute('data-wrong',i>=0);position();
+   info.hidden=false;
+   info.textContent=i<0?'这里离光点有点远。试着点在亮点上，或把局部放大后再选。':'虚线圈里的这一个，在两帧中的位置一样。把视线放宽一点，留意光点之间的空隙。';
+ }
+ say(info.textContent);
+}
+function chooseStep(from,step){
+ const list=candidates(),k=list.indexOf(from);
+ erase();marked=false;mark();
+ chosen=list[(k<0?(step>0?0:list.length-1):(k+step+list.length)%list.length)];
+ position();
+ const [x,y]=where(chosen);
+ say('当前范围第 '+(list.indexOf(chosen)+1)+' 个，共 '+list.length+' 个。横向 '+Math.round(x*100)+'%，从上往下 '+Math.round(y*100)+'%。按回车核对。');
+}
+pick.addEventListener('focus',()=>{if(pick.matches(':focus-visible')&&!marked&&chosen<0)chooseStep(-1,1)});
+pick.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();chooseStep(chosen,e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1);
+ }else if(e.key==='Escape'){erase();marked=false;mark();say('已清除标记。')}
+});
+pick.addEventListener('click',e=>{
+ if(!e.detail){examine(chosen<0?(marked?moving:candidates()[0]):chosen);return}
+ const r=pick.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ let min=e.pointerType==='touch'?21:14,index=-1;
+ for(let j=0;j<stars.length;j++){
+  const [u,v]=where(j);if(u<0||u>1||v<0||v>1)continue;
+  const distance=Math.hypot(u*r.width-x,v*r.height-y);
+  if(distance<min){min=distance;index=j}
+ }
+ examine(index);
+});
+
+function drawFrame(){
+  position();
+  get('frame').textContent=frame?'B　推算五年后':'A　星表位置';
+  step.textContent=frame?'切到 A':'切到 B';
+  get('wander').setAttribute('transform',frame?'translate(3.595 -0.28)':'translate(0 0)');
+}
+function stop(){
+  clearInterval(timer);timer=null;
+  play.setAttribute('aria-pressed','false');
+  get('playicon').setAttribute('d','M4 2L16 9 4 16Z');
+  play.querySelector('span').textContent='自动交替';
+}
+function toggle(){
+  if(timer!==null){stop();say('已暂停。'+get('frame').textContent);return}
+  play.setAttribute('aria-pressed','true');
+  get('playicon').setAttribute('d','M3 2H7V16H3ZM11 2H15V16H11Z');
+  play.querySelector('span').textContent='暂停交替';
+  say('已开始。正在两帧间切换，随时可以暂停。');
+  const next=()=>{frame=1-frame;drawFrame()};
+  next();
+  timer=setInterval(next,matchMedia('(prefers-reduced-motion: reduce)').matches?1700:950);
+}
+function mark(){
+  get('target').setAttribute('opacity',marked?'1':'0');
+  get('target').querySelector('circle').setAttribute('r',closeUp?'7':'10');
+  get('target').querySelector('circle').setAttribute('stroke-width',closeUp?'.5':'1.4');
+  get('target').querySelector('path').setAttribute('opacity',closeUp?'0':'1');
+  point.textContent=marked?'藏起标记':'指出位置';
+  point.setAttribute('aria-pressed',String(marked));
+  get('revealtext').hidden=!marked;
+  get('revealtext').textContent=marked?'全图中心稍偏右上，圈里有个光点。从 A 到 B，它向右移了约八分之一格，还微微往上。放大后留意它和左边两点的间距。':'';
+}
+function magnify(){
+  sky.setAttribute('viewBox',closeUp?'182.5 96.5 112.5 75':'0 0 450 300');
+  zoom.textContent=closeUp?'看全图':'放大局部';
+  zoom.setAttribute('aria-pressed',String(closeUp));
+  get('scale').textContent=closeUp?'局部 4 倍 · 一格 30 角秒':'一格 30 角秒';
+  mark();
+}
+play.onclick=toggle;
+step.onclick=()=>{stop();frame=1-frame;drawFrame();say(get('frame').textContent)};
+point.onclick=()=>{erase();marked=!marked;mark();say(marked?get('revealtext').textContent:'已隐藏标记')};
+zoom.onclick=()=>{erase();closeUp=!closeUp;magnify();say(closeUp?'放大四倍。比较中间的三个点。':'已回到全图。')};
+get('restore').onclick=()=>{stop();erase();frame=0;marked=false;closeUp=false;drawFrame();magnify();say('已复位到 A 帧，关闭标记和放大。')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stop()});
+window.addEventListener('pagehide',stop);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe(sky);
+}
+function openTarget(){
+ const elm=location.hash?document.getElementById(location.hash.slice(1)):null;
+ if(elm&&elm.matches('details')){elm.open=true;elm.scrollIntoView({block:'start'})}
+}
+document.querySelector('a[href="#skynote"]').addEventListener('click',()=>{get('skynote').open=true});
+window.addEventListener('hashchange',openTarget);
+const plate=get('plate'),check=get('newlook'),cuts=[...document.querySelectorAll('input[name="cut"]')];
+const log=[...plate.tBodies[0].rows].flatMap((tr,group)=>[...tr.cells].slice(1).flatMap((cell,i)=>
+  (cell.textContent.match(/\d{2}/g)||[]).map(id=>({id,real:group===0,old:i+1,extra:Number(id==='03'||id==='14')})))).sort((a,b)=>Number(a.id)-Number(b.id));
+const rating=r=>r.old+(check.checked?r.extra:0);
+function displayLog(){
+  const cut=Number(cuts.find(x=>x.checked).value);
+  let h=0,f=0;
+  for(const row of log){
+    if(rating(row)>=cut){if(row.real)h++;else f++}
+  }
+  for(const [y,row] of [...plate.rows].entries()){
+    for(let x=1;x<6;x++){
+      const cell=row.cells[x],included=x>=cut;
+      cell.toggleAttribute('data-in',included);
+      cell.classList.toggle('edge',x===cut);
+      if(!y)continue;
+      const a=log.filter(r=>r.real===(y===1)&&rating(r)===x);
+      const screen=document.createElement('span');
+      screen.className='sr';
+      screen.textContent=a.length?(included?'送复核，':'未送，')+a.map(r=>r.id).join('、'):'无';
+      const tokens=document.createElement('span');
+      tokens.className='tokens';tokens.setAttribute('aria-hidden','true');
+      if(!a.length){tokens.className='dash';tokens.textContent='—'}
+      for(const r of a){
+        const el=document.createElement('span');el.className='dot'+(r.extra&&check.checked?' arrow-up':'');
+        el.textContent=r.id;tokens.append(el)
+      }
+      cell.replaceChildren(screen,tokens);
+    }
+  }
+  const rule=cut===6?'全不报':cut+' 分起报';
+  get('caprule').textContent=rule;
+  get('loglegend').textContent=cut===6?'没有送去复核的记录。行首的实情在交卷后才揭开。':cut===1?'所有记录都送去复核。圆是有目标的图，方块是空片。':'实心的送复核。圆有目标，方块是空片。';
+  get('hit').textContent=h;get('miss').textContent=8-h;get('false').textContent=f;get('pass').textContent=12-f;
+  const usual=[
+    '连一分的也报了，没漏一个，十二对空片也全进了队。',
+    '07 也进队了。目标一个不漏，仍有七对空片要查。',
+    '比原来四分起报多交五份。03、14 是真目标，08、16、19 是误报。',
+    '11 是唯一的误报。三分那列里，还藏着两个目标。',
+    '没误报一张，代价是五个真目标也被留下了。',
+    '没人白跑一趟，也没找回任何目标。没有报告，不能计算报告里的误报占比。'
+  ];
+  const changed=[
+    '两张评分变了，但所有图照样全报。单看这份名单发现不了改进。',
+    '03、14 原先也超过两分。改评分后，名单没变。',
+    '03、14 从三分升为四分。在三分就上报的规则下，这两张原本就在名单里。',
+    '03、14 升到了四分。和原来四分起报相比，多找回两个，误报的还是 11。',
+    '03、14 虽然升到了四分，仍然进不了五分名单。',
+    '即使有了新线索，一张都不报，仍会漏掉全部八个目标。'
+  ];
+  get('change').textContent=(check.checked?'补拍后，':'')+rule+'，共报 '+(h+f)+' 份，命中 '+h+'，误报 '+f+'。'+(check.checked?changed:usual)[cut-1];
+}
+cuts.forEach(el=>el.addEventListener('change',displayLog));
+check.addEventListener('change',displayLog);
+get('resetdesk').onclick=()=>{cuts[3].checked=true;check.checked=false;displayLog()};
+displayLog();
+
+const picker=get('rowpick'),other=get('otherrow');
+for(const [id,study] of studies){picker.add(new Option('第 '+id+' 组　'+study,String(id)))}
+picker.value='32';
+function showRow(){
+  const [n,study,sub,crit,sens,fb]=studies[Number(picker.value)-1];
+  locate();
+  const who=study.startsWith('Lyu ')?(sub.startsWith('expert')?'专业组':'新手组'):sub;
+  const fmt=x=>(x>0?'+':'−')+Math.abs(x).toFixed(3);
+  const feedback={0:'无反馈',1:'分批反馈',2:'逐题反馈'}[fb];
+  get('readrow').textContent=who+'，'+feedback+'。目标较少时，门槛估计更'+(crit<0?'严':'宽')+'（'+fmt(crit)+'），辨别力估计更'+(sens<0?'高':'低')+'（'+fmt(sens)+'）。单组方向不代表差异显著。';
+  other.textContent=n===32?'转到第 34 组':'转到第 32 组';
+}
+function locate(){
+ const index=Number(picker.value)-1,rect=get('cursor');
+ rect.style.display=picker.closest('details').open?'inline':'none';
+ rect.setAttribute('x',3+16*(index%31));rect.setAttribute('y',3+16*Math.floor(index/31));
+}
+picker.closest('details').ontoggle=locate;
+picker.onchange=showRow;
+other.onclick=()=>{picker.value=picker.value==='32'?'34':'32';showRow()};
+showRow();
+function saveCSV(name,records){
+  const val=x=>typeof x==='number'?String(x):'"'+String(x).replaceAll('"','""')+'"';
+  const data='\ufeff'+records.map(row=>row.map(val).join(',')).join('\r\n')+'\r\n';
+  const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8;'}));
+  const link=document.createElement('a');link.download=name+'.csv';link.href=url;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+get('dlstars').onclick=()=>saveCSV('AllWISE-110个光源',[
+  ['AllWISE designation','ra_deg','dec_deg','w2mpro_mag','w2snr','A_x_arcsec','A_y_arcsec','B_x_arcsec','B_y_arcsec'],
+  ...stars.map(r=>r[0]==='J110125.95+540052.8'?[...r,240.595,133.72]:[...r,r[5],r[6]])]);
+get('dlsim').onclick=()=>saveCSV('值班记录-教学模拟',[
+  ['编号','有目标','原评分','补拍后评分'],...log.map(r=>[r.id,+r.real,r.old,r.old+r.extra])]);
+get('dlpairs').onclick=()=>saveCSV('Caruso等-62组比较',[
+  ['组号','Study','SubStudy','门槛_中等减低_Hedges_g','辨别力_中等减低_Hedges_g','反馈_0无_1分批_2逐题'],...studies]);
+
+const form=get('test'),grade=get('qsummary');
+const key=['B','A','C'];
+const reasons=[
+  ['从四分降到两分，原来四分和五分的每一张仍在名单里。11 原先就是误报，放宽后它也不会消失。',
+    '03 和 14 原来三分，正好能从漏报变成命中。','', '像 08 这样的三分空片会跟着过线。'],
+  ['标准一抬高，边缘位置的真、假目标都会少报。这就足以产生一升一降。还要看搜索时间、允许改答的结果等，才能分辨不同原因。',
+    '', '只看漏报，忽略了空片也更少被报。','少报一些本来就能减少误报，哪怕辨别力没变。'],
+  ['小周误报 24 − 16 = 8 段，小唐误报 20 − 12 = 8 段。分母都是 80 段正常录音。命中率分别是 16 / 20 和 12 / 20。只凭这一批还不能断定谁一直更强。',
+    '你算的是各自报告里有多少是误报。','多报四段是结果，两人的评分过程还不知道。','']
+];
+let reviewed=false;
+function clearGrade(){
+  reviewed=false;grade.hidden=true;grade.textContent='';
+  for(let i=1;i<=3;i++){get('fb'+i).hidden=true;get('fb'+i).replaceChildren()}
+}
+form.addEventListener('change',()=>{if(reviewed)clearGrade()});
+form.addEventListener('reset',()=>{clearGrade();requestAnimationFrame(()=>{if(reviewed)return;form.elements.q1[0].focus({preventScroll:true});form.scrollIntoView({block:'start'})})});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(form);let yes=0,skip=0;
+
+  key.forEach((correct,i)=>{
+    const ans=data.get('q'+(i+1)),ok=correct===ans,o=get('fb'+(i+1));
+    if(!ans)skip++;if(ok)yes++;
+    const head=document.createElement('strong');
+    head.textContent=!ans?'这题跳过了，答案是 '+correct+'。':ok?'选 '+correct+'，答对了。':'你选了 '+ans+'，答案是 '+correct+'。';
+    const specific=ans&&!ok?reasons[i]['ABC'.indexOf(ans)+1]:'';
+    o.classList.toggle('yes',ok);
+    o.replaceChildren(head,document.createTextNode(' '+specific+reasons[i][0]));
+    o.hidden=false;
+  });
+  reviewed=true;
+  grade.textContent='答对 '+yes+' 题，答错 '+(3-yes-skip)+' 题'+(skip?'，跳过 '+skip+' 题':'')+'。'+(yes===3?'三道都答对了。可以回看每道题的依据。':'改选后可以重新核对。');
+  grade.hidden=false;grade.focus({preventScroll:true});grade.scrollIntoView({block:'start'});
+});
+window.addEventListener('pageshow',()=>{displayLog();showRow()});
+document.documentElement.classList.add('live');
+openTarget();
+})();
+</script>
+</body>
+</html>
