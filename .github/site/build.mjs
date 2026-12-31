@@ -70,7 +70,7 @@ function links(html,file){
   return 'href='+quote+(file===source?'./':'../')+pathMap.get(target)+suffix+quote;
  });
 }
-const footer='<div class="di-site" style="clear:both;background:#153e37;color:#fff9eb;display:flex;align-items:center;justify-content:center;gap:12px 26px;flex-wrap:wrap;padding:22px 6%;font:16px/1.7 system-ui,sans-serif"><a style="color:inherit" href="'+base+'">每日认知拓展 · 全部作品</a><a style="color:inherit" href="'+repo+'">在 GitHub 上收藏 ★</a><a style="color:inherit" href="'+repo+'/issues/new">反馈与勘误</a></div>';
+const footer='<div class="di-site" role="navigation" aria-label="站点与反馈" style="clear:both;background:#153e37;color:#fff9eb;display:flex;align-items:center;justify-content:center;gap:12px 26px;flex-wrap:wrap;padding:22px 6%;font:16px/1.7 system-ui,sans-serif"><a style="color:inherit" href="'+base+'">每日认知拓展 · 全部作品</a><a style="color:inherit" href="'+repo+'">在 GitHub 上收藏 ★</a><a style="color:inherit" href="'+repo+'/issues/new">反馈与勘误</a></div>';
 const urlList=[base];
 for(const r of list){
  const [out,title,desc]=routes[r.file];
